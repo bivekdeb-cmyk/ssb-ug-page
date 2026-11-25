@@ -1,0 +1,667 @@
+/* The UG page is dark throughout. The main page mixes light and dark sections, so a few of its parts
+   are drawn for a light ground only; they are brought over here, in one place, in the tone variant's
+   own dark values (sections/deck/tokens.css, sections/tone/tone.css). */
+
+/* the numbered tag over each curriculum pillar ("01 Build 4 real businesses") */
+.tn-dark .dk-usp-tag { background: var(--pg-dark-3); border-color: var(--pg-white-a14); color: var(--ug-ink-1); }
+
+/* the AI products' phone mock-ups stood on a pale mint plate */
+.tn-dark .dk-photo-card > img.dk-product-img { background: var(--pg-dark-4); }
+.tn-dark .dk-usp-num { background: var(--pg-mint); color: var(--pg-dark-1); }
+
+/* the recruiter network's logos: one white ink on the dark tiles (their own colours are made for a
+   white ground, and the black ones vanished) */
+.tn-dark .dko .peers-flip-logo { filter: brightness(0) invert(1); opacity: 0.85; }
+
+/* where interns work: the logo files are cut for a white ground (some carry it, some are black ink on
+   nothing), so each sits on a white chip, as the hero's logos sit on white tiles */
+.tn-dark .in-logos img { box-sizing: content-box; padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-md); background: var(--pg-white); }
+
+/* ── text hierarchy on the dark ground. The main page's dark sections set every line pure white (its
+   own brief); with the whole page dark that flattens it, so supporting text steps back: titles and
+   figures white, sub-lines, captions and card text a softer white ── */
+.tn-dark.tn-dark[data-theme='dark'],
+.tn-dark.tn-dark [data-theme='dark'] {
+  --content-secondary: rgb(255 255 255 / 0.68) !important;
+  --on-image-ink-secondary: rgb(255 255 255 / 0.8) !important;
+}
+.tn-dark.tn-dark [data-variant='deck'] .bc-blurb,
+.tn-dark.tn-dark [data-variant='deck'] .bc-by { color: var(--ug-ink-2) !important; }
+
+/* ── the careers bento (DeckOutcomes): its 3px pale edge was drawn for the white page; here a
+   hairline, the tiles a step up from the card, and the figures sized to stay inside their tile ── */
+.tn-dark .dko-card { border: 1px solid var(--pg-white-a14); background: var(--pg-dark-2); }
+.tn-dark .dko-ticker { border-bottom: 1px solid var(--pg-white-a14); }
+.tn-dark .dko-ticker-track span { color: var(--pg-mint); opacity: 0.8; }
+.tn-dark .dko-fig, .tn-dark .dko-press { border: 1px solid var(--pg-white-a12); background: var(--pg-dark-3); }
+.tn-dark .dko-fig { min-width: 0; justify-content: space-between; gap: var(--space-4); padding: var(--space-5); }
+.tn-dark .dko-fig dd { font-size: clamp(1.5rem, 2vw, 1.875rem); line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; color: var(--ug-ink-1); }
+.tn-dark .dko-fig[data-lead] dd { color: var(--pg-mint); }
+.tn-dark .dko-fig dt { display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--type-body-sm-size); line-height: 1.45; color: var(--ug-ink-2); text-wrap: pretty; }
+.tn-dark .dko-fig dt small { font-size: var(--type-eyebrow-size); font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--pg-mint); }
+.tn-dark .dko-press { padding: var(--space-5); }
+.tn-dark .dko-press-kicker { color: var(--pg-mint); }
+.tn-dark .dko-press-date, .tn-dark .dko-press-by, .tn-dark .dko-press .dko-clip-sub { color: var(--ug-ink-2); }
+@media (width >= 1056px) { .tn-dark .dko-fig { padding: var(--space-6); } }
+
+/* ── internship figures: one panel, five across between hairlines (they sat as five grey boxes, three
+   then two) ── */
+.tn-dark .in-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-white-a14); }
+.tn-dark .in-boxes > li.pl-figure-box { display: flex; border-radius: 0 !important; padding: var(--space-5); background: var(--pg-dark-2); }
+.tn-dark .in-boxes > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.tn-dark .in-boxes [data-card-body] { display: flex; flex-direction: column; gap: var(--space-2); }
+.tn-dark .in-boxes [data-card-body] > p { margin: 0 !important; }
+.tn-dark .in-boxes .type-h1 { font-size: clamp(1.5rem, 1.9vw, 1.75rem); line-height: 1.05; font-weight: var(--font-weight-medium); letter-spacing: -0.02em; white-space: nowrap; color: var(--ug-ink-1); }
+.tn-dark .in-boxes [data-card-body] > p:last-child { font-size: var(--type-body-sm-size) !important; line-height: 1.45 !important; color: var(--ug-ink-2); text-wrap: pretty; }
+/* 672px and up: three over two, every cell the panel's full share (five across cut "₹2L/month") */
+@media (width >= 672px) {
+  .tn-dark .in-boxes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tn-dark .in-boxes > li.pl-figure-box { grid-column: span 2; padding: var(--space-6); }
+  .tn-dark .in-boxes > li.pl-figure-box:nth-child(n + 4) { grid-column: span 3; }
+  .tn-dark .in-boxes .type-h1 { font-size: var(--type-display-size); }
+}
+
+/* the highlights card with five figures (the internships): the fifth runs the row's last two cells */
+.tn-dark .dko[data-count='5'] .dko-fig:last-child { grid-column: span 2; }
+@media (width < 672px) { .tn-dark .dko[data-count='5'] .dko-fig:last-child { grid-column: 1 / -1; } }
+/* inside the curriculum's rail the card's column is narrower: the figures a step down, so "₹2L/month" stays in its tile */
+.tn-dark .cr .dko-fig { padding: var(--space-5); }
+.tn-dark .cr .dko-fig dd { font-size: clamp(1.25rem, 1.65vw, 1.5rem); }
+
+/* the second half of a title: the brand's accent (mint on the dark ground) in place of the grey (the
+   user's ask, 2026-11-24: highlight with the brand colour, not italics). Headings stay in Plus Jakarta
+   Sans: serif headings were tried the same day (Instrument Serif, then Fraunces and others) and dropped. */
+html body :is(main, footer) :is(.h-tail, .sj-ai-accent, .ad4-title span, .bc-title > span, .sg-title span) { font-style: normal; color: var(--content-brand) !important; }
+
+/* ── the internship highlights (the highlights card inside the curriculum's rail). Side by side it
+   was cramped in the rail's column, so here it stacks: the five figures in one row, then the side
+   card opened out into a banner, its photo at the left and its words and action at the right ── */
+.tn-dark .cr .dko[data-count='5'] .dko-bento { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-5); }
+.tn-dark .cr .dko[data-count='5'] .dko-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.tn-dark .cr .dko[data-count='5'] .dko-fig { padding: var(--space-5); gap: var(--space-5); }
+.tn-dark .cr .dko[data-count='5'] .dko-fig dd { font-size: clamp(1.375rem, 1.7vw, 1.625rem); }
+@media (width >= 1056px) {
+  .tn-dark .cr .dko[data-count='5'] .dko-figs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tn-dark .cr .dko[data-count='5'] .dko-fig:last-child { grid-column: auto; }
+}
+@media (width >= 672px) {
+  .tn-dark .cr .dko[data-count='5'] .dko-press { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-8); row-gap: var(--space-3); align-content: center; padding: var(--space-4); }
+  .tn-dark .cr .dko[data-count='5'] .dko-press-story { display: contents; }
+  .tn-dark .cr .dko[data-count='5'] .dko-press > *, .tn-dark .cr .dko[data-count='5'] .dko-press-story > * { grid-column: 2; margin: 0; }
+  .tn-dark .cr .dko[data-count='5'] .dko-press .dko-clip-photo { grid-column: 1; grid-row: 1 / span 6; width: 100% !important; max-width: none !important; height: 100% !important; min-height: 16rem; aspect-ratio: auto; object-fit: cover; border-radius: var(--radius-md); }
+  .tn-dark .cr .dko[data-count='5'] .dko-press .dko-clip-title { font-size: var(--type-h1-size); line-height: var(--type-h1-lh); max-width: 22ch; }
+  .tn-dark .cr .dko[data-count='5'] .dko-press .dko-clip-sub { max-width: 48ch; font-size: var(--type-body-size); line-height: 1.55; }
+  .tn-dark .cr .dko[data-count='5'] .dko-press-top { align-self: end; }
+  .tn-dark .cr .dko[data-count='5'] .dko-press-foot { align-self: start; padding: var(--space-2) 0 0; border: 0; }
+  .tn-dark .cr .dko[data-count='5'] .dko-press-foot .dko-cta { width: auto; }
+}
+
+/* ── one weight scale down the page (the user's ask, 2026-11-24: nothing overweight). Titles of every
+   size at medium (500); semibold (600) only for small labels that need it to hold (eyebrows, tags,
+   buttons, 12–14px); nothing bold. The design system's own type tokens are re-pointed where a part
+   reads them, and the parts that set a weight of their own are brought to the same. ── */
+.tn-dark.tn-dark[data-theme='dark'],
+.tn-dark.tn-dark [data-theme='dark'],
+main[data-page] {
+  --type-h1-weight: var(--font-weight-medium);
+  --type-h2-weight: var(--font-weight-medium);
+  --type-h3-weight: var(--font-weight-medium);
+  --type-hero-weight: var(--font-weight-medium);
+}
+html body :is(main, footer) :is(
+    h1, h2, h3, h4,
+    .dk-card-title, .fc-card__course, .bc-name, .bc-link, .lp-title, .lp-company, .sc-title, .meet-card__name,
+    .ug-bb-title, .ug-pc-title, .dko-clip-title, .dkc-title, .dkft-statement, .dkft-statement span,
+    .cr-label, .dk-biz-title, .dk-track-title, .ad4-card h3, .ad4-steps b, .dkf-card-title,
+    .ug-sc-title, .ug-sc-tab-title, .ug-pb-examples b, .ug-sc-examples b, .dkf-q, .in-reel-line
+  ) { font-weight: var(--font-weight-medium) !important; }
+/* figures: medium too, tight */
+html body :is(main, footer) :is(.dko-fig dd, .ug-proof-fig dt, .ug-bb-value, .bc-met-v, .lab-stat dd, .sil-stat dd) { font-weight: var(--font-weight-medium) !important; }
+/* inline emphasis inside running text: semibold, not bold */
+html body :is(main, footer) :is(p, li, dd, span) > :is(b, strong) { font-weight: var(--font-weight-semibold); }
+
+
+/* ── the highlights cards' figure tiles (careers and internships): one alignment in every tile, the
+   figure, then its line straight under it, and the tag held at the tile's foot. (The tiles spread
+   their parts apart, so a line of one length began lower than a line of two.) ── */
+.tn-dark .dko-fig { justify-content: flex-start !important; gap: var(--space-3) !important; }
+.tn-dark .dko-fig dt { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); }
+.tn-dark .dko-fig dt small { margin-top: auto; }
+@media (width >= 672px) { .tn-dark .dko-fig dt .dko-short { display: none; } .tn-dark .dko-fig dt .dko-long { display: block; } }
+
+/* ── phones ── */
+@media (width < 672px) {
+  /* the hero's three pills wrap (on one line the third ran off the screen) */
+  html body .hf .hf-pills { flex-wrap: wrap !important; overflow: visible !important; row-gap: var(--space-2); }
+  /* the highlights cards: one frame, not a card in a card in a card; figures that fit their tile */
+  .tn-dark .dko-bento { padding: var(--space-3) !important; gap: var(--space-3) !important; }
+  .tn-dark .dko-figs { gap: var(--space-2) !important; }
+  .tn-dark .dko-fig { padding: var(--space-4) !important; gap: var(--space-2) !important; }
+  .tn-dark .dko-fig dd, .tn-dark .cr .dko-fig dd { font-size: 1.375rem !important; letter-spacing: -0.02em; }
+  .tn-dark .dko-fig dt { font-size: var(--type-caption-size) !important; gap: var(--space-2); }
+  .tn-dark .dko-press { padding: var(--space-4) !important; gap: var(--space-3) !important; }
+  .tn-dark .dko-press .dko-clip-title { font-size: var(--type-h3-size) !important; }
+  .tn-dark .dko-press-foot { padding-top: var(--space-3) !important; }
+  .tn-dark .dko-press-foot .dko-cta { width: 100%; }
+  .tn-dark .dko-press > *, .tn-dark .dko-press-story > * { padding-inline: 0 !important; margin-inline: 0 !important; }
+  /* the fund tile: as tall as its words */
+  .ug-bb-tile[data-kind='figure'] { min-height: 0; padding-top: var(--space-8); }
+  /* admissions' two actions, one width */
+  .ug-adm-ctas > * { width: 100%; justify-content: center; }
+  /* the closing band's three facts on one row */
+  .tn-dark .dkc-facts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--space-3) !important; }
+}
+/* the closing band's figures: medium, as every figure on the page */
+html body .dkc-facts dd { font-weight: var(--font-weight-medium) !important; }
+
+/* ── the page's two actions, one pair everywhere (the user's ask, 2026-11-25) ──
+   Download Brochure: a light, see-through outline (no fill, a 28% white edge, white ink).
+   Join the waitlist: the design system's primary (the brand green), as every waitlist button on the page
+   (the user's ask, 2026-11-25: CTAs to the brand's guidelines). The navbar pair: 40px, 14px, medium. */
+html body :is(.sn-secondary-btn, .hf .hf-actions > .hf-secondary, .ug-adm-ctas > [data-slot='button']:not(:first-child), .dkc [data-slot='button'][data-variant='secondary'], .dkc-card a[href='#brochure'], .dkft-brochure) {
+  background: transparent !important;
+  color: var(--ug-ink-1) !important;
+  border: 1px solid rgb(255 255 255 / 0.28) !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html body :is(.sn-secondary-btn, .hf .hf-actions > .hf-secondary, .ug-adm-ctas > [data-slot='button']:not(:first-child), .dkc [data-slot='button'][data-variant='secondary'], .dkc-card a[href='#brochure'], .dkft-brochure):hover {
+  background: rgb(255 255 255 / 0.08) !important;
+  border-color: rgb(255 255 255 / 0.5) !important;
+}
+html body .sn .sn-actions > :is(.sn-secondary-btn, .sn-primary-btn) { height: 2.5rem; padding-inline: var(--space-4); font-size: 14px; font-weight: var(--font-weight-medium); }
+
+/* ── one card, everywhere (the user's ask, 2026-11-25). The section ground is #101010; cards on it
+   were filled anywhere from #0f0f0f to #181818, so several read as an outline only. Every card is now
+   one lifted fill and one hairline; a card set inside another card (a figure tile, an example, a
+   step's panel) one step lighter again, so it still reads as a card. Photos and glass over photos
+   keep their own looks. ── */
+html body main {
+  --ug-card: #181818;
+  --ug-card-in: #202020;
+  --ug-card-edge: rgb(255 255 255 / 0.1);
+}
+html body main :is(
+    .ug-proof-fig, .ug-pb, .ug-bb-tile[data-kind='figure'], .ug-ih-stat, .ug-ih-banner, .ug-sc-stage, .ug-sc-tab,
+    .dkf-card, .bc-card, .dko-card, .lab-stats, .dk-photo-card, .dk-step, .dk-track, .dk-biz, .sj-ai-card,
+    .vc, .sc, .ad4-card, .fc-card, .lp-card:not([data-photo]), .ug-pc
+  ) {
+  background-color: var(--ug-card) !important;
+  border: 1px solid var(--ug-card-edge) !important;
+  border-radius: var(--radius-lg) !important;
+}
+html body main :is(.dko-card .dko-fig, .dko-card .dko-press, .ug-pb-examples > li, .ug-sc-examples li, .ug-pc-examples) {
+  background-color: var(--ug-card-in) !important;
+  border-color: var(--ug-card-edge) !important;
+}
+/* the selected tab keeps its mint edge */
+html body main .ug-sc-tab[aria-selected='true'] { border-color: var(--pg-mint) !important; background-color: var(--ug-card-in) !important; }
+
+/* the FAQ as cards too (the card rule had picked its rows up with no room inside, so the questions ran
+   into the edges): each question a card with 20px inside, 8px between them, no list rules */
+html body main .dkf-list { display: flex; flex-direction: column; gap: var(--space-2); border-top: 0 !important; }
+html body main .dkf-item { padding-inline: var(--space-5); background-color: var(--ug-card); border: 1px solid var(--ug-card-edge) !important; border-radius: var(--radius-lg); }
+html body main .dkf-q button { padding-block: var(--space-5); }
+html body main .dkf-item [role='region'], html body main .dkf-item .dkf-a { padding-bottom: var(--space-2); }
+
+/* ── a deeper ground (the user's ask, 2026-11-25: "the background reads light all over"). The page sat
+   on #101010; it now sits on near-black, #050505, from the first fold to the footer, and every card a
+   clear step up from it ── */
+html body,
+html body main,
+html body main .tn-dark,
+html body .tn-dark[data-theme='dark'],
+html body .dkft-wrap,
+html body .ugh {
+  --surface-page: #050505 !important;
+  background-color: #050505 !important;
+}
+html body main {
+  --ug-card: #121212;
+  --ug-card-in: #1a1a1a;
+  --ug-card-edge: rgb(255 255 255 / 0.09);
+}
+
+/* ── one supporting-text style down the page (the user's ask, 2026-11-25): every line that explains a
+   card, a figure, a fact or a photo is 14px, regular (400), 1.55, in the secondary ink; every sub-line
+   under a section or row title is 16px, regular, 1.6, in the same ink. Labels (the caps eyebrows and
+   tags) and titles keep their own roles. ── */
+html body :is(main, footer) :is(
+    .dk-card-text, .bc-blurb, .bc-by, .lp-desc, .dko-long, .dko-short, .lab-stat-label, .dkf-line,
+    .ug-bb-text, .sc-text, .ug-pb-examples small, .ug-sc-examples small, .ugh-facts dd, .ug-proof-fig dd,
+    .ug-ih-stat dd, .dko-press-date, .dko-press-by, .dko-clip-sub, .ugh-credit-k, .tk-role,
+    .fc-card__credentials, .meet-card__role, .ad4-elig p, .ad4-steps small, .dkc p, .vc-text, .vc p,
+    .creator-card__niche, .ug-pc-stat span
+  ) {
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: var(--ug-ink-2) !important;
+}
+/* over a photo the same size and weight, in the lighter on-image ink so it reads */
+html body :is(main, footer) :is(.bc-met-l, .ug-pc-stat span, .dkc p) { font-size: 14px !important; line-height: 1.5 !important; font-weight: 400 !important; color: rgb(255 255 255 / 0.82) !important; }
+html body :is(main, footer) :is(.ug-row-sub, .ug-pb-line, .ug-sc-line, p.type-body-lg, .dkf-sub, .dko-head p) {
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+  font-weight: 400 !important;
+  color: var(--ug-ink-2) !important;
+}
+/* the founders' credentials and the AI steps' figure labels: the same supporting style; the founder's
+   name above it medium, not semibold */
+html body main .dkk-by > span > span, html body main .dkk-by > span > :not(b), html body main .dk-step-figures dt { font-size: 14px !important; line-height: 1.5 !important; font-weight: 400 !important; color: var(--ug-ink-2) !important; }
+html body main .dkk-by b { font-weight: var(--font-weight-medium) !important; }
+
+/* ── the colour hierarchy, on the design system's SSB dark palette (the user's ask, 2026-11-25: the
+   text and the greens read too sharp). Pure white and the neon mint are gone:
+     ink 1, titles and figures        #E5E5E5   (a soft white, a step above the system's #D4D4D4)
+     ink 2, body and supporting text  #A3A3A3   (content-secondary)
+     ink 3, labels on cards           #8A8A8A
+     brand, accents and highlights    #7BC99A   (ssb-dark-11, content-brand)
+     page #000, cards #121212 / #1A1A1A, edges #242424 (border-decorative)
+   The tone variant's own tokens (--pg-white, --pg-mint) are re-pointed too, so its sections follow. ── */
+html body {
+  --ug-ink-1: #e5e5e5;
+  --ug-ink-2: #a3a3a3;
+  --ug-ink-3: #8a8a8a;
+  --ug-brand: #7bc99a;
+}
+html body,
+html body main .tn-dark,
+html body .tn-dark[data-theme='dark'],
+html body .tn-dark [data-theme='dark'] {
+  --pg-white: #e5e5e5 !important;
+  --pg-mint: #7bc99a !important;
+  --content-primary: #e5e5e5 !important;
+  --content-secondary: #a3a3a3 !important;
+  --content-brand: #7bc99a !important;
+  --color-ssb-light-9: #7bc99a !important;
+  --on-image-ink: #f0f0f0 !important;
+  --on-image-ink-secondary: rgb(240 240 240 / 0.78) !important;
+  --border-decorative: #242424 !important;
+  --border-subtle: #242424 !important;
+}
+html body,
+html body main,
+html body main .tn-dark,
+html body .tn-dark[data-theme='dark'],
+html body .dkft-wrap,
+html body .ugh { --surface-page: #000 !important; background-color: #000 !important; }
+html body main { --ug-card: #121212; --ug-card-in: #1a1a1a; --ug-card-edge: #242424; }
+/* headings: ink 1, never pure white */
+html body :is(main, footer) :is(h1, h2, h3, h4) { color: var(--ug-ink-1); }
+/* every supporting line: ink 2 (the earlier rule set a see-through white) */
+html body :is(main, footer) :is(
+    .dk-card-text, .bc-blurb, .bc-by, .lp-desc, .dko-long, .dko-short, .lab-stat-label, .dkf-line,
+    .ug-bb-text, .sc-text, .ug-pb-examples small, .ug-sc-examples small, .ugh-facts dd, .ug-proof-fig dd,
+    .ug-ih-stat dd, .dko-press-date, .dko-press-by, .dko-clip-sub, .ugh-credit-k, .tk-role,
+    .fc-card__credentials, .meet-card__role, .ad4-elig p, .ad4-steps small, .vc-text, .vc p,
+    .creator-card__niche, .ug-row-sub, .ug-pb-line, .ug-sc-line, p.type-body-lg, .dkf-sub, .dko-head p,
+    .dkk-by > span > span, .dk-step-figures dt
+  ) { color: var(--ug-ink-2) !important; }
+/* the brand's mint on small mint dashes and accents follows the softer green */
+html body main :is(.ug-proof-fig dd, .ug-ih-stat dd)::before { background: var(--ug-brand); }
+/* the highlights card's ticker strip: a quiet band (it was a bright green gradient), the words in the
+   brand's softer green */
+html body main .dko-ticker { background: #0d1510 !important; background-image: none !important; border-bottom: 1px solid #1c2a21 !important; }
+html body main .dko-ticker-track span, html body main .dko-ticker span { color: var(--ug-brand) !important; opacity: 0.85; text-shadow: none !important; }
+/* the strip's edge fades ran from the old bright green, so its ends washed out pale: they now fade
+   from the band's own dark */
+html body main .dko-ticker::before { background: linear-gradient(90deg, #0d1510, rgb(13 21 16 / 0)) !important; }
+html body main .dko-ticker::after { background: linear-gradient(270deg, #0d1510, rgb(13 21 16 / 0)) !important; }
+
+/* the ground a step off pure black (the user's ask, 2026-11-25): #0A0A0A, the design system's
+   surface-sunken; the cards and edges stepped up with it so they still lift off it */
+html body,
+html body main,
+html body main .tn-dark,
+html body .tn-dark[data-theme='dark'],
+html body .dkft-wrap,
+html body .ugh { --surface-page: #0a0a0a !important; background-color: #0a0a0a !important; }
+html body main { --ug-card: #151515; --ug-card-in: #1c1c1c; --ug-card-edge: #262626; }
+
+/* ── the outcome cards' photos (the user's ask, 2026-11-26: "reduce the font size", "faces clearly
+   visible"). The figure on the photo smaller (20px, its line 12px; phones 16 and 11), and the dark
+   blur at the photo's foot kept to its lowest third, so the faces above stay sharp and clear.
+   Each SST photo is cropped on its person's face (deck.ts, ugStory's focus). ── */
+html body main [data-variant='deck'] .bc-met-v { font-size: 20px !important; line-height: 1.1 !important; letter-spacing: -0.02em; }
+html body main [data-variant='deck'] .bc-met-l { margin-top: 3px; font-size: 12px !important; line-height: 1.35 !important; }
+html body main [data-variant='deck'] .bc-media-shade {
+  background: linear-gradient(to top, rgb(0 0 0 / 0.72) 0%, rgb(0 0 0 / 0.3) 26%, transparent 42%);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 18%, transparent 40%);
+  mask-image: linear-gradient(to top, #000 0%, #000 18%, transparent 40%);
+}
+@media (width < 672px) {
+  html body main [data-variant='deck'] .bc-met-v { font-size: 16px !important; }
+  html body main [data-variant='deck'] .bc-met-l { font-size: 11px !important; }
+}
+
+/* every photo card's image at YouTube's 16:9 (1920 × 1080; the user's ask, 2026-11-26), one ratio
+   across the page: the four businesses, the AI products, the immersions and the three rows */
+html body main .dk-photo-card > img, html body main .dk-photo-card .dk-product-img {
+  aspect-ratio: 16 / 9 !important; width: calc(100% - 2 * var(--space-3)) !important; height: auto !important; object-fit: cover;
+}
+
+/* ── phones, one type scale (the user's asks, 2026-11-26): headlines 20px, eyebrows 12px, subtext 13px,
+   body 12px, each with its line height. One weight for every list (:root x3 and :where, so no selector
+   inside a list outranks another and the lists don't fight each other or the older rules). ── */
+@media (width < 672px) {
+  /* headlines: every section title and sub-section title (the hero's h1 keeps its own) */
+  :root:root:root body :where(main h2, main h3.type-h1, main .ug-sc-title, footer h2) {
+    font-size: 20px !important; line-height: 1.25 !important; letter-spacing: -0.01em;
+  }
+  /* eyebrows and tags */
+  :root:root:root body :where(main, footer) :where(.type-eyebrow, .ugh-eyebrow, .ugh-credit-k, .ugh-fact-k,
+    .dko-ticker-track span, .dko-press-kicker, .ug-pb-k, .bc-k, .ug-bb-tag, .ug-card-tag, .sj-eyebrow,
+    .ug-sc-tag, .dk-track-label, .ug-ih-kicker, .ug-sc-examples-k) {
+    font-size: 12px !important; line-height: 1.3 !important;
+  }
+  /* card titles keep their size, at a steady line height */
+  :root:root:root body :where(main) :where(.dk-card-title, .bc-name, .lp-title, .ug-ih-title, .sc-title, .dkf-card-title, .ug-bb-title, .dko-clip-title, .dkf-q-text) {
+    line-height: 1.3 !important;
+  }
+  /* body: every card's text, points, captions, steps, FAQ answers */
+  :root:root:root body :where(main, footer) :where(
+    .dkf-a-inner > p, .dkf-line, .bc-blurb, .bc-by, .dko-long, .dko-press-date, .dko-press-by, .dko-clip-sub,
+    .ug-pc-stat > span, .ug-pc-points > li, .ug-pb-examples small, .ug-sc-examples small, .lab-stat-label,
+    .ug-bb-text, .ug-bb-steps > li, .dk-card-text, .lp-desc, .ug-ih-stat > dd, .ug-proof-fig dd, .sc-text,
+    .tk-role, .ad4-card > p, .dkc-eyebrow, .dkk-by span > span, .ugh-facts dd, .ug-ih-points li, .sj-root li,
+    .ug-ad-list li, .ug-ad-step p, .ad4-steps small, .ug-sc-line
+  ) { font-size: 12px !important; line-height: 1.55 !important; }
+  /* subtext: the line under a section's or a row's title */
+  :root:root:root body :where(main, footer) :where(
+    p.font-sans.text-content-secondary, p.font-sans.text-content, .ug-row-sub, .ug-pb-line,
+    .ug-global-head > p, .dkf-sub, .dko-head p, .dkft-brand-line
+  ) { font-size: 13px !important; line-height: 1.55 !important; }
+}
+/* the eyebrows again, after the subtext list (some carry the subtext's colour class), plus the AI
+   journey's term tags and the press card's school tag; the footer's address and legal line as body */
+@media (width < 672px) {
+  :root:root:root body :where(main, footer) :where(.type-eyebrow, .sj-ai-tag span, .dko-press-top small) {
+    font-size: 12px !important; line-height: 1.3 !important;
+  }
+  :root:root:root body :where(footer) :where(.dkft-address, .dkft-legal p) { font-size: 12px !important; line-height: 1.55 !important; }
+}
+
+/* ── phones: the careers' press card, compact (the user's ask, 2026-11-26: "too big, fill the empty
+   space"). The photo first, at the card's top; then the school tag and source, the title, the photo's
+   caption and the brochure button, 12px apart. The line under the title said the caption again
+   ("3.2x average salary hike"), so it's left out here. ── */
+@media (width < 672px) {
+  :root:root body .dko-press { gap: var(--space-3) !important; }
+  :root:root body .dko-press > .dko-press-story { order: -1; padding: 0 !important; }
+  :root:root body .dko-press .dko-press-story .dko-clip-photo { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; min-height: 0; border-radius: var(--radius-inset, 4px); }
+  :root:root body .dko-press .dko-press-story .dko-clip-sub { margin-top: var(--space-2) !important; }
+  :root:root body .dko-press > .dko-press-top { padding: 0 !important; }
+  :root:root body .dko-press > .dko-clip-title { margin: 0 !important; }
+  :root:root body .dko-press > .dko-press-by { display: none !important; }
+  :root:root body .dko-press > .dko-press-foot { padding: var(--space-3) 0 0 !important; }
+}
+
+/* phones: section eyebrows a step down, 11px, so they sit under the 20px titles without competing
+   (the user's ask, 2026-11-26); the tags on cards stay 12px */
+@media (width < 672px) {
+  :root:root:root:root body :where(main, footer) :where(.type-eyebrow, .ugh-eyebrow, .ugh-credit-k, .sj-eyebrow) {
+    font-size: 11px !important; line-height: 1.3 !important; letter-spacing: 0.07em;
+  }
+}
+/* the press card's order on phones: photo, tag and source, title, caption, button */
+@media (width < 672px) {
+  :root:root body .dko-press > .dko-press-story { display: contents; }
+  :root:root body .dko-press .dko-press-story .dko-clip-photo { order: -1; }
+  :root:root body .dko-press .dko-press-story .dko-clip-sub { order: 1; margin-top: 0 !important; }
+  :root:root body .dko-press > .dko-press-foot { order: 2; }
+}
+
+/* ── section headers: the eyebrow, title and subtext closer (the user's ask, 2026-11-26: "a sweet
+   spot"). Desktop: eyebrow to title 8px, title to subtext 10px. Phones: 6px and 8px. Any block whose
+   first children are an eyebrow then a title; the admission block's left column keeps its own gaps. ── */
+:root:root body main :is(div, header):has(> .type-eyebrow + :is(h2, h3)):not(.ad4-left) { row-gap: 10px !important; }
+:root:root body main :is(div, header):has(> .type-eyebrow + :is(h2, h3)) > .type-eyebrow { margin-bottom: -2px !important; }
+@media (width < 672px) {
+  :root:root body main :is(div, header):has(> .type-eyebrow + :is(h2, h3)):not(.ad4-left) { row-gap: 8px !important; }
+}
+
+/* ── every action button's label at medium weight (the user's ask, 2026-11-26: the CTAs' text read too
+   heavy): Join the early waitlist, Download Brochure, Request a callback, Apply, the bottom bar's CTA ── */
+:root:root body :is(main, footer, header, nav, [class*='bn-'], [class*='bottom']) [data-slot='button'],
+:root:root body [data-slot='button'] { font-weight: var(--font-weight-medium, 500) !important; }
+/* the people panels (faculty; investors & founders): eyebrow, title block and subtext block share one
+   gap; the same 8/10 rhythm (phones 6/8) */
+:root:root body main .pt-panel { row-gap: 10px !important; }
+:root:root body main .pt-panel > .type-eyebrow { margin-bottom: -2px !important; }
+@media (width < 672px) {
+  :root:root body main .pt-panel { row-gap: 8px !important; }
+}
+
+/* ── phones: the "Build real businesses" tiles on the phone scale (the user's ask, 2026-11-26: the fund
+   card too big, its type off). The fund: the photo at 16:9, 16px around the words, the figure 32px (was
+   56), its title 17px like every card title, the line and the three steps 12px, the steps 6px apart;
+   the tag smaller and tucked into the corner. The other three tiles: 200px tall, 16px in. ── */
+@media (width < 672px) {
+  :root:root body .ug-bb-tile[data-feature] .ug-bb-photo { aspect-ratio: 16 / 9 !important; }
+  :root:root body .ug-bb-tile[data-feature] .ug-bb-copy { padding: var(--space-4) !important; gap: 4px; }
+  :root:root body .ug-bb-tile[data-feature] .ug-bb-value { margin: 0 0 var(--space-1) !important; font-size: 32px !important; line-height: 1.1 !important; letter-spacing: -0.02em; }
+  :root:root body .ug-bb-tile[data-feature] .ug-bb-tag { top: var(--space-3) !important; left: var(--space-3) !important; padding: 2px var(--space-2) !important; font-size: 11px !important; }
+  :root:root body .ug-bb-steps { gap: 6px !important; margin-top: var(--space-3) !important; padding-top: var(--space-3) !important; }
+  :root:root body .ug-bb-steps li { gap: var(--space-2) !important; }
+  :root:root body .ug-bb-steps li > span { font-size: 11px !important; }
+  :root:root body .ug-bb-tile:not([data-feature]) { min-height: 200px !important; padding: var(--space-4) !important; }
+  :root:root body .ug-bb-tile:not([data-feature]) .ug-bb-logos { top: var(--space-3) !important; left: var(--space-4) !important; }
+  :root:root body .ug-bb-tile:not([data-feature]) .ug-bb-logos img { height: 1.625rem !important; }
+}
+
+/* ── the design pass (the user's ask, 2026-11-26: "align everything, web and mweb"). ── */
+/* SST's photos carry their headline at the left and the person at the right: the small "Real examples"
+   thumbnails crop on the person */
+:root:root body main :is(.ug-pb-examples, .ug-sc-examples) img[src*='/ug/sst/'] { object-position: 78% 30% !important; }
+/* the careers eyebrow was 16px on wider screens; every section eyebrow is 12px there */
+@media (width >= 672px) {
+  :root:root body main .dko-head .type-eyebrow { font-size: 12px !important; line-height: 1.3 !important; }
+}
+/* body lists at the body line height on every width (they were 1.45 and 1.5 beside 1.55) */
+:root:root body main :is(.ug-pc-points > li, .ug-ih-points li, .ug-sc-points li, .ug-bb-steps li, .sj-root li, .dkc-eyebrow) { line-height: 1.55 !important; }
+
+@media (width < 672px) {
+  /* the recruiter wall: 12 tiles (4 rows of 3) instead of 24; each tile flips through the logos, so
+     every company still shows */
+  :root:root body main ul.peers-flip > li:nth-child(n + 13) { display: none !important; }
+  /* FAQ questions at 15px, so they sit under the 20px section title, not over it */
+  :root:root body main :is(.dkf-q-text, .dkf-q) { font-size: 15px !important; line-height: 1.35 !important; }
+  /* chip strips: 12px chips, tighter, so a strip takes two lines, not three */
+  :root:root body main .ug-chips { gap: 6px !important; }
+  :root:root body main .ug-chips li > * { font-size: 12px !important; padding: 3px 8px !important; height: auto !important; }
+  /* the footer's links at 14px, one step over the body */
+  :root:root body footer :is(.dkft-col, .dkft-links, nav) a { font-size: 14px !important; }
+}
+
+/* phones: the Innovation Lab startups' cards (banner on top, words under) at YouTube's 16:9 (the user's
+   ask, 2026-11-26), like every other photo card on the page */
+@media (width < 672px) {
+  :root:root body main .bc-card:has(> .bc-media[data-banner]) > .bc-media,
+  :root:root body main .bc-card:has(> .bc-media[data-banner]) ~ * > .bc-media,
+  :root:root body main section:has(.bc-media[data-banner]) .bc-card > .bc-media {
+    height: auto !important; min-height: 0 !important; aspect-ratio: 16 / 9 !important; flex: none !important;
+  }
+}
+
+/* ═════ the five-agent design audit (2026-11-26): fixes, top of the page down ═════ */
+/* every photo card's photo inset 12px on both sides with 4px corners */
+:root:root body main .dk-photo-card > img { border-radius: var(--radius-inset, 4px) !important; margin-inline: var(--space-3) !important; }
+
+/* hero: the frame on the 8px card radius; the facts' figure may wrap on the smallest phones */
+:root:root body .ugh .ugh-frame { border-radius: var(--radius-lg) !important; }
+@media (width < 400px) { :root:root body .ugh .ugh-facts dt { white-space: normal !important; } }
+
+/* proof bar: figures under one another whatever the label's length (the rule and label to the foot) */
+:root:root body main .ug-proof-fig { justify-content: flex-start !important; }
+:root:root body main .ug-proof-fig dd { margin-top: auto !important; }
+
+/* vision: the header 24px over the film on phones, 32px wider */
+:root:root body main .ug-vision .ug-head { margin-bottom: var(--space-8) !important; }
+@media (width < 672px) { :root:root body main .ug-vision .ug-head { margin-bottom: var(--space-6) !important; } }
+
+/* founders: each card a column, the person block pinned to the foot so the rules line up; the words
+   on the photo's left edge on phones */
+:root:root body main .dkf-card { display: flex !important; flex-direction: column !important; }
+:root:root body main .dkf-card .dkf-copy { flex: 1 1 auto !important; }
+:root:root body main .dkf-card .dkk-by { margin-top: auto !important; }
+@media (width < 672px) { :root:root body main .dkf-card .dkf-copy { padding: 0 0 var(--space-2) !important; } }
+
+/* outcomes: small phones keep the blurb whole (3 lines), the photo caption at 12px */
+:root:root body main .bc-met-l { font-size: 12px !important; line-height: 1.35 !important; }
+:root:root body main .bc-met-v { overflow-wrap: anywhere; }
+@media (width < 400px) {
+  :root:root body main .bc-blurb { -webkit-line-clamp: 3 !important; line-clamp: 3; }
+  :root:root body main .bc-body { overflow: visible !important; }
+}
+
+/* careers: the bento's gaps one size; the press card's photo on top at 16:9 on wider screens too, and
+   its repeated line left out */
+@media (width >= 672px) {
+  :root:root body main .dko-bento, :root:root body main .dko-figs { gap: var(--space-2) !important; }
+  :root:root body .dko-press > .dko-press-story { display: contents; }
+  :root:root body .dko-press .dko-press-story .dko-clip-photo { order: -1; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; border-radius: var(--radius-inset, 4px); }
+  :root:root body .dko-press .dko-press-story .dko-clip-sub { order: 1; }
+  :root:root body .dko-press > .dko-press-foot { order: 2; }
+  :root:root body .dko-press > .dko-press-by { display: none !important; }
+}
+:root:root body main .dko-press-top { flex-wrap: wrap; row-gap: 4px; }
+
+/* pillars: phones: 64px between chapters (was 96), 24px from the header to the first; card titles on
+   the 17px card-title role; the title's tail hidden as the house rule says; the words on the photo's
+   inset; the chapter tag 12px on one line */
+@media (width < 672px) {
+  :root:root body main .ug-prail .ug-pb-sec { padding-bottom: var(--space-8) !important; }
+  :root:root body main .ug-prail .cr-section:first-child .dk-usp { padding-top: 0 !important; }
+  :root:root:root:root body main .ug-pb h3 { font-size: 17px !important; line-height: 1.3 !important; }
+  :root:root body main #pillars-title .h-tail { display: none !important; }
+  :root:root body main .ug-pb-copy { padding: var(--space-2) 0 var(--space-1) !important; }
+  :root:root body main .dk-usp-tag { font-size: 12px !important; max-width: 100%; }
+  :root:root body main .dk-usp-tag > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+}
+@media (width >= 672px) { :root:root body main .ug-pb-copy { padding: var(--space-3) var(--space-3) var(--space-3) 0 !important; } }
+:root:root body main .ug-pb h3 { text-wrap: balance; }
+:root:root body main :is(.ug-pb-examples, .ug-sc-examples) img[src*='/ug/sst/'] { object-position: 88% 30% !important; }
+/* the chapter tag to its title: 8px (phones 6px) */
+:root:root body main .dk-usp-tag { margin-bottom: var(--space-2) !important; }
+@media (width < 672px) { :root:root body main .dk-usp-tag { margin-bottom: 6px !important; } }
+
+/* faculty: the course-led cards keep their company row inside the card: the course and credentials
+   held to two lines each, the company row at the foot */
+:root:root body main .fc-card__course, :root:root body main .fc-card__credentials {
+  display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+:root:root body main .fc-card__co { margin-top: auto !important; padding-top: var(--space-2); }
+
+/* Innovation Lab: five figures as 2 + 2 + 1 across the full width on phones (no empty sixth cell) */
+@media (width < 672px) {
+  :root:root body main ul.lab-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  :root:root body main ul.lab-stats > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* chapter 01: the fund's figure at a size that sits under the 36px title on wider screens */
+@media (width >= 672px) { :root:root body main .ug-bb-tile[data-feature] .ug-bb-value { font-size: 56px !important; line-height: 1 !important; } }
+:root:root body main .ug-bb-tag { font-size: 12px !important; }
+@media (width < 672px) { :root:root body main .ug-flush .ug-bb { margin-top: var(--space-6) !important; } }
+
+/* row heads (Built by Scaler students, Built with AI at Scaler, Where Scaler students intern): title,
+   then its line 8px under, then the cards 16px under */
+:root:root body main .ug-row-head { gap: var(--space-2) !important; margin-bottom: var(--space-4) !important; }
+:root:root body main .ug-row-head .dk-facts-head { margin: 0 !important; }
+
+/* chapter 02: the three step cards' art one height, so their titles line up */
+:root:root body main .dk-step-art { height: 176px !important; min-height: 0 !important; }
+/* "Your AI journey": no panel of its own on the page's ground; its row runs to the screen edge */
+:root:root body main section.sj { background: transparent !important; }
+@media (width < 672px) {
+  :root:root body main .sj-ai-track { margin-inline: -16px !important; padding-inline: 16px !important; scroll-padding-inline: 16px; }
+}
+:root:root body main .sj-ai-card p { font-size: 12px !important; line-height: 1.55 !important; }
+
+/* immersions: the city slide's title on the card-title role, under the section title */
+@media (width >= 672px) { :root:root:root:root body main .ug-sc-title { font-size: 28px !important; line-height: 1.2 !important; } }
+@media (width < 672px) { :root:root:root:root body main .ug-sc-title { font-size: 17px !important; line-height: 1.3 !important; } }
+/* row sub-heads (Global Immersions, Student clubs) on one role: 17px phones, 20px wider */
+:root:root:root:root body main .ug-global-head h3 { font-size: 20px !important; line-height: 1.25 !important; }
+@media (width < 672px) { :root:root:root:root body main .ug-global-head h3 { font-size: 17px !important; line-height: 1.3 !important; } }
+:root:root body main .ug-sc-tabs { gap: var(--space-3) !important; }
+
+/* chip strips that still need three lines on phones scroll sideways in one line instead */
+@media (width < 672px) {
+  :root:root body main #live-projects .ug-chips { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+  :root:root body main #live-projects .ug-chips::-webkit-scrollbar { display: none; }
+  :root:root body main #live-projects .ug-chips li { flex: none; }
+}
+/* live projects: a 3-line slot for every brief so the titles line up; the brief brighter on the photo */
+@media (width >= 672px) { :root:root body main .lp-content .lp-desc { min-height: 4.65em; } }
+:root:root body main .lp-desc { color: rgb(255 255 255 / 0.82) !important; }
+
+/* internships: the figure cards' labels to the foot so the rules line up */
+:root:root body main .ug-ih-stat { justify-content: flex-start !important; }
+:root:root body main .ug-ih-stat dd { margin-top: auto !important; }
+@media (width < 400px) { :root:root body main .ug-ih-stat small { font-size: 12px !important; } }
+
+/* campus: the six tabs fade at the right edge on phones, so the hidden ones read as more to scroll */
+@media (width < 672px) {
+  :root:root body main .cm .pt-switch { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); scroll-padding-inline: 16px; }
+}
+/* student clubs: the card's words from its top; phones on the tag and body roles */
+@media (width >= 672px) { :root:root body main .vc-body { justify-content: flex-start !important; gap: var(--space-2) !important; } }
+@media (width < 672px) {
+  :root:root body main .vc-tag { font-size: 12px !important; }
+  :root:root body main .vc p { font-size: 12px !important; line-height: 1.55 !important; }
+}
+
+/* super mentor sessions: the words on the photo's inset; the role set apart from the line */
+:root:root body main .sc-body.tk-body { padding: var(--space-4) var(--space-3) var(--space-5) !important; }
+:root:root body main .tk-role { color: var(--ug-ink-1, #e5e5e5) !important; font-weight: var(--font-weight-medium) !important; margin-top: 2px !important; margin-bottom: var(--space-1); }
+/* student reels: the play mark in the corner, off the face; the row runs to the screen's edge */
+:root:root body main .in-reel .tk-play-mark { top: auto !important; bottom: var(--space-3) !important; left: var(--space-3) !important; right: auto !important; transform: none !important; width: 40px !important; height: 40px !important; }
+@media (width < 672px) { :root:root body main .in-reels-row { margin-inline: -16px !important; padding-inline: 16px !important; scroll-padding-inline: 16px; } }
+
+/* admissions: 24px from the header to the cards on phones; the step titles one step over their lines;
+   the fees link a real tap target */
+@media (width < 672px) {
+  :root:root body main .ug-adm-elig { margin-top: var(--space-6) !important; }
+  :root:root body main .ad4-steps b { font-size: 15px !important; line-height: 1.35 !important; }
+}
+:root:root body main .ug-adm-more a { display: inline-block; padding-block: var(--space-3); }
+
+/* FAQ: phones end on the 32px section rhythm; the toggle on the 4px control radius; desktop answers
+   on the 14px body */
+@media (width < 672px) { :root:root body main section.dkf { padding-bottom: var(--space-8) !important; } }
+:root:root body main .dkf-icon { border-radius: var(--radius-md, 4px) !important; }
+@media (width >= 672px) { :root:root body main .dkf-a p { font-size: 14px !important; line-height: 1.55 !important; } }
+
+/* closing band: the eyebrow chip on the 12px role; the three facts top-aligned, each sized to itself */
+:root:root body main .dkc-eyebrow { font-size: 12px !important; }
+:root:root body main .dkc-facts { align-items: start !important; }
+@media (width < 672px) {
+  :root:root body main .dkc-facts { grid-template-columns: auto auto auto !important; justify-content: start !important; column-gap: var(--space-5) !important; }
+  :root:root body main .dkc h2 + p { margin-top: var(--space-2) !important; }
+}
+
+/* buttons on phones: 44px tall, the tap target's minimum */
+@media (width < 672px) {
+  :root:root body :is(main, footer) :is(.ad4-ctas, .dkf-aside, .dkc-actions, .dkft-actions, .ugh-actions, .ug-ih-banner) [data-slot='button'] { min-height: 44px !important; }
+}
+
+/* footer: the statement down to a size that sits with the page's titles; the columns' titles on the
+   eyebrow role over 14px links; the legal row without the long empty foot; the card on the 16px gutter */
+:root:root body footer .dkft-statement { font-size: clamp(40px, 9vw, 96px) !important; letter-spacing: -0.04em !important; }
+:root:root body footer .dkft-col-title { font-size: 12px !important; line-height: 1.3 !important; text-transform: uppercase; letter-spacing: 0.06em; }
+:root:root body footer .dkft-col a { font-size: 14px !important; }
+:root:root body footer .dkft-place { font-size: 14px !important; }
+:root:root body footer .dkft-address { font-size: 12px !important; line-height: 1.55 !important; }
+@media (width >= 672px) { :root:root body footer .dkft-legal { padding-bottom: calc(46px + var(--space-6)) !important; } }
+@media (width < 672px) {
+  :root:root body footer .dkft-wrap { padding: var(--space-4) !important; }
+  :root:root body footer .dkft-col li a { display: inline-block; padding-block: var(--space-2); }
+}
+/* the smallest phones: a course-led faculty card holds its credentials to one line so the company row fits */
+@media (width < 400px) {
+  :root:root body main .fc-card:has(.fc-card__by) .fc-card__credentials { -webkit-line-clamp: 1 !important; }
+  :root:root body main .fc-card:has(.fc-card__by) .fc-card__course { -webkit-line-clamp: 2 !important; }
+}

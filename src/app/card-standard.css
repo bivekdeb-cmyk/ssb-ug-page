@@ -1,0 +1,88 @@
+/* ── One card standard down the page (2026-10-13, the team's asks: the same padding in every card;
+   every radius the ssx-ui Storybook's) ──────────────────────────────────────────────────────────
+   Padding: ssx-ui's CardBody, `p-5`, 20px, at every width, for every card's text; its CardFooter,
+   16px by 20px. Glass plates laid over a photo inside a card take the same 20px across, 16px down.
+   Radii, ssx-ui's tokens: a card, a panel, a plate or an image `radius-lg` (8px), as Card and
+   AspectRatio; a tag, a badge, a logo tile or a control `radius-md` (4px), as Badge, Button and
+   SegmentedControl; chips and round buttons `radius-full`.
+   Left alone: the alumni and faculty cards, one fixed 480px design scaled to their slot (their
+   insets are part of that drawing), and the term cards' 12px frame round their inset photo.
+   `html body` and !important: these run after each section's own sheet. */
+
+/* card text: 20px all round */
+html body :is(
+  .lp-content,
+  .meet-card__content,
+  .pl-clip-body,
+  .sc-body,
+  .vc-body,
+  .creator-card__head,
+  .adm-card > [data-slot=card-body]
+) {
+  padding: var(--space-5) !important;
+}
+/* the AI terms' text runs on into its tools row, which carries its own foot */
+html body .sj-ai-card .sj-ai-text {
+  padding: var(--space-5) var(--space-5) 0 !important;
+}
+/* card foots: ssx-ui's CardFooter, 16px by 20px */
+html body .pl-clip-foot {
+  padding: var(--space-4) var(--space-5) !important;
+}
+/* glass plates over a card's photo, and tiles inside a card: 16px by 20px */
+html body :is(
+  .imm-feature__body,
+  .creator-card__foot,
+  .sj-ps-copy,
+  .sj-tl-item,
+  .pl-merge-stats,
+  .adm-scholar__bar
+) {
+  padding: var(--space-4) var(--space-5) !important;
+}
+
+/* radii: plates and panels are cards (8px, was 4px) */
+html body :is(
+  .imm-feature__body,
+  .creator-card__foot,
+  .adm-scholar__bar,
+  .adm-process__panel,
+  .cm-glass,
+  .sj-ps-card
+) {
+  border-radius: var(--radius-lg) !important;
+}
+/* tags are badges (4px; the term cards' was 6px) */
+html body .cs-media-tag {
+  border-radius: var(--radius-md) !important;
+}
+
+/* ── CTAs (2026-10-13, the team's ask: every one the system's) ── buttons are ssx-ui Button
+   (primary / secondary / tertiary) at its own sizes: md 40px, 15px type; lg 48px, 16px. Links are
+   ssx-ui Link. Tab switches are segmented controls: 4px corners (radius-md), as the people tabs. */
+html body .bn-apply .bn-apply-btn { font-size: var(--font-size-base) !important; }
+html body .cr-main .sj-ps-tab, html body .cr-main .sj-ps-tab[aria-current='true'] { border-radius: var(--radius-md) !important; }
+
+/* ── The profile cards, one size (2026-11-19, the user's ask: "standardise everything, all the cards a
+   consistent size"). The alumni cards (368px on the web, 25rem on a tablet) and the instructor, mentor,
+   investor and team cards (320px, 21rem) are one 480 x 320 design scaled to their slot; now one slot for
+   all: 22rem (352px) from the tablet up, under the same cap the alumni had, so two rows still fit a short
+   window. Phones keep theirs (the alumni three rows at a fit, the rest 76vw). ── */
+@media (width >= 672px) {
+  html body :is(.alumni-row, .fc-grid.fc-grid) {
+    grid-auto-columns: min(calc((100svh - 16rem) / 2 * 1.5), 22rem) !important;
+  }
+}
+
+/* ── Play buttons, black everywhere (2026-11-19, the user's ask; some had a green triangle or disc, and
+   YouTube's turned red on hover). Over a photo: a white disc, a black triangle. On the page: a black disc, a
+   white triangle. YouTube's button (the founders' and Kamath's cards): black, and black on hover. ── */
+html body :is(.lb-play-disc, .in-lc-watch-play, .ss-play, .cm-still-play, .sj-video[data-tile] .sj-video-play, .tk-play-mark, [data-page] .sc .tk-play-mark) {
+  background: #fff !important; color: #000 !important;
+}
+html body :is(.sj-video-play:not(.sj-video[data-tile] .sj-video-play), .sp-play, .pp-cover-play, .ms-play) {
+  background: #000 !important; color: #fff !important;
+}
+html body .dkk-play-bg,
+html body .dkk-poster:is(:hover, :focus-visible) .dkk-play-bg { fill: #000 !important; }
+html body .dkk-poster:is(:hover, :focus-visible) .dkk-play-bg { fill-opacity: 1 !important; }

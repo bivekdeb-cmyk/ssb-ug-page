@@ -1,0 +1,339 @@
+/* The UG page's own arrangements of the site's parts. Tokens only; follows data-brand / data-theme. */
+
+/* a section header: the page's (eyebrow, display title, sub-line), then its chips */
+.ug-head { display: flex; flex-direction: column; gap: var(--space-3); max-width: var(--size-measure-max); margin-bottom: var(--space-10); }
+@media (width >= 672px) { .ug-head { margin-bottom: var(--space-12); } }
+.ug-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.ug-sub-title { margin-bottom: var(--space-5); }
+
+/* a curriculum block: its header section and its rows read as one */
+.ug-block > section:not(:last-child) { padding-bottom: 0 !important; }
+.ug-block > section + section { padding-top: var(--space-10) !important; }
+
+/* ── the proof bar and the stat rows: grey boxes, a figure and what it counts ── */
+.ug-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+@media (width >= 672px) { .ug-stats { gap: var(--space-4); } }
+@media (width >= 1056px) { .ug-stats { grid-template-columns: repeat(var(--ug-cols, 4), minmax(0, 1fr)); } }
+.ug-stat { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-sunken); }
+.ug-stat dt, .ug-stat-value { font-size: var(--type-h1-size); line-height: var(--type-h1-lh); font-weight: var(--font-weight-semibold); letter-spacing: var(--type-h1-tracking); color: var(--content-primary); font-variant-numeric: tabular-nums; }
+.ug-stat dd, .ug-stat-label { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-lh); color: var(--content-secondary); }
+.ug-proof { padding-block: var(--space-6) 0 !important; }
+
+/* ── the launch video ── */
+.ug-vision .ms { border-radius: var(--radius-lg); }
+
+/* the line that closes the outcomes row */
+.ug-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-10); padding: var(--space-5) var(--space-6); border-radius: var(--radius-lg); background: var(--surface-brand-subtle); }
+.ug-bottom p { margin: 0; font-size: var(--type-h2-size); line-height: var(--type-h2-lh); font-weight: var(--font-weight-medium); color: var(--content-primary); }
+
+/* ── the careers bento ── */
+.ug-bento { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); }
+@media (width >= 672px) {
+  .ug-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'wide wide' 'tall s1' 'tall s2' 's3 s4' 's5 s5'; }
+}
+@media (width >= 1056px) {
+  .ug-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(13rem, auto); grid-template-areas: 'wide wide tall s1' 's2 s3 tall s4' 's5 s5 s5 s5'; }
+}
+.ug-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); min-height: 11rem; padding: var(--space-5); border-radius: var(--radius-lg); background: var(--surface-sunken); }
+@media (width >= 672px) {
+  .ug-tile[data-area='wide'] { grid-area: wide; }
+  .ug-tile[data-area='tall'] { grid-area: tall; }
+  .ug-tile[data-area='s1'] { grid-area: s1; }
+  .ug-tile[data-area='s2'] { grid-area: s2; }
+  .ug-tile[data-area='s3'] { grid-area: s3; }
+  .ug-tile[data-area='s4'] { grid-area: s4; }
+  .ug-tile[data-area='s5'] { grid-area: s5; }
+}
+.ug-tile[data-area='wide'] { min-height: 18rem; }
+.ug-tile[data-area='tall'] { min-height: 24rem; }
+.ug-tile[data-area='s5'] { min-height: 0; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.ug-tile-tag { position: absolute; top: var(--space-5); left: var(--space-5); }
+.ug-tile-big { margin: 0; font-size: var(--type-display-size); line-height: 1.1; font-weight: var(--font-weight-semibold); letter-spacing: var(--type-display-tracking); color: var(--content-primary); }
+.ug-tile[data-area='wide'] .ug-tile-big { font-size: var(--type-h1-size); max-width: 18ch; }
+.ug-tile-line { margin: 0; max-width: 44ch; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-lh); color: var(--content-secondary); }
+/* a tile on a photo: the photo, a fixed dark fade under the words (overlays stay dark in both themes) */
+.ug-tile-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.ug-tile[data-photo]::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(var(--overlay-ink) / 0.92) 0%, rgb(var(--overlay-ink) / 0.55) 45%, rgb(var(--overlay-ink) / 0.1) 100%); }
+.ug-tile[data-photo] .ug-tile-big { color: var(--on-image-ink); }
+.ug-tile[data-photo] .ug-tile-line { color: var(--on-image-ink-secondary); }
+.ug-tile-logo { position: absolute; top: var(--space-5); right: var(--space-5); display: grid; place-items: center; height: var(--space-10); padding: 0 var(--space-3); border-radius: var(--radius-md); background: #fff; }
+.ug-tile-logo img { display: block; height: 1.25rem; width: auto; }
+.ug-tile-slot { position: absolute; inset: 0; z-index: -2; }
+.ug-tile-slot .ms { height: 100%; border-radius: 0; border: 0; place-items: start center; padding-top: var(--space-16); }
+.ug-tile[data-area='tall']::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, var(--surface-sunken) 30%, transparent 70%); }
+.ug-flags { display: flex; gap: var(--space-2); font-size: var(--type-h1-size); line-height: 1; }
+
+/* ── the pillars: six cards ── */
+.ug-pillars { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+@media (width >= 672px) { .ug-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width >= 1056px) { .ug-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ug-pillar { display: flex; flex-direction: column; gap: var(--space-3); height: 100%; padding: var(--space-5); border: 1px solid var(--border-decorative); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.ug-pillar-icon { display: grid; place-items: center; width: var(--space-10); height: var(--space-10); border-radius: var(--radius-md); background: var(--surface-brand-subtle); color: var(--content-brand); }
+.ug-pillar-icon svg { width: 1.25rem; height: 1.25rem; }
+.ug-pillar h3 { margin: var(--space-2) 0 0; font-size: var(--type-h3-size); line-height: var(--type-h3-lh); font-weight: var(--type-h3-weight); letter-spacing: var(--type-h3-tracking); color: var(--content-primary); }
+.ug-pillar > p { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-lh); color: var(--content-secondary); }
+.ug-pillar ul { display: flex; flex-direction: column; gap: var(--space-2); margin: auto 0 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--border-decorative); list-style: none; }
+.ug-pillar li { display: flex; gap: var(--space-2); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-lh); color: var(--content-primary); }
+.ug-pillar li svg { flex: none; margin-top: 0.15em; width: 1rem; height: 1rem; color: var(--content-brand); }
+
+/* ── a 2 × 2 (or four across) of cards: the four businesses, the four AI products, the four cities ── */
+.ug-grid { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+@media (width >= 672px) { .ug-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width >= 1312px) { .ug-grid[data-cols='4'] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.ug-grid > li { display: flex; }
+.ug-grid > li > * { width: 100%; }
+.ug-num-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--border-decorative); border-radius: var(--radius-lg); background: var(--surface-raised); }
+.ug-num-card span { font-family: var(--font-family-mono); font-size: var(--type-caption-size); letter-spacing: 0.08em; color: var(--content-brand); }
+.ug-num-card h4 { margin: 0; font-size: var(--type-h3-size); line-height: var(--type-h3-lh); font-weight: var(--type-h3-weight); color: var(--content-primary); }
+.ug-num-card p { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-lh); color: var(--content-secondary); }
+
+/* the AI tools, a strip of tags */
+.ug-tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+
+/* ── admissions: the two columns' own pieces, on the site's admissions cards ── */
+.ug-adm-elig { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }
+.ug-adm-elig .ad4-elig { margin-top: 0; }
+.ad4-steps li > div { display: flex; flex-direction: column; gap: var(--space-1); }
+.ad4-steps li > div b { font-weight: var(--font-weight-semibold); color: var(--content-primary); }
+.ad4-steps li > div small { font-size: var(--type-body-sm-size); line-height: 1.5; color: var(--content-secondary); }
+.ug-adm-more { margin: var(--space-5) 0 0; }
+.ug-adm-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+
+/* ── the recruiter network: it follows the bento, so no gap of its own above; on the dark page every
+   logo is drawn in one white ink (their own colours are made for a white ground) ── */
+.ug-recruiters { padding-top: 0 !important; }
+.ug-recruiters .peers-flip-logo { filter: brightness(0) invert(1); opacity: 0.82; }
+
+/* a header section whose content follows in the next section: no gap of its own under it */
+.ug-flush { padding-bottom: 0 !important; }
+.ug-tight-top { padding-top: 0 !important; }
+
+/* the global immersions inside the immersions section: their own sub-head, the stage, then room
+   before the domestic immersions */
+.ug-global { margin-bottom: var(--space-12); }
+.ug-global-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-5); }
+.ug-global-head p { margin: 0; font-size: var(--type-body-size); color: var(--content-secondary); }
+
+/* ── a padded-card row's head: its title, then a quiet sub-line ── */
+.ug-row-head { display: flex; flex-direction: column; gap: var(--space-2); margin-bottom: var(--space-5); }
+.ug-row-head .dk-facts-head { margin: 0; }
+.ug-row-sub { margin: 0; max-width: 60ch; font-size: var(--type-body-size); line-height: 1.55; color: var(--content-secondary); }
+.ug-card-tag { margin: 0 0 var(--space-1-5); font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-lh); font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--content-brand); }
+/* the rows' photos at YouTube's 16:9 (1920 × 1080; the user's ask, 2026-11-26): SST's photos are cut at it */
+.ug-row .dk-photo-card > img { aspect-ratio: 16 / 9 !important; height: auto !important; width: calc(100% - 2 * var(--space-3)); object-fit: cover; }
+
+/* ── what backs the four businesses: a bento. The fund is a figure tile on a mint glow; the rest
+   stand on a photo, their words over a fixed dark fade ── */
+.ug-bb { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
+.ug-bb-tile { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 15rem; padding: var(--space-6); border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-dark-3); }
+.ug-bb-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.ug-bb-tile[data-kind='photo']::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(10 12 11 / 0.95) 0%, rgb(10 12 11 / 0.72) 42%, rgb(10 12 11 / 0.12) 100%); }
+.ug-bb-tile[data-kind='figure'] { background: var(--pg-dark-3); }
+.ug-bb-copy { display: flex; flex-direction: column; gap: var(--space-1-5); }
+.ug-bb-value { margin: 0 0 var(--space-2); font-size: clamp(3rem, 6vw, 4.5rem); line-height: 0.95; font-weight: var(--font-weight-medium); letter-spacing: -0.035em; color: var(--ug-ink-1); font-variant-numeric: tabular-nums; }
+.ug-bb-title { margin: 0; font-size: var(--type-h3-size); line-height: var(--type-h3-lh); font-weight: var(--type-h3-weight); letter-spacing: var(--type-h3-tracking); color: var(--ug-ink-1); text-wrap: balance; }
+.ug-bb-text { margin: 0; max-width: 40ch; font-size: var(--type-body-sm-size); line-height: 1.5; color: var(--ug-ink-2); text-wrap: pretty; }
+.ug-bb-logos { position: absolute; top: var(--space-5); left: var(--space-6); display: flex; gap: var(--space-2); }
+.ug-bb-logos img { display: block; height: 2rem; width: auto; padding: var(--space-1-5) var(--space-2-5); border-radius: var(--radius-md); background: var(--pg-white); box-sizing: border-box; }
+@media (width >= 672px) {
+  .ug-bb { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .ug-bb-tile { min-height: 17rem; }
+  .ug-bb-tile[data-i='0'] { grid-column: span 5; }
+  .ug-bb-tile[data-i='1'] { grid-column: span 7; }
+  .ug-bb-tile[data-i='2'], .ug-bb-tile[data-i='3'] { grid-column: span 6; }
+}
+
+/* ── the pillars: a row of cards scrolled sideways. The photo inset, the pillar's figure on a fixed
+   dark glass plate over its foot; then the number, title, line, points and the real examples ── */
+.dk-facts.ug-pc-row > li.ug-pc { width: 22.5rem; display: flex; flex-direction: column; padding: var(--space-3); border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-dark-3); }
+@media (width < 672px) { .dk-facts.ug-pc-row > li.ug-pc { width: 82vw; } }
+.ug-pc-media { position: relative; overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 16 / 10; }
+.ug-pc-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ug-pc-media::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(10 12 11 / 0.7), transparent); pointer-events: none; }
+.ug-pc-stat { position: absolute; left: var(--space-3); bottom: var(--space-3); z-index: 1; display: flex; align-items: baseline; gap: var(--space-2); max-width: calc(100% - 2 * var(--space-3)); margin: 0; padding: var(--space-1-5) var(--space-3); border: 1px solid rgb(255 255 255 / 0.2); border-radius: var(--radius-md); background: rgb(23 23 23 / 0.62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ug-pc-stat b { flex: none; font-size: var(--type-h2-size); line-height: 1.1; font-weight: var(--font-weight-semibold); letter-spacing: -0.02em; color: var(--pg-mint); font-variant-numeric: tabular-nums; }
+.ug-pc-stat span { font-size: var(--type-caption-size); line-height: 1.35; color: rgb(255 255 255 / 0.86); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ug-pc-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4) var(--space-2) var(--space-2); }
+.ug-pc-num { margin: 0; font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-lh); font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); color: var(--pg-mint); font-variant-numeric: tabular-nums; }
+.ug-pc-title { margin: 0; font-size: var(--type-h3-size); line-height: var(--type-h3-lh); font-weight: var(--type-h3-weight); letter-spacing: var(--type-h3-tracking); color: var(--ug-ink-1); text-wrap: balance; }
+.ug-pc-line { margin: 0; font-size: var(--type-body-sm-size); line-height: 1.5; color: var(--ug-ink-2); }
+.ug-pc-points { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--pg-white-a12); list-style: none; }
+.ug-pc-points li { display: flex; gap: var(--space-2); font-size: var(--type-body-sm-size); line-height: 1.45; color: var(--ug-ink-1); }
+.ug-pc-points svg { flex: none; margin-top: 0.15em; width: 0.9rem; height: 0.9rem; color: var(--pg-mint); }
+.ug-pc-examples { display: flex; align-items: center; gap: var(--space-3); margin-top: auto; padding: var(--space-3); border-radius: var(--radius-md); background: var(--pg-dark-2); }
+.ug-pc-body > .ug-pc-points { margin-bottom: var(--space-3); }
+.ug-pc-thumbs { flex: none; display: flex; }
+.ug-pc-thumbs img { width: 2.25rem; height: 2.25rem; border: 2px solid var(--pg-dark-2); border-radius: var(--radius-full); object-fit: cover; }
+.ug-pc-thumbs img + img { margin-left: -0.6rem; }
+.ug-pc-examples p { display: flex; flex-direction: column; gap: 2px; min-width: 0; margin: 0; font-size: var(--type-caption-size); line-height: 1.4; color: var(--ug-ink-1); }
+.ug-pc-examples p span { font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: rgb(255 255 255 / 0.6); }
+
+/* ── the pillars on the curriculum's rail: each block the photo (its figure on a glass plate) beside
+   the title, line and points; then three real examples ── */
+.ug-prail .ug-pb-sec { padding-block: var(--space-6) var(--space-16) !important; }
+.ug-prail .cr-section:last-child .ug-pb-sec { padding-bottom: var(--space-6) !important; }
+.ug-pb { display: grid; gap: var(--space-5); padding: var(--space-3); border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-dark-3); }
+.ug-pb-media { position: relative; overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 16 / 10; }
+.ug-pb-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ug-pb-media::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(to top, rgb(10 12 11 / 0.7), transparent); pointer-events: none; }
+.ug-pb-copy { display: flex; flex-direction: column; justify-content: center; gap: var(--space-3); padding: var(--space-2) var(--space-3) var(--space-3); }
+.ug-pb-line { margin: 0; max-width: 44ch; font-size: var(--type-body-size); line-height: 1.55; color: rgb(255 255 255 / 0.7); }
+.ug-pb-copy .ug-pc-points { margin: var(--space-1) 0 0; }
+.ug-pb-copy .ug-pc-points li { font-size: var(--type-label-size); }
+.ug-pb-k { margin: var(--space-6) 0 var(--space-3); font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-lh); font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--content-brand); }
+.ug-pb-examples { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.ug-pb-examples li { display: flex; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-2-5); border: 1px solid var(--pg-white-a12); border-radius: var(--radius-lg); background: var(--pg-dark-2); }
+.ug-pb-examples img { flex: none; width: 3.5rem; height: 3.5rem; border-radius: var(--radius-md); object-fit: cover; }
+.ug-pb-examples li > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ug-pb-examples b { font-size: var(--type-label-size); line-height: 1.3; font-weight: var(--font-weight-semibold); color: var(--ug-ink-1); }
+.ug-pb-examples small { font-size: var(--type-caption-size); line-height: 1.4; color: var(--ug-ink-2); }
+@media (width >= 672px) {
+  .ug-pb { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-6); align-items: stretch; }
+  .ug-pb-media { aspect-ratio: auto; min-height: 17rem; }
+  .ug-pb-copy { padding: var(--space-4) var(--space-4) var(--space-4) 0; }
+  .ug-pb-examples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ── the proof band under the hero: four cards (the page's card: raised ground, hairline edge, 8px),
+   each a figure over what it counts, a short mint rule between them. No glow. ── */
+.ug-proof { padding-block: var(--space-6) var(--space-4) !important; }
+.ug-proof-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.ug-proof-fig { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-6); min-height: 9.5rem; padding: var(--space-5); border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-dark-3); }
+.ug-proof-fig dt { font-size: var(--type-display-size); line-height: 1; font-weight: var(--font-weight-medium); letter-spacing: -0.03em; color: var(--ug-ink-1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ug-proof-fig dt i { font-style: normal; }
+.ug-proof-fig dd { position: relative; margin: 0; padding-top: var(--space-3); font-size: var(--type-body-sm-size); line-height: 1.45; color: var(--content-secondary); text-wrap: pretty; }
+.ug-proof-fig dd::before { content: ''; position: absolute; top: 0; left: 0; width: var(--space-6); height: 2px; border-radius: 1px; background: var(--pg-mint); }
+@media (width >= 672px) {
+  .ug-proof-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+  .ug-proof-fig { min-height: 9rem; padding: var(--space-5) var(--space-4); }
+  .ug-proof-fig dt { font-size: clamp(1.625rem, 3vw, 2.25rem); }
+}
+@media (width >= 1056px) {
+  .ug-proof-row { gap: var(--space-4); }
+  .ug-proof-fig { min-height: 10.5rem; padding: var(--space-6); }
+  .ug-proof-fig dt { font-size: clamp(2.25rem, 3.2vw, 2.75rem); }
+}
+
+/* the pillar photo's figure, written as the outcome cards write theirs (the user's ask): no plate, the
+   figure large in white over the photo's dark foot, what it counts small under it */
+.ug-pb-media::after { inset: 30% 0 0; background: linear-gradient(to top, rgb(10 12 11 / 0.88) 0%, rgb(10 12 11 / 0.5) 45%, transparent 100%); }
+.ug-pb-media .ug-pc-stat { left: var(--space-4); right: var(--space-4); bottom: var(--space-4); flex-direction: column; align-items: flex-start; gap: var(--space-1); max-width: none; padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ug-pb-media .ug-pc-stat b { font-size: 1.625rem; line-height: 1.05; font-weight: var(--font-weight-medium); letter-spacing: -0.04em; color: var(--ug-ink-1); }
+.ug-pb-media .ug-pc-stat span { max-width: 30ch; font-size: var(--type-caption-size); line-height: 1.35; color: rgb(255 255 255 / 0.82); }
+
+/* the pillar photo's foot: a progressive blur under the figure (as the outcome cards' photos), so the
+   words read on any photo */
+.ug-pb-media::before { content: ''; position: absolute; inset: 42% 0 0; z-index: 0; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, #000 45%, transparent 100%); pointer-events: none; }
+.ug-pb-media::after { z-index: 0; }
+.ug-pb-media .ug-pc-stat { z-index: 1; }
+
+/* ── the live project cards a step smaller (they stood taller than every other card on the page):
+   four and a bit in view on the desktop row, 4:5 ── */
+#live-projects .h-scroller > li { width: min(64vw, 16.5rem); }
+#live-projects .h-scroller .lp-card { aspect-ratio: 4 / 5; }
+/* phones (2026-11-26, the user's ask: the row was distorted, 240px cards in 319px columns): each card
+   fills its column, the column 82% of the screen so the next one peeks in; the brief gets three lines */
+@media (width < 672px) {
+  #live-projects .lp-phone-row { grid-auto-columns: 82vw !important; }
+  #live-projects .lp-phone-row > li { width: auto; aspect-ratio: 16 / 10; }
+  #live-projects .lp-phone-row .lp-card { width: 100%; height: 100%; aspect-ratio: auto; }
+  #live-projects .lp-phone-row .lp-desc { -webkit-line-clamp: 3 !important; line-clamp: 3; }
+}
+
+/* the pillar photo fills its half of the block whatever the file's shape (a portrait photo was setting
+   the block's height: "Live projects" stood twice the height of the others) */
+.ug-pb-media img { position: absolute; inset: 0; }
+@media (width >= 672px) {
+  .ug-pb { min-height: 18.5rem; }
+  .ug-pb-media { min-height: 0; height: 100%; }
+}
+
+/* ── internship highlights, in the page's own two cards (the user's ask: consistent): the figures as
+   the proof cards under the hero (figure, short mint rule, line), and the banner as the pillar blocks
+   (the photo inset 12px with its own corners, the words beside it with room to breathe) ── */
+.ug-ih .ug-head { margin-bottom: var(--space-8); }
+.ug-ih-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+.ug-ih-stat { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-5); min-width: 0; min-height: 8.5rem; padding: var(--space-5); border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-dark-3); }
+.ug-ih-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ug-ih-stat dt { font-size: 1.75rem; line-height: 1; font-weight: var(--font-weight-medium); letter-spacing: -0.03em; color: var(--ug-ink-1); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ug-ih-stat dt small { margin-left: 2px; font-size: 0.5em; letter-spacing: 0; color: var(--content-secondary); }
+.ug-ih-stat dd { position: relative; margin: 0; padding-top: var(--space-3); font-size: var(--type-body-sm-size); line-height: 1.45; color: var(--content-secondary); text-wrap: pretty; }
+.ug-ih-stat dd::before { content: ''; position: absolute; top: 0; left: 0; width: var(--space-6); height: 2px; border-radius: 1px; background: var(--pg-mint); }
+.ug-ih-banner { display: grid; gap: var(--space-5); margin-top: var(--space-4); padding: var(--space-3); border: 1px solid var(--pg-white-a14); border-radius: var(--radius-lg); background: var(--pg-dark-3); }
+.ug-ih-media { position: relative; overflow: hidden; border-radius: var(--radius-md); aspect-ratio: 16 / 10; }
+.ug-ih-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ug-ih-copy { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-1) var(--space-3) var(--space-3); }
+.ug-ih-kicker { margin: 0; font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-lh); font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--content-brand); }
+.ug-ih-title { margin: 0; font-size: var(--type-h2-size); line-height: var(--type-h2-lh); font-weight: var(--font-weight-medium); letter-spacing: -0.01em; color: var(--ug-ink-1); text-wrap: balance; }
+.ug-ih-copy .ug-pc-points { margin: 0; }
+@media (width >= 672px) {
+  .ug-ih-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-4); }
+  .ug-ih-stat { grid-column: span 2; }
+  .ug-ih-stat:nth-child(n + 4), .ug-ih-stat:last-child:nth-child(odd) { grid-column: span 3; }
+  .ug-ih-banner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-8); align-items: stretch; }
+  .ug-ih-media { aspect-ratio: auto; min-height: 17rem; height: 100%; }
+  .ug-ih-copy { justify-content: center; padding: var(--space-5) var(--space-6) var(--space-5) 0; }
+}
+@media (width >= 1312px) {
+  .ug-ih-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ug-ih-stat, .ug-ih-stat:nth-child(n + 4), .ug-ih-stat:last-child:nth-child(odd) { grid-column: auto; }
+  .ug-ih-stat { padding: var(--space-5) var(--space-4); }
+}
+/* the banner's action: clear of the points above it */
+.ug-ih-copy > div:last-child { margin-top: var(--space-4); }
+
+/* ── the venture fund, the lead tile (the user's ask, 2026-11-25: "show the ₹5 Cr fund better, with an
+   image"). A row of its own: the words on the card at the left (the figure large in mint, its title and
+   line, then how it works as three numbered steps over a hairline), the photo at the right, fading
+   into the card so no word sits on a face. Phones: the photo on top, the words under it. A glass tag
+   on the photo names who it's for. The other three tiles share the row under it. ── */
+.ug-bb-tile[data-feature] { justify-content: flex-start; min-height: 0; padding: 0; background: var(--pg-dark-3); }
+.ug-bb-tile[data-feature]::before { content: none; }
+.ug-bb-tile[data-feature] .ug-bb-photo { position: relative; inset: auto; z-index: 0; height: auto; aspect-ratio: 16 / 10; }
+.ug-bb-tile[data-feature] .ug-bb-copy { position: relative; z-index: 1; padding: var(--space-5); }
+.ug-bb-tile[data-feature] .ug-bb-value { font-size: clamp(3.5rem, 7vw, 5.5rem); color: var(--pg-mint); }
+.ug-bb-tag { position: absolute; top: var(--space-5); left: var(--space-5); z-index: 2; padding: var(--space-1) var(--space-2-5); border: 1px solid rgb(255 255 255 / 0.2); border-radius: var(--radius-md); background: rgb(23 23 23 / 0.55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-size: var(--type-eyebrow-size); line-height: var(--type-eyebrow-lh); font-weight: var(--type-eyebrow-weight); letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; color: var(--ug-ink-1); }
+.ug-bb-steps { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border-top: 1px solid var(--pg-white-a14); list-style: none; }
+.ug-bb-steps li { display: flex; align-items: baseline; gap: var(--space-2-5); font-size: 14px; line-height: 1.5; color: var(--ug-ink-1); }
+.ug-bb-steps li > span { flex: none; font-size: var(--type-eyebrow-size); font-weight: var(--font-weight-semibold); letter-spacing: 0.04em; color: var(--pg-mint); font-variant-numeric: tabular-nums; }
+@media (width >= 672px) {
+  .ug-bb-tile[data-feature] { grid-column: 1 / -1; justify-content: center; min-height: 24rem; }
+  .ug-bb-tile[data-feature] .ug-bb-photo { position: absolute; inset: 0 0 0 auto; width: 58%; height: 100%; aspect-ratio: auto; z-index: 0; }
+  /* the photo melts into the card at its left edge */
+  .ug-bb-tile[data-feature]::after { content: ''; position: absolute; inset: 0 0 0 auto; width: 58%; z-index: 0; pointer-events: none; background: linear-gradient(to right, rgb(17 17 17) 0%, rgb(17 17 17 / 0.85) 12%, rgb(17 17 17 / 0.4) 30%, rgb(17 17 17 / 0) 55%); }
+  .ug-bb-tile[data-feature] .ug-bb-copy { width: 48%; padding: var(--space-10) var(--space-8); }
+  .ug-bb-tile[data-feature] .ug-bb-tag { left: auto; right: var(--space-5); }
+  .ug-bb-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .ug-bb-steps li { flex-direction: column; gap: var(--space-1); }
+  .ug-bb-tile[data-i='1'], .ug-bb-tile[data-i='2'], .ug-bb-tile[data-i='3'] { grid-column: span 4; }
+}
+@media (width >= 672px) and (width < 900px) {
+  .ug-bb-tile[data-feature] .ug-bb-copy { width: 56%; padding: var(--space-8) var(--space-6); }
+  .ug-bb-tile[data-i='1'] { grid-column: 1 / -1; }
+  .ug-bb-tile[data-i='2'], .ug-bb-tile[data-i='3'] { grid-column: span 6; }
+}
+
+/* the "Build real businesses" tiles on phones (2026-11-26, the user's ask): the fund stays a card of its
+   own; the other three leave the bento for a sideways row of photo cards (BuildHead's .ug-bb-phone) */
+.ug-bb-phone { display: none; }
+@media (width < 672px) {
+  .ug-bb .ug-bb-tile:not([data-feature]) { display: none; }
+  .ug-bb-phone { display: block; margin-top: var(--space-3); }
+  .ug-bb-pcard { position: relative; }
+  .ug-bb-pcard .ug-bb-logos { top: var(--space-4); left: var(--space-4); }
+  .ug-bb-pcard .ug-bb-logos img { height: 1.5rem; padding: 3px var(--space-2); }
+}
+
+/* every width (2026-11-26, the user's ask: "same format as the cards below"): the three tiles after the
+   fund are the page's photo cards, the photo inset on top and the words under it; on wider screens three
+   to a row, on phones the sideways row */
+.ug-bb .ug-bb-tile:not([data-feature]) { display: none !important; }
+.ug-bb-phone { display: block; margin-top: var(--space-4); }
+@media (width >= 672px) {
+  .ug-bb-phone .dk-facts { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--space-4) !important; overflow: visible !important; }
+  .ug-bb-phone .dk-facts > li { width: auto !important; }
+  .ug-bb-phone .dk-facts-dots { display: none !important; }
+  .ug-bb-pcard { position: relative; }
+  .ug-bb-pcard .ug-bb-logos { top: var(--space-5); left: var(--space-5); }
+  .ug-bb-pcard .ug-bb-logos img { height: 1.75rem; padding: 4px var(--space-2); }
+}

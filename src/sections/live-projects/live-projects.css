@@ -1,0 +1,149 @@
+/* Live projects cards: the faculty card's shell (.ssx-card, story-card.css) with a
+   company line, a hairline, then the brief. Tokens only; follows data-brand / data-theme. */
+
+/* the text stands on a progressive blur, not a black fade: the photo stays light to its foot and
+   goes soft under the words. A second copy of the photo, blurred, is laid over the first and let
+   in gradually from above the company name down (a blurred copy, not a backdrop blur: that one
+   reads past the card's edge and brings in black along the foot). A thin tint over the same
+   stretch keeps white type readable on a pale photo. */
+.lp-card .ssx-card__media > .lp-soft {
+  position: absolute;
+  inset: 0;
+  filter: blur(12px) saturate(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 37%, rgb(0 0 0 / 0.55) 52%, #000 66%);
+  mask-image: linear-gradient(to bottom, transparent 37%, rgb(0 0 0 / 0.55) 52%, #000 66%);
+}
+.lp-card .ssx-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0) 46%, rgb(0 0 0 / 0.22) 70%, rgb(0 0 0 / 0.34) 100%);
+}
+/* (2026-11-11, the user's ask: "as the instructor cards", the photo edge to edge, the words clearly
+   white on it) the scrim under the blur a step darker towards the foot, so the line reads on a pale
+   photo (Mokobara's); the photo, the blurred copy and its mask as they were */
+.lp-card .ssx-card__media::after {
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0) 40%, rgb(0 0 0 / 0.3) 64%, rgb(0 0 0 / 0.58) 100%);
+}
+/* the shell's own dark fade is not used here */
+.lp-card.ssx-card::after { background: none; }
+.lp-content { text-shadow: 0 1px 10px rgb(0 0 0 / 0.3); }
+.lp-card .ssx-card__media > img {
+  object-position: 50% 50%;
+  /* several of the photos end in a dark strip (the front of a desk, a slate floor), which sat
+     under the text as a black band: the photo is drawn a fifth larger from its top edge, so that
+     strip falls outside the card and the lit part of the scene runs to the foot */
+  transform: scale(1.2);
+  transform-origin: 50% 0%;
+}
+
+.lp-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding: var(--space-6) var(--space-5);
+  text-align: start;
+}
+/* the company, as the wordmark on a case card: large, then a hairline under it */
+.lp-company {
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--on-image-ink) 28%, transparent);
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-lh);
+  letter-spacing: var(--type-h2-tracking);
+  font-weight: var(--font-weight-bold);
+  color: var(--on-image-ink);
+}
+/* the brief: its name in the body size, semibold, then one quiet line */
+.lp-title {
+  margin: 0;
+  font-size: var(--type-body-size, 1rem);
+  line-height: var(--type-body-lh, 1.5);
+  font-weight: 600;
+  color: var(--on-image-ink);
+}
+.lp-desc {
+  margin: 0;
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-lh);
+  color: var(--on-image-ink-secondary);
+  text-wrap: pretty;
+}
+
+/* no photo yet: the card stands on the brand's dark surface, lit from its top corner */
+.lp-card:not([data-photo]) {
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--surface-brand-solid) 55%, transparent), transparent 70%),
+    var(--surface-inverse, #0f1512);
+}
+
+/* no photo: the card stands on a deep green ground, lit from its top corner */
+.lp-card:not([data-photo]) {
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--surface-brand-solid) 70%, transparent), transparent 70%),
+    radial-gradient(90% 70% at 100% 100%, color-mix(in srgb, var(--surface-brand-solid) 40%, transparent), transparent 70%),
+    #0c2417;
+}
+.lp-card:not([data-photo]).ssx-card::after { background: none; }
+
+/* a company's logo in place of its name (LiveProjectsSection `logos`): white, about the name's height */
+.lp-logo { display: block; height: 22px; width: auto; max-width: 9rem; object-fit: contain; object-position: left center; filter: brightness(0) invert(1); }
+
+/* phones (2026-11-11, the user's ask): two rows of landscape cards scrolled sideways together, in place
+   of the card stack; each card the instructor cards' size (85% of the width at 3:2, 319 x 213 on a
+   375px phone, 16px apart). The card as on the web, the photo filling it edge to edge and the words
+   over its foot on the blurred copy and the scrim; both start higher, as the words take a larger
+   share of a short card. The brief's name held to one line, its line to two. `html body` and
+   !important only where card-standard.css sets the text's padding that way. */
+.lp-phone { display: none; }
+@media (width < 672px) {
+  .lp-phone { display: block; }
+  .lp-phone-row {
+    --scroller-inset: var(--space-gutter);
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 85vw;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0 var(--scroller-inset) var(--space-2);
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--scroller-inset);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .lp-phone-row::-webkit-scrollbar { display: none; }
+  .lp-phone-row > li { min-width: 0; aspect-ratio: 3 / 2; scroll-snap-align: start; }
+  /* the card fills its landscape slot (it kept the portrait card's width, drawing square) */
+  .lp-phone-row .lp-card { width: 100%; height: 100%; aspect-ratio: auto; }
+  /* the photo's own crop: a landscape box shows its middle band, not the top-anchored zoom the
+     portrait card needs */
+  .lp-phone-row .lp-card .ssx-card__media > img { transform: none; object-position: 50% 45%; }
+  .lp-phone-row .lp-card .ssx-card__media > .lp-soft {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 18%, rgb(0 0 0 / 0.55) 34%, #000 48%);
+    mask-image: linear-gradient(to bottom, transparent 18%, rgb(0 0 0 / 0.55) 34%, #000 48%);
+  }
+  .lp-phone-row .lp-card .ssx-card__media::after {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0.3) 46%, rgb(0 0 0 / 0.6) 100%);
+  }
+  html body .lp-phone-row .lp-content {
+    min-width: 0;
+    padding: var(--space-4) !important;
+  }
+  .lp-phone-row .lp-company { margin-bottom: var(--space-2); padding-bottom: var(--space-2); }
+  .lp-phone-row .lp-logo { height: 18px; max-width: 100%; }
+  .lp-phone-row :is(.lp-title, .lp-desc) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lp-phone-row .lp-title { -webkit-line-clamp: 1; }
+  .lp-phone-row .lp-desc { -webkit-line-clamp: 2; }
+  .lp-phone-dots { margin-top: var(--space-6); }
+}
