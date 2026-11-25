@@ -665,3 +665,11 @@ html body main .dk-photo-card > img, html body main .dk-photo-card .dk-product-i
   :root:root body main .fc-card:has(.fc-card__by) .fc-card__credentials { -webkit-line-clamp: 1 !important; }
   :root:root body main .fc-card:has(.fc-card__by) .fc-card__course { -webkit-line-clamp: 2 !important; }
 }
+/* the careers press card: every part on one left edge (the user's ask, 2026-11-26: the tag row, title
+   and button sat 24px in from the photo and caption), 12px between them */
+:root:root body main .dko-press { gap: var(--space-3) !important; }
+:root:root body main .dko-press > .dko-press-top,
+:root:root body main .dko-press > .dko-press-foot { padding-inline: 0 !important; }
+:root:root body main .dko-press > .dko-clip-title { margin-inline: 0 !important; margin-block: 0 !important; }
+:root:root body main .dko-press .dko-clip-sub { margin: 0 !important; }
+:root:root body main .dko-press-foot [data-slot='button'] { width: 100%; }
