@@ -1,0 +1,28 @@
+/* Student voices (Stories.tsx). Prefix: v3-st-. The reel's first frame over a forest tile with the name. */
+
+.v3-st-tile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: end; /* the name at the foot, clear of the play mark */
+  padding: var(--v3-s-4);
+  background: var(--v3-grad-forest);
+  background-color: var(--v3-forest);
+  font-family: var(--v3-f-serif);
+  font-weight: var(--v3-w-serif);
+  font-size: var(--v3-t-subtitle);
+  line-height: 1.15;
+  color: var(--v3-fg);
+}
+.v3-st-frame {
+  opacity: 0;
+  transition: opacity var(--v3-d-base) var(--v3-ease-soft);
+}
+.v3-st-frame[data-ready] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-st-frame {
+    transition: none;
+  }
+}

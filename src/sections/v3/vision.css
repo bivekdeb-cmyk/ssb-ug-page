@@ -1,0 +1,6 @@
+/* Vision (Vision.tsx). Prefix: v3-vis-. The film's frame, held to one screen with its header. */
+
+.v3-vis-frame {
+  max-width: 960px;
+  margin-bottom: 0;
+}

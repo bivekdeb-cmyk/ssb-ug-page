@@ -106,7 +106,8 @@ export type HeroFrameContent = {
   logos: { name: string; src: string }[];
   /** Phones: the logos that turn over on the four tiles in turn (the team's files, 2026-10-22, one height). */
   flipLogos: { name: string; src: string }[];
-  facts: { value: string; caption: string }[];
+  /** `label`: UG, a small caps label over the figure ("Duration"); none on the main page. */
+  facts: { value: string; caption: string; label?: string }[];
   video: { src: string; poster?: string };
 };
 

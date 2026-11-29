@@ -1,0 +1,92 @@
+/* UG slice b: overrides for this slice's sections only. */
+
+/* ── the pillars' green band (Tone green around DeckCareerPrep#pillars). ug-dark.css paints every
+   .tn-dark near-black (`html body main .tn-dark { background-color: #0a0a0a !important }`, and its
+   #242424 hairlines), which beat tone.css's .tn-green ground: the green is put back here, for this band
+   only, with the band's own hairlines in white. ── */
+html body main .tn-dark.tn-green:has(> #pillars) {
+  --surface-page: var(--pg-green-14) !important;
+  --border-decorative: rgb(255 255 255 / 0.14) !important;
+  --border-subtle: rgb(255 255 255 / 0.14) !important;
+  background-color: var(--pg-green-14) !important;
+}
+
+/* the ink on the green cards: ug-dark's #a3a3a3 secondary and #7bc99a brand fall under 4.5:1 on the
+   cards' lighter green (about 2.9 and 3.8), so the band takes a light grey-green and a paler mint */
+html body main .tn-dark.tn-green:has(> #pillars),
+html body main .tn-dark.tn-green:has(> #pillars) [data-theme='dark'] {
+  --content-secondary: rgb(236 246 240 / 0.8) !important;
+}
+html body main #pillars .dcp-card { --content-brand: var(--pg-green-56); --color-ssb-light-9: var(--pg-green-56); }
+
+/* the pillars' stage (DeckGlobalImmersion#pillars): the rail's chosen row takes deck-global's --pg-tile
+   (a near-white fill made for the light page), under the band's white ink: here a white veil instead,
+   its number in mint; the rows on a darker veil than the band's cards */
+@media (width >= 672px) {
+  html body main #pillars .dkg-days { background: rgb(0 0 0 / 0.16) !important; }
+  html body main #pillars .dkg-day:hover { background: rgb(255 255 255 / 0.05) !important; }
+}
+html body main #pillars .dkg-day[aria-selected='true'] { background: rgb(255 255 255 / 0.1) !important; }
+html body main #pillars .dkg-day[aria-selected='true'] .dkg-day-n,
+html body main #pillars .dkg-day[aria-selected='true'] .dkg-day-text b { color: var(--pg-mint) !important; }
+/* phones: the chips on a dark veil, the chosen one on the white veil with a mint rim */
+@media (width < 672px) {
+  html body main #pillars .dkg-day { background: rgb(0 0 0 / 0.18) !important; }
+  html body main #pillars .dkg-day[aria-selected='true'] { border-color: var(--pg-mint) !important; background: rgb(255 255 255 / 0.1) !important; }
+}
+
+/* ── careers on the green band (2026-11-27, the user's ask: "UX issues, make it look good, keep it green").
+   The main page's bento was a card in a card in a card on the green: the outer frame, green tiles a step
+   lighter, a ticker repeating the eyebrow, and the recruiters on near-black tiles. Here one layer: no
+   frame and no ticker; the figures, the press card and the recruiter tiles all one light glass on the
+   green (white 6%, a white 14% hairline); figures white with the lead in a bright mint, labels a soft
+   white, the source a mint tag; on phones two across, the short labels, tighter. ── */
+:root:root:root body main .tn-green .dko .dko-card { border: 0 !important; background: none !important; box-shadow: none !important; overflow: visible; margin-top: var(--space-8); }
+:root:root:root body main .tn-green .dko .dko-ticker { display: none !important; }
+:root:root:root body main .tn-green .dko .dko-bento { padding: 0 !important; gap: var(--space-4) !important; }
+:root:root:root body main .tn-green .dko .dko-figs { gap: var(--space-3) !important; border: 0 !important; background: none !important; }
+:root:root:root body main .tn-green .dko :is(.dko-fig, .dko-press),
+:root:root:root body main .tn-green .dko .peers-flip-face {
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  border-radius: var(--radius-lg) !important;
+  background: rgb(255 255 255 / 0.06) !important;
+  box-shadow: none !important;
+}
+:root:root:root body main .tn-green .dko .dko-fig { padding: var(--space-5) var(--space-6) !important; gap: var(--space-3) !important; }
+:root:root:root body main .tn-green .dko .dko-fig dd { font-size: clamp(1.75rem, 2.4vw, 2.25rem) !important; line-height: 1.05; font-weight: var(--font-weight-medium); color: #fff !important; }
+:root:root:root body main .tn-green .dko .dko-fig[data-lead] dd { color: #8ee6b0 !important; }
+:root:root:root body main .tn-green .dko .dko-fig dt { font-size: 0.875rem !important; line-height: 1.45; color: rgb(236 246 240 / 0.8) !important; }
+:root:root:root body main .tn-green .dko .dko-fig dt small { color: #8ee6b0 !important; }
+:root:root:root body main .tn-green .dko .dko-press { padding: var(--space-5) !important; }
+:root:root:root body main .tn-green .dko :is(.dko-press-kicker, .dko-press-date) { color: #8ee6b0 !important; }
+:root:root:root body main .tn-green .dko :is(.dko-press-by, .dko-clip-sub) { color: rgb(236 246 240 / 0.8) !important; }
+:root:root:root body main .tn-green .dko .dko-recruiters { margin-top: var(--space-12); }
+@media (width >= 1056px) {
+  /* the press card as tall as the figures beside it, its photo filling what is left */
+  :root:root:root body main .tn-green .dko .dko-press { display: flex; flex-direction: column; height: 100%; }
+  :root:root:root body main .tn-green .dko .dko-press .dko-clip-photo { flex: 1 1 auto !important; min-height: 12rem !important; height: auto !important; aspect-ratio: auto !important; object-fit: cover; }
+}
+@media (width < 672px) {
+  :root:root:root body main .tn-green .dko .dko-card { margin-top: var(--space-6); }
+  :root:root:root body main .tn-green .dko .dko-figs { gap: var(--space-2) !important; }
+  :root:root:root body main .tn-green .dko .dko-fig { padding: var(--space-4) !important; gap: var(--space-2) !important; }
+  :root:root:root body main .tn-green .dko .dko-fig dd { font-size: 1.5rem !important; }
+  :root:root:root body main .tn-green .dko .dko-fig dt { font-size: 0.75rem !important; }
+  :root:root:root body main .tn-green .dko .dko-fig dt .dko-long { display: none !important; }
+  :root:root:root body main .tn-green .dko .dko-fig dt .dko-short { display: block !important; }
+  :root:root:root body main .tn-green .dko .dko-recruiters { margin-top: var(--space-8); }
+}
+
+/* ── our proven outcomes on desktop (2026-11-27, the user's ask: "slightly narrower cards, the photo the
+   same size"): the cards three and a bit to the row instead of two and 70%, the photo held at the width
+   it had (40% of the old card, less the inset), the copy column taking the cut ── */
+@media (width >= 1056px) {
+  :root:root body main #built[data-variant='deck'] {
+    --bc-x: calc(100vw - (max(0px, (100vw - var(--size-container-max)) / 2) + var(--space-gutter)) - 2 * var(--space-4));
+    --bc-photo-w: calc(0.4 * var(--bc-x) / 2.7 - var(--space-3));
+  }
+  :root:root body main #built[data-variant='deck'] .bc-row { grid-auto-columns: calc(var(--bc-x) / 3.05) !important; }
+  :root:root body main #built[data-variant='deck'] .bc-card { grid-template-columns: var(--bc-photo-w) minmax(0, 1fr) !important; }
+  :root:root body main #built[data-variant='deck'] .bc-media { width: var(--bc-photo-w) !important; }
+  :root:root body main #built[data-variant='deck'] .bc-body { padding-left: var(--space-3) !important; }
+}

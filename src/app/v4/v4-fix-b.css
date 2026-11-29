@@ -1,0 +1,36 @@
+/* V4 audit pass, sheet b (2026-11-29, the user's ask: "audit web and mweb, fix every unwanted gap and flaw").
+   Loaded after every other V4 sheet. Area: the pillars (.v4-pillars), the faculty (#people), the investors and
+   mentors (#mentors), the Innovation Lab's band and its startups (#sil). */
+
+/* ── the pillars ─────────────────────────────────────────────────────────────────────────────────────── */
+/* the wrapper: /v3's reset gives every .v3-root a screen's height (min-height: 100vh), so wherever the
+   section ran shorter than the window the rest was an empty band over the faculty: 100px at 390 × 844, 124
+   at 768 × 1024, more on any tall window (the user's screenshot). The hero's root already drops it. */
+:root:root:root:root body .v4-root .v4-pillars {
+  min-height: 0;
+}
+/* the controls: the dots box (pillars.css) added its own 24px (32 on phones) over CarouselNav's own top
+   margin, so the arrows sat 56px under the cards where every other row's sit 32, an empty band over the
+   faculty below (the user's screenshot at ~780). One 32px step from the cards at every width, and the box
+   held at the mounted control's height (32 + the 36px arrows) while it mounts, so nothing shifts. */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-dots {
+  margin-top: 0;
+  min-height: 68px;
+}
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-dots .cn {
+  margin-top: 32px;
+}
+/* the header to the cards: /v3's 40px (32 on phones) against the page's 48 (the faculty's, the mentors', the
+   founders', the live projects') and mweb.css's 24 on phones */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil .v3-head {
+  margin-bottom: 48px;
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root .v4-pillars .v3-pil .v3-head {
+    margin-bottom: 24px;
+  }
+}
+/* a card's title to its line: 4px, tighter than every other card's 8 (the founders', the lab startups') */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-card .v3-card-title + .v3-body {
+  margin-top: 8px;
+}

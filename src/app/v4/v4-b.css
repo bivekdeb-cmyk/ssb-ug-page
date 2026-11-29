@@ -1,0 +1,898 @@
+/* v4-b.css: the Innovation Lab and the curriculum (the USPs' header, the rail and its five chapters) on
+   /v4. Scoped to .v4-root; loaded after v4.css. V1's sheets for these parts reach `:root:root:root body
+   main ...` with !important, so every rule here starts one class higher: `:root:root:root body .v4-root
+   main`. The roles are v4.css's (serif titles and figures, Plus Jakarta for the rest, 500 at most).
+
+   One hierarchy down the curriculum:
+     the USPs' header        serif, the title role (28 → 44)
+     a chapter's head        serif, 28 → 40 (each chapter's own section title, a step under the header)
+     a chapter's inner head  serif, 24 → 32 (Global Immersions, Your AI journey)
+     a sub-head over a row   sans 500, 20 (18 on phones, a step over the cards' 17)
+     a card's title          sans 500, the card role (17 → 18), 1.3
+     a card's text           sans 400, 15 (12 on phones), 1.55 (1.5 on phones), ink 2
+     chips, tags and tabs    sans 500, 12, normal tracking
+     eyebrows                sans 500, 12 caps (11 on phones), 0.1em
+   Nothing heavier than 500, nothing clamped (section 8).
+   Figures: Source Serif 4 at the display weight (400), in ink 1; the venture fund's alone in mint. */
+
+/* ── 0. the chapter tag ("01 Immersions") and the heads ─────────────────────────────────────────────── */
+:root:root:root body .v4-root main .dk-usp-tag {
+  gap: 10px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--v4-line) !important;
+  background: var(--v4-card) !important;
+  font-size: 12px !important;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dk-usp-num {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--v4-mint) !important;
+  color: var(--v4-ground) !important;
+  font-size: 12px;
+  font-weight: 500 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* a chapter's head: its first section's title */
+:root:root:root body .v4-root main .dk-usp > section:nth-child(2) h2 {
+  font-size: clamp(1.75rem, 1.4325rem + 1.3015vw, 2.5rem) !important;
+  line-height: 1.12 !important;
+}
+/* a chapter's inner head: a section after the first (the global immersions, the AI journey) */
+:root:root:root body .v4-root main .dk-usp > :nth-child(n + 3) h2 {
+  font-size: clamp(1.5rem, 1.2885rem + 0.8677vw, 2rem) !important;
+  line-height: 1.15 !important;
+}
+/* the rhythm: a chapter's inner sections 64px under the row before (they sat 128px apart, further than
+   the chapters themselves at 112), so the chapters read as the larger break */
+@media (width >= 672px) {
+  :root:root:root body .v4-root main .dk-usp > :is(section.dkg, .pv-page) {
+    padding-top: 0 !important;
+  }
+}
+/* the heads' lines: the lead role in ink 2, a measure that keeps them to two or three lines */
+:root:root:root body .v4-root main :is(.dk-usp, .dk-usp-head) p.type-body-lg {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+/* the sub-heads over the rows (Backed at every step, The 4 products you'll ship, Built with AI at
+   Scaler, Where Scaler students intern, Student testimonials; the lab's startups): one sans step,
+   20px medium, a hair tight */
+:root:root:root
+  body
+  .v4-root
+  main
+  :is(.dk-usp .dk-facts-head, .dk-usp .in-people-title, .dk-usp .in-reels-title, #sil .lab-sub) {
+  font-family: var(--v4-sans) !important;
+  font-size: 1.25rem !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--v4-ink-1) !important;
+}
+@media (width < 672px) {
+  :root:root:root
+    body
+    .v4-root
+    main
+    :is(.dk-usp .dk-facts-head, .dk-usp .in-people-title, .dk-usp .in-reels-title, #sil .lab-sub) {
+    font-size: 1.125rem !important;
+  }
+}
+
+/* the cards' titles: the card role, medium, 1.3 */
+:root:root:root
+  body
+  .v4-root
+  main
+  :is(
+    .dk-usp .dk-card-title,
+    .dk-usp .dk-biz-title,
+    .dk-usp .dk-track-title,
+    .dk-usp .lp-title,
+    .dk-usp .sj-ai-text h3,
+    .dk-usp .dkg-day-title,
+    #sil .bc-name
+  ) {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+}
+/* the cards' text: the card-text role (15; 14 on phones), 1.55, ink 2 */
+:root:root:root
+  body
+  .v4-root
+  main
+  :is(.dk-usp .dk-card-text, .dk-usp .dk-biz-points > li, .dk-usp .sj-ai-text p, #sil .bc-blurb) {
+  font-size: var(--tp-card) !important;
+  line-height: 1.55 !important;
+  font-weight: 400 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* the tags on the cards: 12px, medium, on a quiet mint wash */
+:root:root:root body .v4-root main .dk-usp .dk-fact-tag {
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgb(118 196 150 / 0.1) !important;
+  color: var(--v4-mint) !important;
+  font-size: 12px !important;
+  line-height: 1.4;
+  font-weight: 500 !important;
+  letter-spacing: normal;
+}
+
+/* ── 1. the rail's side list (desktop) and its pill (below desktop) ─────────────────────────────────── */
+@media (width >= 1056px) {
+  :root:root:root body .v4-root main .cr-list {
+    gap: 2px;
+  }
+  :root:root:root body .v4-root main .cr-item {
+    gap: 14px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    color: var(--v4-ink-2);
+  }
+  :root:root:root body .v4-root main .cr-item:hover {
+    background: rgb(237 234 224 / 0.04);
+  }
+  :root:root:root body .v4-root main .cr-item[aria-current='true'] {
+    background: var(--v4-card);
+    box-shadow: inset 0 0 0 1px var(--v4-line);
+  }
+  /* the numbers: serif figures, as the page's other numbers; mint on the chapter in view */
+  :root:root:root body .v4-root main .cr-num {
+    min-width: 1.25em;
+    font-family: var(--v4-serif);
+    font-size: 1rem;
+    line-height: 1.3;
+    font-weight: 400 !important;
+    font-variant-numeric: lining-nums tabular-nums;
+    color: var(--v4-ink-3);
+    transition: color 200ms ease;
+  }
+  :root:root:root body .v4-root main .cr-label {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    font-weight: 500 !important;
+    color: var(--v4-ink-2);
+    transition: color 200ms ease;
+  }
+  :root:root:root body .v4-root main .cr-item:hover .cr-label {
+    color: var(--v4-ink-1);
+  }
+  :root:root:root body .v4-root main .cr-item[aria-current='true'] .cr-num {
+    color: var(--v4-mint);
+  }
+  :root:root:root body .v4-root main .cr-item[aria-current='true'] .cr-label {
+    color: var(--v4-ink-1);
+  }
+}
+@media (width < 1056px) {
+  :root:root:root body .v4-root main .cr-list {
+    border-color: var(--v4-line-strong);
+    background: var(--v4-card);
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+  :root:root:root body .v4-root main .cr-item {
+    gap: 8px;
+    color: var(--v4-ink-2);
+  }
+  :root:root:root body .v4-root main .cr-item :is(.cr-num, .cr-label) {
+    font-weight: 500 !important;
+  }
+  :root:root:root body .v4-root main .cr-item .cr-num {
+    color: var(--v4-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  :root:root:root body .v4-root main .cr-item[aria-current='true'] {
+    background: var(--v4-ink-1);
+    color: var(--v4-ground);
+  }
+  :root:root:root body .v4-root main .cr-item[aria-current='true'] :is(.cr-num, .cr-label) {
+    color: var(--v4-ground);
+  }
+}
+
+/* ── 2. chapter 01, immersions ──────────────────────────────────────────────────────────────────────── */
+/* the domestic feature card's kicker: the page's eyebrow */
+:root:root:root body .v4-root main .dk-usp .dk-track-label {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em;
+}
+/* the trips' cards: the logo row, then the title, then the line, 6px apart */
+:root:root:root body .v4-root main .dk-usp .dk-trips .dk-card-text {
+  margin-top: 6px;
+}
+/* the global immersions' list: serif numbers, the place medium, its line ink 2 */
+:root:root:root body .v4-root main .dk-usp .dkg .dkg-day-n {
+  font-family: var(--v4-serif);
+  font-size: 1.375rem;
+  line-height: 1;
+  font-weight: 400 !important;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--v4-ink-3);
+}
+:root:root:root body .v4-root main .dk-usp .dkg .dkg-day[aria-selected='true'] .dkg-day-n {
+  color: var(--v4-mint);
+}
+:root:root:root body .v4-root main .dk-usp .dkg .dkg-day-text b {
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .dk-usp .dkg .dkg-day-text span {
+  font-size: 13px;
+  line-height: 1.45;
+}
+/* the stage's chip and line over the photo: 12px chip, a forest glass rather than grey */
+:root:root:root body .v4-root main .dk-usp .dkg .dkg-chip {
+  border-color: rgb(237 234 224 / 0.22) !important;
+  background: rgb(8 19 13 / 0.5) !important;
+  color: var(--v4-ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .dk-usp .dkg .dkg-line {
+  font-size: 15px !important;
+  line-height: 1.55 !important;
+  color: rgb(237 234 224 / 0.88) !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root main .dk-usp .dkg .dkg-day-n {
+    font-size: 1rem;
+  }
+  :root:root:root body .v4-root main .dk-usp .dkg .dkg-day-text b {
+    font-size: 0.875rem;
+  }
+  :root:root:root body .v4-root main .dk-usp .dkg .dkg-line {
+    font-size: 14px !important;
+  }
+}
+
+/* ── 3. chapter 02, the four businesses and their backing ──────────────────────────────────────────── */
+/* the pillars' engraved art (content/v4.ts), cut out of its black (public/pillars/cut/, transparent) and set
+   on a deep brand green so it pops off the forest card
+   (2026-11-29, the user's ask); the plate inset in the card, the art shown whole (16:9 into 16:9) */
+:root:root:root body .v4-root main .dk-biz-media:has(> img[src^='/pillars/']) {
+  margin: 8px 8px 0;
+  border-radius: var(--radius-inset);
+  /* a deep brand green, flat (2026-11-29, the user's asks: darker, then no gradients) */
+  background: #136640 !important; /* flat: no gradients (the user's ask) */
+  box-shadow: none;
+}
+:root:root:root body .v4-root main .dk-biz-media > img[src^='/pillars/'] {
+  inset: 2% 3%;
+  width: 94%;
+  height: 96%;
+  object-fit: contain;
+  object-position: 50% 50%;
+}
+/* the card: the forest card, its text 20px in (16 on phones, section 9), the card rule (section 10) */
+:root:root:root body .v4-root main .dk-usp .dk-biz {
+  border-color: var(--v4-line) !important;
+  background-color: var(--v4-card) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-body {
+  gap: 0 !important;
+  padding: 20px !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-points {
+  gap: 6px;
+  margin: 8px 0 16px !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-points > li {
+  gap: 8px;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-points svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  color: var(--v4-mint);
+}
+/* the ventures' panel at the card's foot: the inner card, not the ground's grey; its label the eyebrow
+   (12px, not 11), each venture's name and figure medium over its line in ink 2 */
+:root:root:root body .v4-root main .dk-usp .dk-biz-proof--panel {
+  gap: 4px !important;
+  padding: 16px !important; /* a panel inside the card: 16 at every width */
+  border-radius: 6px;
+  background: var(--v4-card-in) !important;
+  box-shadow: none !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-proof-k {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--v4-mint) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-ventures {
+  gap: 10px;
+  margin-top: 6px;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-ventures .dk-biz-proof-t {
+  font-size: 14px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-proof-t strong {
+  font-weight: 500;
+  color: var(--v4-mint);
+}
+:root:root:root body .v4-root main .dk-usp .dk-biz-venture-line {
+  margin-top: 1px;
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  font-weight: 400 !important;
+  color: var(--v4-ink-2) !important;
+}
+@media (width < 672px) {
+  /* (the card's and the panel's padding on phones: section 9) */
+  :root:root:root body .v4-root main .dk-usp .dk-biz-ventures .dk-biz-proof-t {
+    font-size: 13px !important;
+  }
+  :root:root:root body .v4-root main .dk-usp .dk-biz-venture-line {
+    font-size: 12px !important;
+  }
+}
+
+/* the backing cards: the fund in the same card as the other two (2026-11-29, the user's ask), not V1's
+   brighter green or a lifted fill */
+:root:root:root body .v4-root main .dk-facts > li[data-feature] {
+  background-color: var(--v4-card) !important;
+  border-color: var(--v4-line) !important;
+}
+/* "₹5 Cr Venture fund" on one line at the other cards' title size (2026-11-29, the user's ask): the figure
+   and the title side by side, both in the off-white, the line under them on its own row */
+:root:root:root body .v4-root main .dk-facts > li[data-feature] .dk-photo-card-body {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: baseline !important;
+  column-gap: 0.3em !important;
+}
+:root:root:root body .v4-root main .dk-facts > li[data-feature] :is(.dk-fact-figure, .dk-card-title) {
+  margin: 0 !important;
+  font-family: var(--v4-sans) !important;
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+  white-space: nowrap;
+}
+:root:root:root body .v4-root main .dk-facts > li[data-feature] :is(.dk-fact-figure, .dk-card-title) {
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dk-facts > li[data-feature] .dk-card-text {
+  flex-basis: 100%;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-photo-card-body {
+  gap: 6px;
+}
+
+/* ── 4. chapter 03, the AI products ─────────────────────────────────────────────────────────────────── */
+/* the three steps' panels: one forest panel each (V1's bright green glow and the second card's pale mint
+   read as another page here), flat (no gradients), the hairline grid kept */
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-step-art {
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(30% - 0.5px),
+      rgb(237 234 224 / 0.06) 30%,
+      transparent calc(30% + 0.5px)
+    ),
+    linear-gradient(
+      to right,
+      transparent calc(14% - 0.5px),
+      rgb(237 234 224 / 0.06) 14%,
+      transparent calc(14% + 0.5px)
+    ),
+    #0e2a1b !important;
+  box-shadow: inset 0 0 0 1px rgb(237 234 224 / 0.08);
+  color: var(--v4-ink-1);
+}
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-step-art::before,
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-step-art::after {
+  content: none !important;
+}
+/* the tools' tiles: a lighter inner tile so the marks keep their colours; the "+17" in ink */
+:root:root:root body .v4-root main .dk-usp .dk-step-tools li {
+  border-color: rgb(237 234 224 / 0.14) !important;
+  background: rgb(237 234 224 / 0.92) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-step-tools li.dk-step-more {
+  background: rgb(237 234 224 / 0.1) !important;
+  color: var(--v4-ink-1) !important;
+  font-size: 12px;
+  font-weight: 500 !important;
+}
+/* the badges: a forest glass, 12px medium */
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-step-badges span {
+  border: 1px solid rgb(237 234 224 / 0.18) !important;
+  background: rgb(8 19 13 / 0.45) !important;
+  color: var(--v4-ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+/* the mentors: the faces on the panel, their names in ink */
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-avatar {
+  border-color: rgb(237 234 224 / 0.3) !important;
+  background: rgb(237 234 224 / 0.1) !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-avatar-name {
+  background: none !important;
+  color: var(--v4-ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+/* the figures (4+, 3): serif at the display weight, in tiles on the panel */
+:root:root:root body .v4-root main .dk-usp .dk-step-figures > div {
+  border-color: rgb(237 234 224 / 0.14) !important;
+  background: rgb(8 19 13 / 0.35) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-step-figures dd {
+  font-size: 2.5rem !important;
+  line-height: 1 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-step-figures dt {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* the steps' bodies: 16px in, title then line 6px under */
+:root:root:root body .v4-root main .dk-usp .dk-step-body {
+  gap: 6px;
+}
+/* the products' pictures: on their own pale panel, a hairline round the photo */
+:root:root:root body .v4-root main .dk-usp .dk-photo-card > img.dk-product-img {
+  box-shadow: inset 0 0 0 1px rgb(237 234 224 / 0.06);
+}
+
+/* the AI journey's cards (Curriculum part="ai"): the card's text at the card-text role (V1 sets it 12px),
+   the term tag a forest glass, the tools' names 13px medium */
+:root:root:root body .v4-root main .dk-usp .sj-ai-card {
+  border-color: var(--v4-line) !important;
+  background-color: var(--v4-card) !important;
+}
+:root:root:root body .v4-root main .dk-usp .sj-ai-card .sj-ai-media {
+  background: var(--v4-card-in) !important;
+}
+:root:root:root body .v4-root main .dk-usp .sj-ai-tag {
+  border: 1px solid rgb(237 234 224 / 0.2) !important;
+  background: rgb(8 19 13 / 0.6) !important;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+:root:root:root body .v4-root main .dk-usp .sj-ai-tag span {
+  color: var(--v4-ink-1) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em;
+}
+:root:root:root body .v4-root main .dk-usp .sj-ai-text {
+  gap: 6px;
+}
+:root:root:root body .v4-root main .dk-usp .sj-ai-card .sj-eyebrow {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .dk-usp .sj-ai-tools span {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .dk-usp .sj-tool-mono {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+/* ── 5. chapter 04, the live projects ───────────────────────────────────────────────────────────────── */
+/* the briefs over their photos: the company's name (where there is no logo) medium, the line 0.85 ink */
+:root:root:root body .v4-root main .dk-usp .lp-company {
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .dk-usp .lp-desc {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: rgb(237 234 224 / 0.85) !important;
+}
+
+/* ── 6. chapter 05, the internships ─────────────────────────────────────────────────────────────────── */
+/* the figures' panel: one frame, cells on the forest card split by hairlines; each cell its eyebrow, the
+   figure in serif (the figure role, held to its cell), then what it counts */
+:root:root:root body .v4-root main .dk-usp .in-boxes {
+  border-color: var(--v4-line) !important;
+  background: var(--v4-line) !important;
+}
+:root:root:root body .v4-root main .dk-usp .in-boxes > li.pl-figure-box {
+  padding: 20px !important; /* the card rule: no image, 20 (16 on phones) */
+  background: var(--v4-card) !important;
+}
+:root:root:root body .v4-root main .dk-usp .in-boxes [data-card-body] {
+  gap: 10px !important;
+  min-width: 0;
+}
+:root:root:root body .v4-root main .dk-usp .in-boxes .type-eyebrow {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em;
+}
+:root:root:root body .v4-root main .dk-usp .in-boxes p.type-h1 {
+  font-size: clamp(2rem, 1.2rem + 1.8vw, 2.75rem) !important;
+  line-height: 1 !important;
+  font-weight: var(--v4-w-display) !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dk-usp .in-boxes [data-card-body] > p:last-child {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root body .v4-root main .dk-usp .in-functions-line {
+  margin-top: 14px;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  color: var(--v4-ink-2) !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root main .dk-usp .in-boxes > li.pl-figure-box {
+    padding: 16px !important;
+  }
+  :root:root:root body .v4-root main .dk-usp .in-boxes [data-card-body] {
+    gap: 8px !important;
+  }
+  :root:root:root body .v4-root main .dk-usp .in-boxes p.type-h1 {
+    font-size: 1.75rem !important;
+  }
+  :root:root:root body .v4-root main .dk-usp .in-boxes [data-card-body] > p:last-child {
+    font-size: 13px !important;
+  }
+}
+@media (width < 360px) {
+  :root:root:root body .v4-root main .dk-usp .in-boxes p.type-h1 {
+    font-size: 1.5rem !important;
+  }
+}
+/* the testimonials' reels: the ground's green behind the posters (V1's #111 grey), the copy medium */
+:root:root:root body .v4-root main .dk-usp .in-reel {
+  background: var(--v4-ground-2) !important;
+}
+:root:root:root body .v4-root main .dk-usp .in-reel-name {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .dk-usp .in-reel-line {
+  font-weight: 500 !important;
+}
+
+/* ── 7. the Innovation Lab ──────────────────────────────────────────────────────────────────────────── */
+/* the band's figures: one strip on the forest card, a hairline round it; each figure in serif at the
+   display weight, in ink 1 (V1's sans in the logo green), what it counts under it in ink 2 */
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stats {
+  padding: 24px 8px !important;
+  border: 1px solid var(--v4-line) !important;
+  background-color: var(--v4-card) !important;
+}
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat {
+  min-width: 0;
+  padding-inline: 24px;
+}
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat + .lab-stat {
+  border-left-color: var(--v4-line);
+}
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat-value {
+  font-family: var(--v4-serif) !important;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-size: var(--v4-t-figure) !important;
+  line-height: 1 !important;
+  font-weight: var(--v4-w-display) !important;
+  letter-spacing: -0.02em !important;
+  white-space: nowrap;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat-label {
+  margin-top: 10px !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* the band's line under its title: the lead role, a measure */
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-copy p.type-body-lg {
+  max-width: 40rem;
+}
+@media (width < 1056px) {
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stats {
+    padding: 20px 4px !important;
+  }
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat {
+    padding-inline: 20px;
+  }
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stats {
+    row-gap: 20px !important;
+    padding: 20px 4px !important;
+  }
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat {
+    padding-inline: 16px !important;
+  }
+  /* two columns: the hairline between the columns only (V1's ran down the left of rows two and three) */
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat:nth-child(odd) {
+    border-left: 0 !important;
+  }
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat:nth-child(even) {
+    border-left: 1px solid var(--v4-line) !important;
+  }
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat-value {
+    font-size: 2rem !important;
+  }
+  :root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat-label {
+    margin-top: 6px !important;
+    font-size: 13px !important;
+  }
+}
+/* the lab's startups (BuiltCards id="sil"): the sector eyebrow 12px medium, the founders' line meta */
+:root:root:root body .v4-root main #sil .bc-k {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em;
+}
+:root:root:root body .v4-root main #sil .bc-by {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+  color: var(--v4-ink-3) !important;
+}
+:root:root:root body .v4-root main #sil .bc-card {
+  border-color: var(--v4-line) !important;
+  background-color: var(--v4-card) !important;
+}
+
+/* the global immersions' stage a little shorter (2026-11-29, the user's ask): 440px from the tablet up
+   (was 544); the destinations' list beside it follows its height */
+@media (width >= 672px) {
+  :root:root:root body .v4-root main .dkg .dkg-stage {
+    min-height: 27.5rem !important;
+    height: 27.5rem !important;
+  }
+}
+
+/* ── 8. one text system (2026-11-29, the UX pass) ───────────────────────────────────────────────────────
+   Measured at 1440, 768, 390 and 320 across the lab and the curriculum: what still ran at 600, the chips at
+   three sizes, the phone tabs at two, and the copy V1 clamps. */
+/* no semibold: a net under the sections' own rules (v4.css's sets b and strong 600) */
+.v4-root
+  :is(.dk-usp, .dk-usp-head, .cr-nav, #sil, section[aria-labelledby='sil-band-title'])
+  :where(b, strong) {
+  font-weight: 500;
+}
+/* the chips (the immersions' and the businesses' badges, ssx-ui's Badge at 600 and 13px): the chips' role */
+:root:root:root
+  body
+  .v4-root
+  main
+  :is(.dk-usp, .dk-usp-head, #sil, section[aria-labelledby='sil-band-title'])
+  [data-slot='badge'] {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+/* the AI journey's term tabs ("Term 01"): both words medium, normal tracking */
+:root:root:root:root body .v4-root main .dk-usp .sj-ai-tab :is(.dkg-day-n, b) {
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+}
+/* "Our learners are now creating impact at": an eyebrow, in caps at every width (V1 drops the caps on
+   phones) */
+:root:root:root:root body .v4-root main .dk-usp .in-companies .type-eyebrow {
+  text-transform: uppercase !important;
+}
+
+/* every copy up front: the lab's startups' blurbs (5 lines) and founders (one line, an ellipsis), the AI
+   journey's cards (2 lines), the destinations' lines (an ellipsis) */
+:root:root:root body .v4-root main :is(#sil .bc-blurb, .dk-usp .sj-ai-desc) {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: visible !important;
+}
+:root:root:root body .v4-root main :is(#sil .bc-by, .dk-usp .dkg-day-text > *) {
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+@media (width < 672px) {
+  /* the live projects' phone cards: the brief's name and its line in full (V1 held them to one line and
+     two); the 3:2 card a floor, not a cap, so a longer brief grows its card (the row's cards grow together) */
+  :root:root:root body .v4-root main .dk-usp #live-projects .lp-phone-row :is(.lp-title, .lp-desc) {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    overflow: visible !important;
+  }
+  /* each card fills its column (82vw, ug.css): ug.css's 16:10 on the li, with this floor, drew it 354px wide
+     in a 320px column, so each card ran 18px under the next. The ratio stands down; the floor is the
+     column's 16:10 */
+  :root:root:root body .v4-root main .dk-usp #live-projects .lp-phone-row > li {
+    width: auto !important;
+    aspect-ratio: auto !important;
+    min-height: calc(82vw * 10 / 16);
+  }
+
+  /* the cards' text and the ventures' lines at the body's 1.5 (12 / 18), as the rest of the page */
+  :root:root:root:root
+    body
+    .v4-root
+    main
+    :is(
+      .dk-usp .dk-card-text,
+      .dk-usp .dk-biz-points > li,
+      .dk-usp .sj-ai-text p,
+      .dk-usp .dk-biz-venture-line,
+      #sil .bc-blurb
+    ) {
+    line-height: 1.5 !important;
+  }
+
+  /* the chapter tag ("01 Immersions"): a chip, 12px medium (v4.css's phone list made it an 11px eyebrow
+     without the caps) */
+  :root:root:root:root body .v4-root :is(#v4-w, main) .dk-usp-tag :is(span, .dk-usp-num) {
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+    letter-spacing: normal !important;
+  }
+  :root:root:root:root body .v4-root :is(#v4-w, main) .dk-usp-tag .dk-usp-num {
+    letter-spacing: 0.04em !important;
+  }
+
+  /* the destinations' tabs (01 Singapore ...): the term tabs' chip, 12px medium, the number in sans in ink 3
+     (a 14px serif number beside a 14px name; the term tabs beside them run 12) */
+  :root:root:root:root body .v4-root main .dk-usp .dkg .dkg-days .dkg-day-n {
+    font-family: var(--v4-sans) !important;
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+    font-weight: 500 !important;
+    letter-spacing: normal !important;
+  }
+  :root:root:root:root body .v4-root main .dk-usp .dkg .dkg-days .dkg-day-text b {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+    font-weight: 500 !important;
+  }
+}
+
+/* ── 9. phones: every card's and panel's inner padding 16px (2026-11-29, the user's rule) ─────────────────
+   Measured at 390: the cards' words sat 12 to 24px in. Where a card's own padding insets its photo by 8px
+   (the lab's startups, the domestic feature card), its body adds 8px, so the words sit 16px in too. */
+@media (width < 672px) {
+  /* the businesses (and the ventures' panel at their foot), the backing and the trips' cards */
+  :root:root:root:root
+    body
+    .v4-root
+    main
+    .dk-usp
+    :is(.dk-biz-body, .dk-biz-proof--panel, .dk-photo-card-body) {
+    padding: 16px !important;
+  }
+  /* the domestic feature card: its photo inset 8px (the card's padding), the body 8px more (section 10) */
+  :root:root:root:root body .v4-root main .dk-usp .dk-track {
+    gap: 0 !important; /* the body's own top padding is the gap under the photo */
+  }
+  :root:root:root:root body .v4-root main .dk-usp .dk-track-body {
+    padding: 16px 8px 8px !important;
+  }
+  /* the AI steps: the art panel and the step's body */
+  :root:root:root:root body .v4-root main .dk-usp .dk-steps > li :is(.dk-step-art, .dk-step-body) {
+    padding: 16px !important;
+  }
+  /* the AI journey's cards: the text and the tools' strip */
+  :root:root:root:root body .v4-root main .dk-usp .sj-ai-card .sj-ai-text {
+    padding: 16px 16px 0 !important;
+  }
+  :root:root:root:root body .v4-root main .dk-usp .sj-ai-card .sj-ai-open {
+    padding: 16px !important;
+  }
+  /* the global immersions' stage: the words over the photo */
+  :root:root:root:root body .v4-root main .dk-usp .dkg .dkg-copy {
+    padding: 16px !important;
+  }
+  /* the lab's figures: 16px round the strip's cells */
+  :root:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stats {
+    padding: 16px 0 !important;
+  }
+  :root:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] .lab-stat {
+    padding-inline: 16px !important;
+  }
+  /* the lab's startups: the logo band inset 8px (the card's padding), the body 8px more (section 10) */
+  :root:root:root:root body .v4-root main #sil .bc-body {
+    padding: 0 8px 8px !important;
+  }
+}
+/* phones: the AI journey (the curriculum's own page shell, .pv-page) on the page's 20px side margin (it
+   held 16), its cards' row bleeding to the screen's edges from the same inset */
+@media (width < 672px) {
+  :root:root:root:root body .v4-root main .dk-usp .pv-page {
+    padding-inline: var(--space-gutter, 20px) !important;
+    overflow-x: clip; /* a guard: nothing in the journey widens the page */
+  }
+  /* the term tabs bleed by the same gutter (they ran 4px past the screen while the shell held 16) and scroll
+     inside their own box */
+  :root:root:root:root body .v4-root main .dk-usp .sj-ai-tabs {
+    margin-inline: calc(-1 * var(--space-gutter, 20px)) !important;
+    padding-inline: var(--space-gutter, 20px) !important;
+    overflow-x: auto !important;
+  }
+  :root:root:root:root body .v4-root main .dk-usp .sj-ai-track {
+    margin-inline: calc(-1 * var(--space-gutter, 20px)) !important;
+    padding-inline: var(--space-gutter, 20px) !important;
+    scroll-padding-inline: var(--space-gutter, 20px) !important;
+  }
+}
+
+/* ── 10. one card (2026-11-29, the user's rule: "the image has the least padding, the content has more
+   padding than the image, consistent all over the website in every card"). A card's photo or illustration
+   sits 8px in from the card's edges (top and sides; top, side and foot for a side-by-side card) with the
+   4px inset corner (corners.css); its words sit 20px in on every side (16 on phones, section 9). Not the
+   cards whose copy sits on a full photo (the global immersion's stage, the live projects): their copy keeps
+   its 20 / 16 over the photo. ── */
+/* the photo cards: the backing, the trips, the AI products and builds, the internships */
+:root:root:root:root body .v4-root main .dk-usp .dk-photo-card > img {
+  margin: 8px 8px 0 !important;
+  width: calc(100% - 16px) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-photo-card-body {
+  padding: 20px !important;
+}
+/* the domestic feature card: the photo on the card's 8px padding, the body 12 more (20 from the edge) */
+:root:root:root:root body .v4-root main .dk-usp .dk-track {
+  padding: 8px !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-track-body {
+  padding: 12px !important;
+}
+/* the AI steps: the art panel 8px in, its corners the inset's; the step's words 20 in */
+:root:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-step-art {
+  margin: 8px 8px 0 !important;
+  border-radius: var(--radius-inset) !important;
+}
+:root:root:root body .v4-root main .dk-usp .dk-steps > li .dk-step-body {
+  padding: 20px !important;
+}
+/* the AI journey's cards: the term's photo 8px in (it ran flush to the card's top and sides) */
+:root:root:root:root body .v4-root main .dk-usp .sj-ai-card .sj-ai-media {
+  margin: 8px 8px 0 !important;
+  border-radius: var(--radius-inset) !important;
+}
+/* the lab's startups: the logo band on the card's 8px padding, the body 12 more */
+:root:root:root:root body .v4-root main #sil .bc-card {
+  padding: 8px !important;
+}
+:root:root:root body .v4-root main #sil .bc-body {
+  padding: 12px 12px 12px 0 !important; /* its left edge is the grid's 20px gap from the photo */
+}
+/* from 672px the photo is laid absolutely at the card's 12px: 8 in, its right edge where it was (40%) */
+@media (width >= 672px) {
+  :root:root:root:root body .v4-root main #sil .bc-media {
+    top: 8px !important;
+    left: 8px !important;
+    width: calc(40% - 8px) !important;
+    height: calc(100% - 16px) !important;
+  }
+}
+/* the lab's photo mosaic: its scroll moment scales the outer tiles past the screen (at 390 a tile reached
+   512px and the page scrolled sideways), clipped at the band's sides as campus life's (clip: no scroll box,
+   so the sticky stage inside it holds) */
+:root:root:root body .v4-root main section[aria-labelledby='sil-band-title'] {
+  overflow-x: clip;
+}

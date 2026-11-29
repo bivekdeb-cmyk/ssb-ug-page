@@ -289,7 +289,22 @@ html body .tn-dark[data-theme='dark'],
 html body .dkft-wrap,
 html body .ugh { --surface-page: #000 !important; background-color: #000 !important; }
 html body main { --ug-card: #121212; --ug-card-in: #1a1a1a; --ug-card-edge: #242424; }
-/* headings: ink 1, never pure white */
+/* the green bands (Tone green, 2026-11-27, the stakeholders' ask: not black throughout): the brand's
+   deep green as the ground, cards a step lighter in the same green, white hairlines, and the
+   secondary ink and the mint lifted so they keep their contrast on it */
+html body main .tn-dark.tn-green,
+html body .tn-dark.tn-green[data-theme='dark'],
+html body .tn-dark.tn-green [data-theme='dark'] {
+  --surface-page: var(--pg-green-14) !important;
+  background-color: var(--pg-green-14) !important;
+  --ug-card: color-mix(in srgb, var(--pg-green-24) 88%, white);
+  --ug-card-in: color-mix(in srgb, var(--pg-green-24) 82%, white);
+  --ug-card-edge: rgb(255 255 255 / 0.14);
+  --border-decorative: rgb(255 255 255 / 0.14) !important;
+  --border-subtle: rgb(255 255 255 / 0.14) !important;
+  --content-secondary: rgb(236 246 240 / 0.8) !important;
+  --ug-ink-2: rgb(236 246 240 / 0.8);
+}/* headings: ink 1, never pure white */
 html body :is(main, footer) :is(h1, h2, h3, h4) { color: var(--ug-ink-1); }
 /* every supporting line: ink 2 (the earlier rule set a see-through white) */
 html body :is(main, footer) :is(

@@ -6,12 +6,16 @@
 // Stand-in photos (Unsplash, free licence; hotlinked from images.unsplash.com, credited in
 // public/media/CREDITS.md) fill every slot that has no photo of our own yet. They show places and
 // things, never a stand-in face for a named student.
+import { admissionsV4 } from '@/content/admissions';
+import type { AdmissionsContent } from '@/sections/admissions/AdmissionsV4';
+
 export const WAITLIST = '#waitlist';
 export const BROCHURE = '#brochure';
 
 /** The hero's three headline options (the deck's); the page shows `?hero=1|2|3`, option 1 unless asked. */
 export const heroTitles = [
-  'A UG Program built for the next generation of founders & business leaders',
+  // the no-break spaces as deckHero.title's (content/deck.ts): three lines on a phone
+  'A UG Program built for the\u00a0next generation of founders\u00a0&\u00a0business\u00a0leaders',
   'India’s first AI-proof UG Program for future founders & business leaders.',
   'A UG Program for future founders & business leaders, built on real-world exposure',
 ];
@@ -27,11 +31,26 @@ export const proof = [
 
 export const vision = {
   eyebrow: 'The vision',
-  title: 'Vision behind the programme.',
+  title: 'Vision behind the programme.|Watch the launch film.',
   // PLACEHOLDER: the launch video is to come
   // PLACEHOLDER poster: the campus film's, until the launch video arrives
   poster: '/media/campus-film-poster.jpg',
   mediaLabel: 'Launch video: the vision behind the programme',
+};
+
+/** Slice A: the vision, on the /admission page's video band (AdmissionVideo), in the page's first green
+ *  Tone. The deck gives the heading and "[Launch video]" only, so no line under the title. */
+export const ugA_vision = {
+  eyebrow: vision.eyebrow,
+  title: vision.title,
+  cta: 'Watch the launch video',
+  video: {
+    // PLACEHOLDER: SSB's "Program Overview" on YouTube until the UG launch video is out
+    id: 'XLEGsivJZHM',
+    title: vision.mediaLabel,
+    // PLACEHOLDER poster: the campus film's
+    image: vision.poster,
+  },
 };
 
 /** Section 3, part 1: what Scaler students did before 20. `kicker` = venture · school. */
@@ -289,12 +308,95 @@ export const pillars = {
   ] as { icon: PillarIcon; short: string; image: string; stat: { value: string; label: string }; examples: { image: string; title: string; text: string }[]; title: string; line: string; points: string[] }[],
 };
 
+/** Section 4 as the short overview (slice B, 2026-11-27, the stakeholders' ask: no photos, one card per
+ *  pillar on `DeckCareerPrep`'s figure cards). Every pillar's title, line and three points are the
+ *  deck's; the figure is lifted out of the line or a point (so it is said once, not twice), and the
+ *  live projects' "4" is the deck's own chip (its pillar 4). The depth is the curriculum rail's. */
+/** Section 4, the six pillars on the main page's photo stage (DeckGlobalImmersion with `id="pillars"`,
+ *  2026-11-27): a pillar a stop, its photo the one the UG page's own pillar stage used (git 14ae735);
+ *  the rail names each by its short name. */
+export const ugB_pillars = {
+  eyebrow: 'Pillars of the programme',
+  title: 'Graduate with 3 career pathways.|Scale your startup, grow your family business, or get placed at a top startup/ MNC.',
+  railLabel: 'The six pillars of the programme',
+  days: [
+    {
+      label: 'Faculty & peers',
+      chip: 'Pillar 01',
+      place: '',
+      title: 'World-class faculty, mentors & peers',
+      // the deck's line is the figure
+      stat: { value: '250+', label: 'hours with the people who build, run and fund companies' },
+      points: [
+        'Curriculum built by Founders, CXOs & Industry leaders',
+        'Professors from Stanford, Oxford, IIM & ISB',
+        'A selective cohort, plus talented SST & PGP peers',
+      ],
+      image: { src: '/campus/class-fireside.webp', alt: 'A fireside session with students in a Scaler classroom' },
+    },
+    {
+      label: '4 real businesses',
+      chip: 'Pillar 02',
+      place: '',
+      title: 'Build 4 real businesses',
+      line: 'A MicroSaaS tool, a D2C brand, a content channel and your own startup.',
+      stat: { value: '₹5 Cr', label: 'venture fund & VC Demo Days with 50+ investors' },
+      points: ['Access to Scaler Innovation Lab & SST tech co-founders', 'Content Creator Lab to support your creator-preneur journey'],
+      image: { src: '/media/d2c-bazaar-800.webp', alt: 'Students selling their own D2C brand at a market stall' },
+    },
+    {
+      label: 'Internships',
+      chip: 'Pillar 03',
+      place: '',
+      title: 'Internships from Year 1',
+      line: 'Work inside real companies from your first summer',
+      stat: { value: '1,200+', label: 'hiring partners across MNCs & AI companies' },
+      points: ['Founder’s office & EIR roles at top Indian startups', '12+ global internships across Singapore, Dubai, etc'],
+      // PLACEHOLDER: an Unsplash stand-in until the team's photo of an intern at work
+      image: {
+        src: 'https://images.unsplash.com/photo-1606857521015-7f9fcf423740?auto=format&fit=crop&w=1600&q=75',
+        alt: 'A team at work around a table in an office',
+      },
+    },
+    {
+      label: 'AI products',
+      chip: 'Pillar 04',
+      place: '',
+      title: 'Ship 4+ no-code AI products',
+      line: 'Build AI agents that real businesses use',
+      stat: { value: '500+', label: 'hours of applied AI & 4+ shipped products' },
+      points: ['1:1 mentorship from experts from Open AI, Meta, Google', '30+ tools & 3 hackathons with SST'],
+      image: { src: '/media/lab-build-1890.webp', alt: 'Students building a product at Scaler Innovation Lab' },
+    },
+    {
+      label: 'Immersions',
+      chip: 'Pillar 05',
+      place: '',
+      title: 'Global & Pan-India Immersions',
+      line: 'Study business on factory floors and in global hubs',
+      stat: { value: '2+', label: 'Global immersions at top schools across Singapore, Dubai, etc' },
+      points: ['6+ Visits to India’s manufacturing hubs and headquarters', '4+ Winter Treks & cultural experiences across India'],
+      image: { src: '/media/singapore/supertrees.webp', alt: 'The Supertrees at Gardens by the Bay, Singapore' },
+    },
+    {
+      label: 'Live projects',
+      chip: 'Pillar 06',
+      place: '',
+      title: 'Live projects, including your family business',
+      line: 'Solve real problems for real businesses',
+      stat: { value: '4', label: 'live projects, presented to founders & leadership' },
+      points: ['Companies like Mokobara, Ajio, Practo & Quenzy', 'An optional Family Business track from Year 3', 'Harvard Business School cases'],
+      image: { src: '/live-projects/mokobara.jpg', alt: 'Mokobara luggage, a live project brand' },
+    },
+  ],
+};
+
 /** Section 7: the curriculum, pillar by pillar. */
 export type Tagged = { tag: string; title: string; text: string; media?: string; mediaLabel: string; /** object-position, to keep the face in the crop */ position?: string };
 
 export const build = {
   eyebrow: 'Build real businesses',
-  title: 'Learn business by running four of them.',
+  title: 'Learn business by running four of them.|Real customers, real revenue.',
   chips: [
     '₹5 Cr venture fund',
     'VC Demo Days with Peak XV, Tiger Global,& more',
@@ -362,7 +464,7 @@ export const ai = {
 
 export const immersionsUg = {
   eyebrow: 'Learn beyond the classroom',
-  title: 'The best business lessons aren’t taught in a classroom.',
+  title: 'The best business lessons aren’t taught in a classroom.|Learn on the ground.',
   sub: 'Step onto factory floors, into dark stores and inside global HQs, and see how real companies make, sell and scale.',
   chips: ['6+ industry immersions', '2 global immersions', '1 every term'],
   globalTitle: 'Global Immersions · ~1 week, in Years 2 and 3',
@@ -444,6 +546,85 @@ export const internshipsUg = {
   ] satisfies Tagged[],
 };
 
+/* ── Slice C (section 7, the five pillars) on the main page's own USP sections ─────────────────────── */
+
+/** Pillar 1, DeckBusinessSection: the four businesses, each led by the photo of the first venture the
+ *  deck's "Built by Scaler students" carousel files under it (Trackaroo, Dream Kit, Tanisha Singhal,
+ *  Antimattr; no videos, so no play button), the two ventures named in the proof panel. */
+const ventures = (cat: string) =>
+  build.carousel.filter((v) => v.tag.startsWith(cat)).map((v) => `${v.title} · ${v.tag.split(' · ')[1]}: ${v.text.charAt(0).toLowerCase()}${v.text.slice(1)}`);
+export const ugC_business = {
+  eyebrow: build.eyebrow,
+  title: build.title,
+  cards: build.businesses.map((b, i) => {
+    const lead = build.carousel.find((v) => v.tag.startsWith(['MicroSaaS', 'D2C', 'Content', 'Startup'][i]));
+    return {
+    label: b.title,
+    image: lead?.media,
+    position: lead && 'position' in lead ? lead.position : undefined,
+    points: [b.text],
+    proof: { tag: build.carouselTitle, text: ventures(['MicroSaaS', 'D2C', 'Content', 'Startup'][i]) },
+    };
+  }),
+};
+
+/** Pillar 1, DeckBusinessFacts: the deck's chip strip as the main page's photo cards (`build.backing`'s
+ *  photos), the fund first, its figure over the title and the card lifted. */
+const backing = (title: string) => build.backing.find((b) => b.title === title);
+export const ugC_backing = {
+  title: 'Backed at every step',
+  items: [
+    // DRAFT line (ours), from the deck's chips: the fund, the Demo Days
+    { value: '₹5 Cr', title: 'Venture fund', text: 'For student startups: build it in the programme, pitch it at a VC Demo Day, get backed from the fund.', feature: true, image: backing('Venture fund')?.image, position: backing('Venture fund')?.position },
+    { title: 'VC Demo Days', text: 'Pitch to 50+ investors, with Peak XV, Tiger Global & more.', image: backing('VC Demo Days')?.image },
+    { title: 'SST students as tech co-founders', text: 'Build with engineers from Scaler School of Technology.', image: backing('SST students as tech co-founders')?.image },
+    { title: 'Scaler Innovation Lab & Content Creator Lab', text: 'A lab to build in, and a Creator Lab to support your creator-preneur journey.', image: backing('Scaler Innovation Lab & Content Creator Lab')?.image },
+  ],
+};
+
+/** Pillar 2, DeckAiProductsSection `built`: the deck's "Built with AI at Scaler", as photo cards (the
+ *  voice AI concierge's is an Unsplash stand-in, PLACEHOLDER). */
+export const ugC_aiBuilt = {
+  title: ai.carouselTitle,
+  items: ai.carousel.map((v) => ({ tag: v.tag, title: v.title, text: v.text, image: v.media, position: 'position' in v ? v.position : undefined })),
+};
+
+/** Pillar 3, DeckGlobalImmersion (its main-page layout, a section after the domestic immersions): the four destinations as the stage's stops. The photos:
+ *  Singapore the site's own (Wikimedia, CREDITS.md); Dubai, China and Southeast Asia Unsplash stand-ins. */
+export const ugC_global = {
+  title: 'Global Immersions',
+  titleTail: '~1 week, in Years 2 and 3',
+  railLabel: 'Global immersions, by destination',
+  days: immersionsUg.global.map((g) => {
+    const [place, when] = g.title.replace(')', '').split(' (');
+    return {
+      label: place,
+      title: g.tag.charAt(0) + g.tag.slice(1).toLowerCase(),
+      place,
+      chip: when,
+      line: g.text,
+      image: { src: g.media ?? '', alt: g.mediaLabel.replace(/^Photo: /, ''), position: '50% 50%' },
+    };
+  }),
+};
+
+/** Pillar 5, InternshipSection: the header and "Where Scaler students intern", as photo cards. Krishna,
+ *  Sourashish and Om are the students' own photos; the rest are Unsplash scenes of the company or role
+ *  (no one's face), PLACEHOLDER until the students' own. */
+export const ugC_intern = {
+  head: { eyebrow: internshipsUg.eyebrow, title: 'Every student interns.|From your first summer.', sub: 'Work inside real companies, from startups to MNCs.' },
+  people: {
+    title: internshipsUg.carouselTitle,
+    items: internshipsUg.carousel.map((p) => ({
+      tag: p.tag,
+      title: p.title,
+      text: p.text,
+      photo: p.media,
+      position: p.position,
+    })),
+  },
+};
+
 /** Section 9: "Borrow available videos from SSB and SST (non tech)". PLACEHOLDER: the videos are to be picked. */
 export const students = {
   eyebrow: 'Student voices',
@@ -517,3 +698,24 @@ export const faqsUg = [
     answer: 'From Year 1. Students work inside real companies from their first summer, in India and abroad.',
   },
 ];
+
+/**
+ * Section 10 on the main page's admissions (AdmissionsV4 parts="top", slice D, 2026-11-27): the
+ * eligibility at the left with the waitlist, the five steps at the right. The deck names no fee, so
+ * no fee table: the link to the Admission & Fees page carries fees and scholarships. The scholarship
+ * fields are the main page's, unused here (no scholarships part).
+ */
+export const ugD_admissions: AdmissionsContent = {
+  ...admissionsV4,
+  eyebrow: admissionsUg.eyebrow,
+  title: admissionsUg.title,
+  titleTail: admissionsUg.titleTail,
+  lede: 'Five steps, from an information session to your offer. Only 100 seats.',
+  eligibilityTitle: 'Eligibility',
+  eligibility: admissionsUg.eligibility,
+  steps: admissionsUg.steps,
+  fastTrack: undefined,
+  intakes: [],
+  apply: admissionsUg.apply,
+  advisor: admissionsUg.more,
+};

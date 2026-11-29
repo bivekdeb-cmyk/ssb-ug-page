@@ -2117,3 +2117,84 @@ main[data-entrance='calm'] [data-calm-card='in'] {
 /* 2026-11-16 (the team's review: "add images, like SST"): each kind of product as a picture of it, the
    photo cards' inset photo (16:10), on the mock-ups' own pale mint */
 .dk-photo-card > img.dk-product-img { background: #e8f5ee; object-fit: cover; }
+
+/* ── Text cards in the page's sideways rows (2026-11-27, UG: DeckBusinessFacts with no photos,
+   DeckAiProductsSection `built`, DeckImmersionsSection `tripPhotos={false}`): no photo, so the card
+   is its body only; a grid on desktop (four, or three a row), the sideways row with its dots below ── */
+.dk-facts--text > li { display: flex; flex-direction: column; }
+.dk-facts--text .dk-photo-card-body { flex: 1; padding: var(--space-5); gap: var(--space-1-5, 6px); }
+.dk-fact-tag {
+  align-self: flex-start;
+  margin-bottom: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--pg-mint-a09);
+  color: var(--pg-mint);
+  font-size: var(--type-caption-size);
+  line-height: 1.5;
+  font-weight: var(--font-weight-semibold);
+}
+.dk-fact-figure {
+  margin: 0 0 var(--space-2);
+  font-size: var(--type-display-size);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: var(--font-weight-medium);
+  color: var(--pg-mint);
+}
+@media (width >= 1056px) {
+  /* (the row rule's `.dk-usp[data-usp='01'] .dk-facts` outweighs a plain class pair) */
+  main .dk-usp .dk-facts.dk-facts--text,
+  .dk-facts.dk-facts--text {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+  .dk-facts.dk-facts--text > li { width: auto; }
+  /* the backing: four across, the fund a wider first column */
+  main .dk-usp .dk-facts.dk-facts--text:has(> li[data-feature]),
+  .dk-facts.dk-facts--text:has(> li[data-feature]) { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); }
+  .dk-facts-dots--text { display: none; }
+}
+@media (width < 672px) {
+  .dk-facts--text .dk-photo-card-body { padding: var(--space-4); }
+  .dk-facts.dk-facts--text > li { width: 72vw; }
+}
+/* the domestic immersions' sub-heading in place of the feature card */
+.dk-trips-head { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-12); max-width: var(--size-measure-max); }
+.dk-trips-head .dk-facts-head { margin: 0; }
+.dk-trips-head + * , .dk-trips-head ~ .dk-trips { margin-top: var(--space-5); }
+@media (width < 672px) { .dk-trips-head { margin-top: var(--space-12); } }
+
+/* a business card with a photo and no video (UG): the still in the video's frame, no play button,
+   nothing to click */
+.dk-biz-media--still { cursor: default; }
+.dk-biz-media--still:hover img { transform: none; }
+
+/* the business cards as a row (DeckBusinessSection carousel, UG 2026-11-27): smaller cards, the backing
+   cards' width (20rem; 78% of a phone), scrolled sideways and snapping, the dots and arrows under it */
+.dk-biz-grid[data-row] {
+  display: flex;
+  gap: var(--space-4);
+  margin-inline: 0;
+  padding-inline: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.dk-biz-grid[data-row]::-webkit-scrollbar { display: none; }
+.dk-biz-grid[data-row] > .dk-biz { flex: none; width: 20rem; scroll-snap-align: start; }
+@media (width < 672px) {
+  .dk-biz-grid[data-row] { gap: var(--space-3); }
+  .dk-biz-grid[data-row] > .dk-biz { width: 78vw; }
+}
+
+/* several ventures in a business card's proof panel (UG, 2026-11-27): one list, each venture its name
+   and figure in the card's title ink, semibold, and what it is under it in the card's text size */
+.dk-biz-ventures { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.dk-biz-ventures > li { display: flex; flex-direction: column; gap: 2px; }
+.dk-biz-ventures .dk-biz-proof-t { margin: 0; font-size: 14px; line-height: 1.4; font-weight: var(--font-weight-semibold); color: var(--content-primary); }
+.dk-biz-venture-line { font-size: 13px; line-height: 1.45; color: var(--content-secondary); }
+.dk-biz-venture-line { display: block; }
+.dk-biz-venture-line::first-letter { text-transform: uppercase; }

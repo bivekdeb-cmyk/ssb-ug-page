@@ -1,0 +1,59 @@
+/* Pillars of the programme (Pillars.tsx). Prefix: v3-pil-. A framed card: the illustrations' black as the
+   surface, a hairline round it, the art flush to the top edge, the text inset 24px (20 on phones); the
+   card's three bullets in its Meta row, each point under a hairline. */
+
+.v3-pil-card.v3-pil-card {
+  --v3-pil-pad: var(--v3-s-6);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--v3-line);
+  border-radius: var(--v3-r-photo, 8px);
+  padding-bottom: var(--v3-s-2);
+}
+@media (width < 672px) {
+  .v3-pil-card.v3-pil-card {
+    --v3-pil-pad: 20px;
+  }
+}
+/* the art: no radius of its own (the card's corner clips it), a hairline under it */
+.v3-pil-card.v3-pil-card > .v3-card-media {
+  margin-bottom: var(--v3-s-6);
+  border-radius: 0;
+  border-bottom: 1px solid var(--v3-line);
+}
+.v3-pil-card.v3-pil-card > :not(.v3-card-media) {
+  padding-inline: var(--v3-pil-pad);
+}
+/* the number: mint, the eyebrow's mono-ish meta */
+.v3-pil-card.v3-pil-card > .v3-eyebrow {
+  color: var(--v3-accent);
+}
+
+.v3-pil-points {
+  display: block;
+  margin-top: var(--v3-s-2);
+}
+.v3-pil-point {
+  display: block;
+  padding-block: var(--v3-s-2);
+  border-top: 1px solid var(--v3-line);
+}
+
+/* /v4: V1's dots-and-arrows control under the row, centred, V1's 24px under it (32 on phones, mweb.css's
+   step); its height held while it mounts */
+.v3-pil-dots {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: var(--v3-s-6);
+}
+@media (width < 672px) {
+  .v3-pil-dots {
+    margin-top: var(--v3-s-8);
+  }
+}
+/* ScrollDots reads the scroller's column-gap to count the cards a screen holds; the track (a block
+   scroller, its gap on the list inside) has none, which read as NaN */
+.v3-pil:has(.v3-pil-dots) .v3-car-track {
+  column-gap: 0;
+}

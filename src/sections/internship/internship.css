@@ -170,3 +170,66 @@
 .in-reel-box__close svg { width: 20px; height: 20px; }
 @keyframes in-reel-box-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .in-reel-box { animation: none; } .in-reel[data-cover] img { transition: none; } }
+
+/* ── Where students intern (InternshipSection `people`, 2026-11-27, UG): compact rows, a round face
+   (the student's own photo, else the initials), the company as a small tag, the name, one line. Three
+   columns on desktop; on a phone a sideways row of three-row columns, its dots under it ──────────── */
+.in-people { min-width: 0; margin-top: var(--space-12, 3rem); }
+.in-people-title { margin: 0 0 var(--space-5); }
+.in-people-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (width >= 672px) { .in-people-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (width >= 1056px) { .in-people-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.in-person {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--surface-default);
+}
+.in-person-face {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pg-mint-a09);
+  color: var(--pg-mint);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-semibold);
+}
+.in-person-face img { width: 100%; height: 100%; object-fit: cover; }
+.in-person-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.in-person-tag { font-size: var(--type-caption-size); line-height: 1.4; font-weight: var(--font-weight-semibold); color: var(--pg-mint); }
+.in-person-name { font-size: 1.0625rem; line-height: 1.35; font-weight: var(--font-weight-medium); color: var(--content-primary); }
+.in-person-line { font-size: var(--type-body-sm-size); line-height: 1.45; color: var(--content-secondary); text-wrap: pretty; }
+.in-people-dots { display: none; }
+@media (width < 672px) {
+  .in-people-list {
+    --scroller-inset: var(--space-gutter);
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: 82vw;
+    margin-inline: calc(var(--scroller-inset) * -1);
+    padding: 0 var(--scroller-inset) var(--space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--scroller-inset);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .in-people-list::-webkit-scrollbar { display: none; }
+  .in-person { scroll-snap-align: start; padding: var(--space-3); }
+  .in-person-name { font-size: 17px; font-weight: var(--font-weight-medium); }
+  .in-person-line { font-size: 12px; }
+  .in-people-dots { display: block; margin-top: var(--space-6); }
+}

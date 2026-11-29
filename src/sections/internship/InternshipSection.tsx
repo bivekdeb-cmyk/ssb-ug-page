@@ -24,7 +24,9 @@ import { PlacementsMotion } from '@/sections/placements/PlacementsMotion';
 import { CardStack as PhoneCarousel } from '@/sections/shared/CardStack';
 import { CardStack } from './CardStack';
 import { StoryReels, type Reel } from './StoryReels';
+import { ScrollDots } from '@/sections/shared/ScrollDots';
 import '@/sections/alumni/alumni.css';
+import '@/sections/deck/deck.css';
 import '@/sections/placements/placements.css';
 import './internship.css';
 
@@ -314,30 +316,120 @@ function LogoGrid() {
   );
 }
 
+/** A student in the "where they intern" list: the company as the tag, the name, one line, a photo
+ *  (`position` keeps its subject in the crop). */
+export type InternPerson = { tag: string; title: string; text: string; photo?: string; position?: string };
+
+/** The where-they-intern list (InternshipSection `people`): with a photo for everyone, the deck's photo
+ *  cards in a sideways row (deck.css: the photo inset, the tag, the name, the line; the dots under it);
+ *  else compact rows, three columns on desktop, a sideways row of three-row columns on a phone. */
+function People({ title, items }: { title: string; items: InternPerson[] }) {
+  const rowRef = React.useRef<HTMLUListElement>(null);
+  if (items.every((p) => p.photo))
+    return (
+      <div className="in-people in-people--cards" data-fade>
+        <Heading as="h3" size="2" className="dk-facts-head in-people-title">
+          {title}
+        </Heading>
+        <ul ref={rowRef} className="dk-facts" aria-label={title}>
+          {items.map((p) => (
+            <li key={p.title} className="dk-photo-card">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.photo} alt="" loading="lazy" decoding="async" data-part="photo" style={p.position ? { objectPosition: p.position } : undefined} />
+              <div className="dk-photo-card-body">
+                <span className="dk-fact-tag">{p.tag}</span>
+                <p className="dk-card-title" data-part="title">
+                  {p.title}
+                </p>
+                <p className="dk-card-text" data-part="description">
+                  {p.text}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="dk-facts-dots">
+          <ScrollDots scroller={rowRef} count={items.length} itemName="student" fill="solid" autoplay={false} />
+        </div>
+      </div>
+    );
+  return (
+    <div className="in-people" data-fade>
+      <Heading as="h3" size="2" className="in-people-title">
+        {title}
+      </Heading>
+      <ul ref={rowRef} className="in-people-list" aria-label={title}>
+        {items.map((p) => (
+          <li key={p.title} className="in-person">
+            <span className="in-person-face" aria-hidden="true">
+              {p.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={p.photo} alt="" width={96} height={96} loading="lazy" decoding="async" style={p.position ? { objectPosition: p.position } : undefined} />
+              ) : (
+                initials(p.title)
+              )}
+            </span>
+            <span className="in-person-body">
+              <span className="in-person-tag">{p.tag}</span>
+              <span className="in-person-name">{p.title}</span>
+              <span className="in-person-line">{p.text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className="in-people-dots">
+        <ScrollDots scroller={rowRef} count={Math.ceil(items.length / 3)} itemName="students" fill="solid" autoplay={false} />
+      </div>
+    </div>
+  );
+}
+
 /** `stats` replaces the three figures and `reels={false}` drops the success stories (the deck variant,
- *  /v7: the stipend in place of the duration; the stories are its own section). */
+ *  /v7: the stipend in place of the duration; the stories are its own section). Another page passes its
+ *  own `head`, can drop the roles line and the logo grid, and add its `people`. */
 export function InternshipSection({
   stats = STATS,
   reels = true,
+  head = { eyebrow: 'The internship', title: 'Every learner interns.|Many change lanes.', sub: 'A three-to-six-month internship, built into the PGP.' },
+  functions = true,
+  companies = true,
+  people,
 }: {
   stats?: typeof STATS;
   /** `'framed'` (/v7, 2026-10-28): the stories under a "Student testimonials" heading of their own. */
   reels?: boolean | 'framed';
+  /** the header: eyebrow, the title as "Lead|Tail", its line */
+  head?: { eyebrow: string; title: string; sub?: string };
+  /** false: no "Roles across ..." line under the figures */
+  functions?: boolean;
+  /** false: no grid of the companies learners interned at */
+  companies?: boolean;
+  /** UG: where students intern, after the figures: photo cards (or compact rows, with no photos) */
+  people?: { title: string; items: InternPerson[] };
 } = {}) {
+  const [lead, tail] = head.title.split('|');
   return (
     <Section id="internship" density="roomy" aria-labelledby="internship-title" className="overflow-x-clip">
       <PlacementsMotion>
       <Container>
         <div data-enter="header" className="mb-10 flex max-w-(--size-measure-max) flex-col gap-3 sm:mb-12">
           <Heading as="p" size="eyebrow" className="text-content-brand" data-enter="eyebrow">
-            Internships from Year 1
+            {head.eyebrow}
           </Heading>
           <Heading as="h2" size="display" id="internship-title" data-enter="headline">
-            Every student interns.
+            {lead}
+            {tail ? (
+              <>
+                {' '}
+                <span className="h-tail">{tail}</span>
+              </>
+            ) : null}
           </Heading>
+          {head.sub ? (
           <Text size="lg" tone="secondary" data-enter="sub">
-            Work inside real companies from your first summer.
+            {head.sub}
           </Text>
+          ) : null}
         </div>
 
         {/* the numbers: the Placements grid's stat panel, three cells with hairlines between */}
@@ -358,9 +450,13 @@ export function InternshipSection({
             </li>
           ))}
         </ul>
+        {functions ? (
         <Text size="sm" tone="secondary" className="in-functions-line" data-fade>
           Roles across {FUNCTIONS.slice(0, -1).join(', ')} and {FUNCTIONS[FUNCTIONS.length - 1]}.
         </Text>
+        ) : null}
+
+        {people ? <People title={people.title} items={people.items} /> : null}
 
         {reels === 'framed' ? (
           // no frame (2026-10-28, the user's ask): the reels as they are, under a heading of their own
@@ -381,12 +477,14 @@ export function InternshipSection({
         ) : null}
 
         {/* where they interned: the Placements grid's logo frame, one logo to a cell */}
+        {companies ? (
         <div className="in-companies" data-fade>
           <Heading as="h3" size="eyebrow" className="mb-4 text-content-secondary">
             Our learners are now creating impact at
           </Heading>
           <LogoGrid />
         </div>
+        ) : null}
       </Container>
       </PlacementsMotion>
     </Section>

@@ -1,0 +1,44 @@
+/* Faculty founders (Founders.tsx). Prefix: v3-fdr-. Large cards: about three to a screen on desktop
+   (the carousel's default), 1.2 on phones. */
+
+@media (width < 672px) {
+  .v3-fdr .v3-car {
+    --v3-car-n: 1.2;
+  }
+}
+
+/* the muted loop over its still: shown once it has a frame, then held (paused, it is the still) */
+.v3-fdr-clip {
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+}
+.v3-fdr-clip[data-on] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-fdr-clip {
+    display: none;
+  }
+}
+
+/* the photo credit (CC BY-SA): a link to the source, its hit area grown to 44px without moving the row */
+.v3-fdr-credit {
+  position: relative;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--v3-line-strong);
+  text-underline-offset: 3px;
+}
+.v3-fdr-credit::before {
+  content: '';
+  position: absolute;
+  inset: -14px -4px;
+}
+.v3-fdr-credit:hover {
+  text-decoration-color: currentColor;
+}
+.v3-fdr-credit:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

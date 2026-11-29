@@ -246,3 +246,88 @@
   .dkg-img, .dkg-day, .dkg-day-n { transition: none; }
   .dkg-copy, .dkg-img-blur { animation: none; }
 }
+
+/* ── inline (2026-11-27, UG: under the immersions' header, the four destinations as the stops): the
+   title a sub-heading, the stage shorter, a destination's line in place of the day's plan ────────── */
+.dkg--inline { margin-bottom: var(--space-4); }
+.dkg--inline .dkg-subhead { margin: 0; }
+.dkg--inline .dkg-grid { margin-top: var(--space-5); }
+.dkg--inline .dkg-stage { min-height: 26rem; }
+.dkg-line {
+  margin: var(--space-3) 0 0;
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--pg-white-a92);
+}
+@media (width < 672px) {
+  .dkg--inline .dkg-grid { margin-top: var(--space-4); }
+  .dkg--inline .dkg-stage { min-height: 20rem; }
+  .dkg-line { font-size: 0.8125rem; }
+}
+
+/* ── a stop's figure and points (UG, 2026-11-27: the six pillars, `id="pillars"`): under the line, a
+   hairline, then the figure large in mint over its label at the left and the points at the right, each
+   on a hairline with a check; one column on a phone ───────────────────────────────────────────────── */
+.dkg-facts {
+  display: grid;
+  gap: var(--space-4) var(--space-8);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--pg-white-a16);
+}
+@media (width >= 672px) {
+  .dkg-facts { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; }
+}
+.dkg-stat { display: flex; flex-direction: column; gap: var(--space-1); margin: 0; }
+.dkg-stat b {
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--pg-mint);
+}
+.dkg-stat span { max-width: 26ch; font-size: var(--type-label-size); line-height: 1.45; color: var(--pg-white-a80); }
+.dkg-points { display: grid; margin: 0; padding: 0; list-style: none; }
+.dkg-points li {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr);
+  column-gap: var(--space-2-5, 10px);
+  padding: var(--space-2-5, 10px) 0;
+  border-top: 1px solid var(--pg-white-a16);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--pg-white-a92);
+}
+.dkg-points li:first-child { padding-top: 0; border-top: 0; }
+.dkg-points svg { width: 1rem; height: 1rem; margin-top: 3px; color: var(--pg-mint); }
+#pillars .dkg-stage { min-height: 38rem; }
+@media (width < 672px) {
+  .dkg-facts { margin-top: var(--space-4); padding-top: var(--space-4); gap: var(--space-3); }
+  .dkg-stat b { font-size: 2rem; }
+  .dkg-stat span { font-size: 0.8125rem; }
+  .dkg-points li { grid-template-columns: 0.875rem minmax(0, 1fr); column-gap: var(--space-2); padding: 8px 0; font-size: 0.8125rem; }
+  .dkg-points svg { width: 0.875rem; height: 0.875rem; margin-top: 2px; }
+  /* the pillars on a phone: the photo 16:9 at the top, clear of type; the copy under it on the photo's
+     blur and a charcoal wash that starts at the photo's foot (the chip sits on that foot) */
+  #pillars .dkg-stage { min-height: 34rem; justify-content: flex-start; } /* the tallest pillar's, so a tap doesn't move the page */
+  #pillars .dkg-stage::before { content: ''; display: block; flex: none; aspect-ratio: 16 / 9; }
+  #pillars .dkg-img:not(.dkg-img-blur) {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    -webkit-mask-image: linear-gradient(to bottom, var(--pg-black) 70%, transparent);
+    mask-image: linear-gradient(to bottom, var(--pg-black) 70%, transparent);
+  }
+  #pillars .dkg-shade { display: none; }
+  #pillars .dkg-copy {
+    flex: 1;
+    margin-top: -2.5rem;
+    padding-top: var(--space-4);
+    background: linear-gradient(to bottom, var(--pg-charcoal-a00) 0, var(--pg-charcoal-a70) 2.5rem, var(--pg-charcoal-a82) 5rem);
+  }
+  #pillars .dkg-img-blur {
+    -webkit-mask-image: linear-gradient(to top, var(--pg-black) 0%, var(--pg-black) 55%, transparent 75%);
+    mask-image: linear-gradient(to top, var(--pg-black) 0%, var(--pg-black) 55%, transparent 75%);
+  }
+}

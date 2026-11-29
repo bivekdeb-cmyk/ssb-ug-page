@@ -1,0 +1,921 @@
+/* v4-c.css: people to the footer on /v4, plus the site nav and the bottom nav that sit over the whole page.
+   Scoped to .v4-root (loaded after v4.css). Each section is named by its id or its heading's id, so these
+   rules reach only this stretch: the faculty (#people), the investors and mentors (#mentors), campus life
+   (.cm) and its clubs, the super mentor sessions, the student voices, admissions (#admissions), the FAQ,
+   the closing band (.dkc) and the footer. The :is() lists carry an id, which also lets them beat V1's
+   `:root:root body main ...` rules. Type stays on v4.css's roles; nothing above 600. */
+
+/* ── shared: eyebrows, leads, carousel controls ─────────────────────────────────────────────────────── */
+/* the eyebrows: /v3's (12px caps, 500, 0.1em, mint) at every width (V1's step down to 11px on phones) */
+html
+  body
+  .v4-root
+  :is(
+    #people,
+    #mentors,
+    .cm,
+    [aria-labelledby='sessions-title'],
+    [aria-labelledby='dk-stories-title'],
+    #admissions,
+    [aria-labelledby='faq-title']
+  )
+  .type-eyebrow {
+  font-size: 0.75rem !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--v4-mint) !important;
+}
+/* the section leads: the lead role in the muted ink */
+html
+  body
+  .v4-root
+  :is(
+    #people,
+    #mentors,
+    .cm,
+    [aria-labelledby='sessions-title'],
+    [aria-labelledby='dk-stories-title'],
+    [aria-labelledby='faq-title']
+  )
+  :is(div, header):has(> h2)
+  > p:not(.type-eyebrow, [data-slot='heading']) {
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+  max-width: 40rem;
+}
+/* the carousels' arrows and dots: one minimal look for the whole page, in v4.css */
+
+/* ── faculty and investors/mentors: the people cards ────────────────────────────────────────────────── */
+/* one fixed design scaled to its slot (faculty-card.css); only its colours and inks change: the forest card,
+   a faint mint light behind the copy (it was white), the hairline and the company's name in the off-white */
+html body .v4-root :is(#people, #mentors) .fc-card {
+  background: var(--v4-card) !important;
+  border: 1px solid var(--v4-line) !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root :is(#people, #mentors) .fc-card::before {
+  background: none; /* no gradients (the user's ask) */
+}
+html body .v4-root :is(#people, #mentors) .fc-card .fc-card__rule {
+  border-top-color: rgb(237 234 224 / 0.16) !important;
+  background: none !important;
+}
+html body .v4-root :is(#people, #mentors) .fc-card :is(.fc-card__course, .fc-card__by, .fc-card__co-name) {
+  color: var(--v4-ink-1) !important;
+  font-weight: 500 !important;
+}
+html body .v4-root :is(#people, #mentors) .fc-card .fc-card__by {
+  color: var(--v4-mint) !important;
+}
+html body .v4-root :is(#people, #mentors) .fc-card .fc-card__credentials {
+  color: var(--v4-ink-2) !important;
+}
+/* no clamps (the user's rule): V1 holds a course-led card's course to two lines and its credentials to one
+   below 400px (ug-dark.css, :root:root ... :has()); v4.css's display: block already stops them, this clears
+   the values too. Measured at 320, 390, 768 and 1440, every card holds its full text inside its 24px foot. */
+:root:root:root body .v4-root main .fc-card :is(.fc-card__course, .fc-card__credentials, .fc-card__co-name) {
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}
+/* the investors/mentors title swaps with its tab: the second title is a <p> (aria-hidden) stacked on the
+   <h2>, so it takes the h2's serif title too (v4.css sets h2s only; it showed in the sans at 500) */
+html body .v4-root main #mentors .pt-subs > p[data-size='display'] {
+  font-family: var(--v4-serif) !important;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-size: var(--v4-t-title) !important;
+  line-height: 1.1 !important;
+  font-weight: var(--v4-w-title) !important;
+  letter-spacing: -0.012em !important;
+  color: var(--v4-ink-1) !important;
+  /* V1's `h2 + p` intro measure (40rem) caught it: three lines, a gap under the two-line h2 */
+  max-width: none !important;
+}
+/* the tabs (Investors & Founders · Mentors; campus life's): the inner green, the lit tab the off-white pill */
+html body .v4-root :is(#mentors, .cm) .pt-switch {
+  background: var(--v4-card) !important;
+  border: 1px solid var(--v4-line) !important;
+}
+html body .v4-root :is(#mentors, .cm) .pt-tab {
+  font-weight: 500 !important;
+}
+
+/* ── campus life and its clubs ──────────────────────────────────────────────────────────────────────── */
+/* the photo mosaic's scroll moment leaves its outer tiles scaled out past the window's edge (measured at
+   1024: a tile to 1148px, the page 139px wider than the screen): clipped at the section's sides (clip, not
+   hidden: no scroll box, so nothing sticky inside it breaks) */
+html body .v4-root main section.cm {
+  overflow-x: clip;
+}
+/* the glass chips over the photos (the Instagram handles, the clubs' fields): the ground's green, not grey */
+html body .v4-root :is(.cm, [aria-labelledby='clubs-title']) :is(.cm-glass, .vc-tag) {
+  background: rgb(8 19 13 / 0.62) !important;
+  border-color: rgb(237 234 224 / 0.2) !important;
+  color: var(--v4-ink-1) !important;
+  font-weight: 500 !important;
+}
+/* "Follow us on": a label in the chips' role (12 / 500 / 1.4, normal tracking, no caps) at every width */
+html body .v4-root .cm .cm-social__label {
+  color: var(--v4-ink-1) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+/* chips: 12 / 500 / 1.4 at every width, as the page's other chips (the immersions', the lab's tags); the
+   clubs' fields were 14 / 1.2, the closing band's 1.55 */
+:root:root:root body .v4-root :is(section.dkc .dkc-eyebrow, [aria-labelledby='clubs-title'] .vc-tag) {
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+}
+html body .v4-root [aria-labelledby='clubs-title'] .vc {
+  background: var(--v4-card) !important;
+  border-color: var(--v4-line) !important;
+}
+html body .v4-root [aria-labelledby='clubs-title'] .vc-media {
+  background: var(--v4-card-in) !important;
+}
+html body .v4-root [aria-labelledby='clubs-title'] .vc h3 {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root [aria-labelledby='clubs-title'] .vc-text {
+  font-size: var(--tp-card) !important;
+  line-height: var(--tp-card-lh) !important;
+  color: var(--v4-ink-2) !important;
+}
+
+/* ── super mentor sessions ──────────────────────────────────────────────────────────────────────────── */
+/* name (card title) > role (meta, quieter ink) > what they spoke about (card text); the logo at the foot */
+html body .v4-root [aria-labelledby='sessions-title'] .sc {
+  background: var(--v4-card) !important;
+  border-color: var(--v4-line) !important;
+}
+html body .v4-root [aria-labelledby='sessions-title'] .tk-media {
+  background: var(--v4-card-in) !important;
+}
+html body .v4-root [aria-labelledby='sessions-title'] .sc-title {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root [aria-labelledby='sessions-title'] .tk-role {
+  font-size: var(--v4-t-meta) !important;
+  line-height: var(--tp-meta-lh) !important;
+  font-weight: 400 !important; /* meta is regular (the user's rule) */
+  color: var(--v4-mint) !important;
+  margin: 4px 0 var(--space-2) !important;
+}
+html body .v4-root [aria-labelledby='sessions-title'] .sc-text {
+  font-size: var(--tp-card) !important;
+  line-height: var(--tp-card-lh) !important;
+  color: var(--v4-ink-2) !important;
+}
+
+/* ── student voices ─────────────────────────────────────────────────────────────────────────────────── */
+html body .v4-root [aria-labelledby='dk-stories-title'] .in-reel {
+  background-color: var(--v4-card) !important;
+  outline: 1px solid var(--v4-line);
+  outline-offset: -1px;
+}
+
+/* ── admissions (the forest band) ───────────────────────────────────────────────────────────────────── */
+/* the two cards in the band's own card green (they were a white wash), hairlines in the warm ink */
+html body .v4-root #admissions .ad4-card {
+  background: var(--v4-forest-card) !important;
+  border: 1px solid rgb(237 234 224 / 0.14) !important;
+}
+html body .v4-root #admissions :is(.ad4-steps > li, .ad4-dlg-list > li, .ad4-card-h) {
+  border-color: rgb(237 234 224 / 0.12) !important;
+}
+/* the lede: the lead role */
+html body .v4-root #admissions .ad4-lede {
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* card heads: the card-title role */
+html body .v4-root #admissions .ad4-card > h3,
+html body .v4-root #admissions .ad4-card-h > h3 {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+/* a step's or a criterion's title, then its line: one pair everywhere (eligibility's titles were 600, the
+   steps' 500) */
+html body .v4-root #admissions :is(.ad4-item b, .ad4-steps b, .ad4-elig b) {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root #admissions :is(.ad4-item small, .ad4-steps small, .ad4-elig small) {
+  font-size: var(--v4-t-body) !important;
+  line-height: var(--tp-card-lh) !important;
+  color: var(--v4-ink-2) !important;
+}
+html body .v4-root #admissions .ad4-item {
+  gap: 6px !important;
+}
+/* the step numbers: mint, tabular, set on the title's line */
+html body .v4-root #admissions .ad4-steps > li > span {
+  font-size: var(--v4-t-meta) !important;
+  line-height: 1.35 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em !important;
+  color: var(--v4-mint) !important;
+  font-variant-numeric: tabular-nums;
+  padding-top: 1px;
+}
+html body .v4-root #admissions .ad4-steps > li {
+  align-items: flex-start !important;
+  padding-block: var(--space-4) !important;
+}
+html body .v4-root #admissions .ad4-steps > li:last-child {
+  padding-bottom: 0 !important;
+}
+/* eligibility's markers: a small mint square, on the title's line */
+html body .v4-root #admissions :is(.ad4-dlg-list, .ad4-elig-list) li::before {
+  background: var(--v4-mint) !important;
+  width: 5px !important;
+  height: 5px !important;
+  border-radius: 1px !important;
+  top: calc(var(--space-3) + 0.5rem) !important;
+}
+html body .v4-root #admissions :is(.ad4-dlg-list, .ad4-elig-list) li:last-child {
+  padding-bottom: 0 !important;
+}
+/* the actions: the page's off-white primary (it was pure white with green ink) and the link in the ink */
+html body .v4-root #admissions .ad4-ctas [data-slot='button'][data-variant='primary'],
+html body .v4-root #admissions .ad4-ctas > a:first-child[data-slot='button'] {
+  background-color: var(--v4-ink-1) !important;
+  border-color: var(--v4-ink-1) !important;
+  color: var(--v4-ground) !important;
+}
+html body .v4-root #admissions .ad4-link {
+  color: var(--v4-ink-1) !important;
+  border-color: rgb(237 234 224 / 0.4) !important;
+  text-decoration-color: rgb(237 234 224 / 0.4) !important;
+}
+
+/* ── FAQ ────────────────────────────────────────────────────────────────────────────────────────────── */
+html body .v4-root [aria-labelledby='faq-title'] .dkf-item {
+  background-color: var(--v4-card) !important;
+  border: 1px solid var(--v4-line) !important;
+  transition: border-color 200ms ease;
+}
+html body .v4-root [aria-labelledby='faq-title'] .dkf-item[data-open] {
+  border-color: rgb(118 196 150 / 0.28) !important;
+}
+html body .v4-root [aria-labelledby='faq-title'] :is(.dkf-q-text, .dkf-q) {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+/* the answers: the body role, a reading measure */
+html body .v4-root [aria-labelledby='faq-title'] :is(.dkf-a p, .dkf-a-inner > p) {
+  font-size: var(--v4-t-body) !important;
+  line-height: var(--tp-read-lh) !important;
+  color: var(--v4-ink-2) !important;
+  max-width: 62ch;
+}
+/* the plus: an outlined square in the warm hairline; open, a mint outline and mint minus (it was a solid
+   mint block, the loudest thing in the section) */
+html body .v4-root [aria-labelledby='faq-title'] .dkf-icon {
+  background: transparent !important;
+  border: 1px solid var(--v4-line-strong) !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root [aria-labelledby='faq-title'] .dkf-item[data-open] .dkf-icon {
+  background: rgb(118 196 150 / 0.1) !important;
+  border-color: rgb(118 196 150 / 0.5) !important;
+  color: var(--v4-mint) !important;
+}
+
+/* ── the closing band ───────────────────────────────────────────────────────────────────────────────── */
+/* the scrim and the blur behind the copy in the ground's green-black, not charcoal: the photo melts into
+   the brand's green */
+html body .v4-root section.dkc .dkc-card {
+  --pg-charcoal-a00: rgb(6 17 11 / 0);
+  --pg-charcoal-a32: rgb(6 17 11 / 0.34);
+  --pg-charcoal-a35: rgb(6 17 11 / 0.4);
+  --pg-charcoal-a55: rgb(6 17 11 / 0.6);
+  --pg-charcoal-a66: rgb(6 17 11 / 0.7);
+  --pg-charcoal-a78: rgb(6 17 11 / 0.82);
+  --pg-charcoal-a85: rgb(6 17 11 / 0.9);
+  background: var(--v4-card) !important;
+}
+/* the chip: a dark glass in the ground's green, its dot mint */
+html body .v4-root section.dkc .dkc-eyebrow {
+  background: rgb(8 19 13 / 0.5) !important;
+  border: 1px solid rgb(237 234 224 / 0.22) !important;
+  color: rgb(237 234 224 / 0.9) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+}
+html body .v4-root section.dkc .dkc-dot {
+  background: var(--v4-mint) !important;
+}
+/* the statement: the display role (the page's closing statement), light; the copy a little wider to hold it
+   on two lines */
+html body .v4-root main section.dkc .dkc-copy {
+  width: min(100%, 42rem) !important;
+}
+html body .v4-root main section.dkc .dkc-copy :is(h2, .dkc-title) {
+  font-size: var(--v4-t-display) !important;
+  line-height: 1.05 !important;
+  font-weight: var(--v4-w-display) !important;
+  letter-spacing: -0.02em !important;
+  color: var(--v4-ink-1) !important;
+  text-wrap: balance;
+}
+html body .v4-root section.dkc :is(.dkc-line, .dkc-copy h2 + p) {
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  color: rgb(237 234 224 / 0.84) !important;
+}
+/* the facts: figures in the serif, labels in the meta role */
+html body .v4-root section.dkc .dkc-facts {
+  border-top-color: rgb(237 234 224 / 0.18) !important;
+}
+html body .v4-root section.dkc .dkc-facts dd {
+  font-family: var(--v4-serif) !important;
+  font-optical-sizing: auto;
+  font-size: clamp(1.5rem, 1.33rem + 0.7vw, 1.875rem) !important;
+  line-height: 1.1 !important;
+  font-weight: var(--v4-w-display) !important;
+  letter-spacing: -0.015em !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root section.dkc .dkc-facts dt {
+  font-size: var(--v4-t-meta) !important;
+  line-height: var(--tp-meta-lh) !important;
+  color: rgb(237 234 224 / 0.74) !important;
+}
+html body .v4-root section.dkc .dkc-facts > div {
+  gap: 6px !important;
+}
+/* the brochure: the warm ink's outline over the photo */
+html body .v4-root section.dkc .dkc-brochure,
+html body .v4-root section.dkc [data-slot='button'][data-variant='secondary'] {
+  border-color: rgb(237 234 224 / 0.5) !important;
+  background: rgb(8 19 13 / 0.28) !important;
+  color: var(--v4-ink-1) !important;
+}
+
+/* ── the footer ─────────────────────────────────────────────────────────────────────────────────────── */
+/* the statement: the serif at the display weight, one tracking for both words */
+html body .v4-root footer .dkft :is(.dkft-statement, .dkft-statement span) {
+  font-weight: var(--v4-w-display) !important;
+  letter-spacing: -0.03em !important;
+}
+html body .v4-root footer .dkft .dkft-brand-line {
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* the column titles: the page's eyebrow; the links in the muted ink, lit on hover */
+html body .v4-root footer .dkft .dkft-col-title {
+  font-size: 0.75rem !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  color: var(--v4-mint) !important;
+}
+html body .v4-root footer .dkft .dkft-col a,
+html body .v4-root footer .dkft .dkft-col li a {
+  font-size: 0.9375rem !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+  color: var(--v4-ink-2) !important;
+  transition: color 160ms ease;
+}
+html body .v4-root footer .dkft .dkft-col a:hover {
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root footer .dkft .dkft-place {
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important; /* a name: medium */
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root footer .dkft .dkft-address {
+  font-size: var(--v4-t-meta) !important;
+  line-height: 1.5 !important;
+  font-style: normal;
+  color: var(--v4-ink-2) !important;
+}
+html body .v4-root footer .dkft .dkft-legal {
+  border-top-color: rgb(237 234 224 / 0.14) !important;
+}
+html body .v4-root footer .dkft .dkft-legal p {
+  font-size: var(--v4-t-meta) !important;
+  color: var(--v4-ink-3) !important;
+}
+html body .v4-root footer .dkft .dkft-top {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root footer .dkft .dkft-actions [data-slot='button']:first-child {
+  color: var(--v4-ground) !important;
+}
+html body .v4-root footer .dkft .dkft-actions [data-slot='button'] {
+  font-weight: 500 !important;
+}
+
+/* ── the site nav ───────────────────────────────────────────────────────────────────────────────────── */
+/* the bar's own dark island re-declares its surfaces (black): the ground's green-black instead, so the
+   frosted bar, the open bar and the phone menu are the page's green */
+html body .v4-root .sn {
+  --surface-page: var(--v4-ground);
+  --surface-subtle: var(--v4-card-in);
+  --surface-sunken: var(--v4-card);
+  --border-subtle: var(--v4-line);
+  --content-primary: var(--v4-ink-1);
+  --content-secondary: var(--v4-ink-2);
+}
+html body .v4-root .sn::before {
+  background: rgb(8 19 13 / 0.8) !important;
+}
+html body .v4-root .sn[data-scrolled] {
+  border-bottom-color: var(--v4-line) !important;
+  box-shadow: none !important;
+}
+html body .v4-root .sn :is(.sn-link, .sn-trigger) {
+  font-weight: 500 !important; /* nav links are medium (the user's rule) */
+  color: var(--v4-ink-2) !important;
+}
+html body .v4-root .sn :is(.sn-link, .sn-trigger):is(:hover, :focus-visible) {
+  color: var(--v4-ink-1) !important;
+  background: var(--v4-card-in) !important;
+}
+html body .v4-root .sn .sn-actions [data-slot='button'] {
+  font-weight: 500 !important;
+}
+html body .v4-root .sn .sn-secondary-btn {
+  border-color: rgb(237 234 224 / 0.28) !important;
+  color: var(--v4-ink-1) !important;
+}
+html body .v4-root .sn .sn-secondary-btn:hover {
+  border-color: rgb(237 234 224 / 0.6) !important;
+  background: rgb(237 234 224 / 0.04) !important;
+}
+/* the phone menu: the ground, roomier links in the off-white at 500, the action at the touch height */
+html body .v4-root .sn .sn-mobile {
+  background: var(--v4-ground) !important;
+}
+html body .v4-root .sn .sn-mlinks a {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  padding-block: 15px !important;
+  color: var(--v4-ink-1) !important;
+  border-bottom-color: var(--v4-line) !important;
+}
+html body .v4-root .sn .sn-mcta {
+  height: 48px !important;
+  min-height: 48px !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  margin-top: var(--space-2);
+}
+
+/* ── the bottom nav ─────────────────────────────────────────────────────────────────────────────────── */
+/* the desktop pill: a dark glass in the ground's green (it was a grey glass) */
+html body .v4-root .bn-bar {
+  background: rgb(8 19 13 / 0.78) !important;
+  border-color: rgb(237 234 224 / 0.14) !important;
+  box-shadow: 0 16px 40px -18px rgb(0 0 0 / 0.6) !important;
+}
+html body .v4-root .bn .bn-item {
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-2) !important;
+}
+html body .v4-root .bn .bn-item:hover {
+  color: var(--v4-ink-1) !important;
+  background: rgb(237 234 224 / 0.06) !important;
+}
+html body .v4-root .bn .bn-item[aria-current='true'] {
+  color: var(--v4-ground) !important;
+  background: var(--v4-ink-1) !important;
+}
+/* the call-back inside the bar (2026-11-29, the user's ask): the wrapper becomes the one glass pill and the
+   call-back its last item, filled with the brand's plate green (#136640: the illustrations' plates; off-white
+   on it is 6.6:1, where the logo green would be 3.9), as tall as the section links. The bar's split entrance
+   (the call-back sliding out from behind it) has nothing to split now, so only the rise and the links' fade
+   play. */
+html body .v4-root .bn {
+  gap: 4px !important;
+  padding: 4px !important;
+  border: 1px solid rgb(237 234 224 / 0.14) !important;
+  border-radius: var(--radius-lg) !important;
+  background: rgb(8 19 13 / 0.78) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: 0 16px 40px -18px rgb(0 0 0 / 0.6) !important;
+}
+html body .v4-root .bn .bn-bar {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+html body .v4-root .bn .bn-cta {
+  align-self: stretch !important;
+  min-height: 0 !important;
+  height: auto !important;
+  padding: 0 16px !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: var(--radius-md) !important;
+  background: #136640 !important;
+  color: var(--v4-ink-1) !important;
+  font-family: var(--v4-sans) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+html body .v4-root .bn .bn-cta:hover {
+  background: #177a4c !important;
+}
+html body .v4-root .bn .bn-cta svg {
+  width: 16px !important;
+  height: 16px !important;
+}
+/* phones: the section strip under the bar in the ground's green, the lit section mint with a mint rule */
+html body .v4-root .bn-strip {
+  background: rgb(8 19 13 / 0.92) !important;
+  border-bottom: 1px solid var(--v4-line);
+  /* the strip never widens the page: its list (420px of labels at 390) scrolls inside its own box */
+  max-width: 100%;
+  overflow-x: clip;
+}
+html body .v4-root .bn-strip .bn-strip-list {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+html body .v4-root .bn-strip .bn-item {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-2) !important;
+}
+html body .v4-root .bn-strip .bn-item[aria-current='true'] {
+  color: var(--v4-mint) !important;
+}
+html body .v4-root .bn-strip .bn-item[aria-current='true']::after {
+  background: var(--v4-mint) !important;
+}
+/* phones: the apply bar, a dark glass in the ground's green; the tab labels at the 12px floor (they were 11) */
+html body .v4-root .bn-apply {
+  background: rgb(8 19 13 / 0.92) !important;
+  border-top-color: var(--v4-line) !important;
+}
+html body .v4-root .bn-apply .bn-apply-btn {
+  font-weight: 500 !important;
+}
+html body .v4-root .bn-apply .bn-tab {
+  color: var(--v4-ink-2) !important;
+}
+html body .v4-root .bn-apply .bn-tab span {
+  font-size: 0.75rem !important;
+  line-height: 1.3 !important;
+  font-weight: 400 !important;
+  white-space: nowrap;
+}
+
+/* ── phones ─────────────────────────────────────────────────────────────────────────────────────────── */
+/* phones, the type (2026-11-29, the user's scale: body 12, eyebrows 11, item titles 17, 500 or 400). Body,
+   card text, meta and leads come down to 12 through v4.css's phone tokens and caps; these set the roles
+   that don't ride a token. :root ×4 and an id to meet v4.css's phone caps where they overlap. */
+@media (width < 672px) {
+  /* the admissions steps' and criteria's titles: item titles, the card-title role's 17 (as the founders'
+     names), over the 12px line */
+  :root:root:root:root body .v4-root #admissions :is(.ad4-item b, .ad4-steps b, .ad4-elig b) {
+    font-size: var(--v4-t-card) !important;
+    line-height: 1.3 !important;
+  }
+  :root:root:root:root body .v4-root #admissions :is(.ad4-item small, .ad4-steps small, .ad4-elig small) {
+    font-size: 0.75rem !important;
+    line-height: var(--tp-card-lh) !important;
+  }
+  /* the FAQ's questions are item titles (17, as every card title on the page; they were 16), the answers
+     the reading text at 12 */
+  :root:root:root:root body .v4-root [aria-labelledby='faq-title'] :is(.dkf-q-text, .dkf-q) {
+    font-size: var(--v4-t-card) !important;
+    line-height: 1.3 !important;
+  }
+  :root:root:root:root body .v4-root [aria-labelledby='faq-title'] :is(.dkf-a p, .dkf-a-inner > p) {
+    font-size: 0.75rem !important;
+    line-height: var(--tp-read-lh) !important;
+  }
+  /* the closing statement at v4.css's phone size for it (26 / 1.1: it's an h2.type-display, so the section
+     titles' 24 caught it); its facts' labels are meta */
+  :root:root:root:root body .v4-root :is(#v4-w, main) section.dkc .dkc-copy :is(h2, .dkc-title) {
+    font-size: 1.625rem !important;
+    line-height: 1.1 !important;
+  }
+  /* the sessions' role and line on the card text's phone line height, as the clubs' (they ran 1.55) */
+  :root:root:root:root body .v4-root [aria-labelledby='sessions-title'] :is(.sc-text, .tk-role) {
+    line-height: 1.5 !important;
+  }
+  :root:root:root:root body .v4-root section.dkc .dkc-facts dt {
+    font-size: 0.75rem !important;
+    line-height: var(--tp-meta-lh) !important;
+  }
+  /* campus life's "Follow us on": the chips' 12 / 500 (it was 11 with an eyebrow's tracking, not in caps) */
+  :root:root:root:root body .v4-root .cm .cm-social__label {
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+    letter-spacing: normal !important;
+  }
+  /* the clubs' sub-head (20): the page's sub-head, 18 / 1.3 */
+  :root:root:root:root body .v4-root [aria-labelledby='clubs-title'] h3:not(.vc h3) {
+    font-size: 1.125rem !important;
+    line-height: 1.3 !important;
+    letter-spacing: -0.01em !important;
+  }
+  /* the site nav's phone menu: its links are the menu's items (the item title's 17 / 500), its action the
+     page's large button (16, as every other one; it was 15) */
+  :root:root:root:root body .v4-root .sn .sn-mlinks a {
+    font-size: var(--v4-t-card) !important;
+    line-height: 1.3 !important;
+  }
+  :root:root:root:root body .v4-root .sn .sn-mcta {
+    font-size: 1rem !important;
+  }
+  /* the menu on the page's 20px margin, as the bar's logo above it (it sat 16 in) */
+  :root:root:root:root body .v4-root .sn .sn-mobile {
+    padding-inline: var(--space-gutter, 20px) !important;
+  }
+  /* the bottom nav's tab labels are nav links: medium, the strip's weight, no tracking */
+  :root:root:root:root body .v4-root .bn-apply .bn-tab span {
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+  }
+}
+
+/* phones, the cards (2026-11-29, the user's rule: every card's and panel's inner padding 16px, the page's
+   side margin 20px). The faculty cards are one scaled drawing and keep their own insets. */
+@media (width < 672px) {
+  /* campus life: the Instagram chips 16px in from the photo's edges (were 12) */
+  :root:root:root:root body .v4-root .cm .cm-social {
+    margin: var(--space-4) !important;
+    max-width: calc(100% - var(--space-8)) !important;
+  }
+  /* the clubs' and the sessions' cards: the photo 8px in, the copy 16 all round (the card rule, below) */
+  :root:root:root:root body .v4-root [aria-labelledby='clubs-title'] .vc-media,
+  :root:root:root:root body .v4-root [aria-labelledby='sessions-title'] .sc > .tk-media {
+    margin: 8px 8px 0 !important;
+  }
+  :root:root:root:root
+    body
+    .v4-root
+    :is([aria-labelledby='clubs-title'] .vc-body, [aria-labelledby='sessions-title'] .sc-body) {
+    padding: var(--space-4) !important;
+  }
+  /* admissions' two cards (20 by 16) */
+  :root:root:root:root body .v4-root #admissions .ad4-card {
+    padding: var(--space-4) !important;
+  }
+  /* the FAQ's items (20 across; the question's own 16 down) */
+  :root:root:root:root body .v4-root [aria-labelledby='faq-title'] .dkf-item {
+    padding-inline: var(--space-4) !important;
+  }
+  /* the closing band's copy: 16 across and below (20 · 24); its top still leaves the photo its room */
+  :root:root:root:root body .v4-root main section.dkc .dkc-copy {
+    padding-inline: var(--space-4) !important;
+    padding-bottom: var(--space-4) !important;
+  }
+  /* the footer: its panel on the page's 20px margin (it sat 12 in), 16 inside on every side (48 on top) */
+  :root:root:root:root body .v4-root footer.dkft-wrap {
+    padding-inline: var(--space-gutter, 20px) !important;
+  }
+  :root:root:root:root body .v4-root footer .dkft.dkft {
+    padding: var(--space-4) !important;
+  }
+  :root:root:root:root body .v4-root footer .dkft > div {
+    padding-inline: 0 !important;
+  }
+  :root:root:root:root body .v4-root footer .dkft .dkft-legal {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* the statement end to end (2026-11-29, the user's ask): sized to the footer's content column, so "For people
+   who build." runs from its left edge to its right on one line at every width. Its column is the query
+   container; at the serif's display weight and -0.03em the line is 8.21 × its font size, so 12.1cqi fills it (a hair
+   inside, for the fallback face before the serif loads). */
+html body .v4-root footer .dkft :has(> .dkft-statement) {
+  container-type: inline-size;
+}
+html body .v4-root footer .dkft .dkft-statement.dkft-statement {
+  font-size: 12.1cqi !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+@media (width < 672px) {
+  /* phones set the statement a touch wider per size (8.6 × its font size): a little smaller to fit */
+  html body .v4-root footer .dkft .dkft-statement.dkft-statement {
+    font-size: 11.2cqi !important;
+  }
+}
+
+/* ── the faculty, and the investors and mentors, as two tickers each on the web (2026-11-29, the user's
+   ask: "the top row a left ticker, the bottom a right one, web only"; then "same for this") ───────────────────────────────────────────────────────────────────────
+   V1 keeps the drifting lanes in the page but hides them for two still rows (faculty-card.css, "Faculty:
+   still"). From 672px up they come back here: the top lane slides left, the bottom one right (V1 had set
+   both to the same way), each card the still grid's width (about three and a half in view at 1440), one
+   loop about 9s a card; the still grid and its dots stand down. Hovering pauses both; reduced motion
+   holds them still (faculty-card.css). Phones keep the swipe grid. */
+@media (width >= 672px) {
+  html body .v4-root :is(#people, #mentors) .pt-panel .fc-drift:not([data-kind='meet']) {
+    display: grid !important;
+  }
+  html body .v4-root :is(#people, #mentors) .pt-panel :is(.fc-grid, .fc-grid-dots, .fc-drift-nav) {
+    display: none !important;
+  }
+  html body .v4-root :is(#people, #mentors) .fc-drift-row {
+    --card-w: 23.5rem;
+    --gap: var(--space-4);
+  }
+  html body .v4-root :is(#people, #mentors) .fc-drift .fc-drift-row[data-dir='back'] {
+    animation-direction: reverse !important;
+  }
+}
+/* tablets: the desktop's card width too (at 20rem the card drew at 0.667, its type grew in design units
+   to land on the roles, and the longest card, three lines of credentials under a two-line course, ran
+   7px past its foot); at 23.5rem every card holds its full text with its 24px foot */
+@media (672px <= width < 1056px) {
+  html body .v4-root :is(#people, #mentors) .fc-drift-row {
+    --card-w: 23.5rem;
+  }
+}
+/* the Mentors tab (five people, so both lanes carry the same five): one ticker row, sliding left (the user's
+   ask: "a single-line ticker") */
+@media (width >= 672px) {
+  html body .v4-root #mentors #people-panel-mentors .fc-drift-lane + .fc-drift-lane {
+    display: none;
+  }
+}
+
+/* ── one card (2026-11-29, the user's rule: "the image has the least padding, the content has more padding
+   than the image"): a card's photo 8px in from its edges (top and sides; top, side and foot beside the
+   copy) with the 4px inset corner (corners.css); its words 20px in on every side from 672px up (16 on
+   phones, above). A card without a photo: 20 / 16 all round. Not the faculty cards (one scaled drawing) or
+   the closing band and campus mosaic (copy on a full photo). ── */
+@media (width >= 672px) {
+  /* the clubs: the photo at the left, 8 in at its top, side and foot (was 12) */
+  :root:root:root:root body .v4-root [aria-labelledby='clubs-title'] .vc-media {
+    margin: 8px 0 8px 8px !important;
+  }
+  /* the sessions: the photo 8 in (was 12), the copy 20 all round (it ran 16 · 12 · 20 · 12) */
+  :root:root:root:root body .v4-root [aria-labelledby='sessions-title'] .sc > .tk-media {
+    margin: 8px 8px 0 !important;
+  }
+  :root:root:root:root body .v4-root [aria-labelledby='sessions-title'] .sc-body {
+    padding: 20px !important;
+  }
+  /* admissions' two cards: 20 (were 24) */
+  :root:root:root:root body .v4-root #admissions .ad4-card {
+    padding: 20px !important;
+  }
+}
+/* the FAQ's items: the question 20 from the item's top and foot (16 on phones), the open answer 20 from the
+   foot (it sat 8 under it, the closed item 28 under its question: V1's 8 under the collapsed answer) */
+html body .v4-root [aria-labelledby='faq-title'] .dkf-q button {
+  padding-block: 20px !important;
+}
+html body .v4-root [aria-labelledby='faq-title'] .dkf-a {
+  padding-bottom: 0 !important;
+}
+html body .v4-root [aria-labelledby='faq-title'] .dkf-a-inner > p:last-child {
+  margin-bottom: 0 !important;
+  padding-bottom: 20px !important;
+}
+@media (width < 672px) {
+  html body .v4-root [aria-labelledby='faq-title'] .dkf-q button {
+    padding-block: 16px !important;
+  }
+  html body .v4-root [aria-labelledby='faq-title'] .dkf-a-inner > p:last-child {
+    padding-bottom: 16px !important;
+  }
+}
+
+/* the FAQ's questions, a step down (2026-11-29, the user's ask: "too big, web and mweb"): 16px on desktop
+   and tablet, 14px on phones, still medium and over the answers */
+:root:root:root:root body .v4-root [aria-labelledby='faq-title'] :is(.dkf-q-text, .dkf-q) {
+  font-size: 1rem !important;
+  line-height: 1.35 !important;
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root [aria-labelledby='faq-title'] :is(.dkf-q-text, .dkf-q) {
+    font-size: 0.875rem !important;
+  }
+}
+
+/* ── the footer, as the SSB page builds it (2026-11-29, the user's ask: "the footer is distorted; use the
+   SSB footer, in the site's colours"). The same DeckFooter, its type and spacing back to the SSB page's
+   (measured on ssb-main-page.vercel.app): plain column labels, 16px links, the tagline in the sans at the
+   SSB size, the panel 12px in from a phone's edges. V4 keeps its colours: the forest panel, off-white
+   links, the warm grey for labels and small print, "build." in mint. The tagline is medium (500), as
+   every weight on this page, where the SSB page sets it semibold. ── */
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-brand-line {
+  font-size: 1rem !important;
+  line-height: 1.6 !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-col-title {
+  margin-bottom: 20px !important;
+  font-family: var(--v4-sans) !important;
+  font-size: 0.875rem !important;
+  line-height: 1 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-col a {
+  font-size: 1rem !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-col a:hover {
+  color: var(--v4-mint) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-place {
+  font-size: 1rem !important;
+  font-weight: 400 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-address {
+  font-size: 0.8125rem !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-statement {
+  font-family: var(--v4-sans) !important;
+  font-size: clamp(3rem, 9.1vw, 8.45rem) !important;
+  font-weight: 500 !important;
+  font-variation-settings: normal !important;
+  line-height: 1 !important;
+  letter-spacing: -0.055em !important;
+  white-space: nowrap !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-statement span {
+  font-family: var(--v4-sans) !important;
+  font-weight: 500 !important;
+  letter-spacing: inherit !important;
+  color: var(--v4-mint) !important;
+}
+/* the links 36px apart, as on the SSB page (each link's 8px padding is its tap room) */
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-col ul {
+  gap: 0 !important;
+}
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-legal small,
+:root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-legal > :first-child {
+  font-size: 0.75rem !important;
+  color: var(--v4-ink-2) !important;
+}
+@media (width >= 1056px) {
+  :root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-legal {
+    padding-bottom: 6rem !important;
+  }
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) {
+    padding: 12px !important;
+  }
+  :root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-brand-line {
+    font-size: 0.9375rem !important;
+  }
+  :root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-address {
+    font-size: 0.75rem !important;
+  }
+  :root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-statement {
+    margin-top: 48px !important;
+    font-size: 17vw !important;
+    line-height: 0.95 !important;
+    white-space: normal !important;
+  }
+  :root:root:root:root body .v4-root .dkft-wrap:is(#v4-w, .dkft-wrap) .dkft-legal {
+    padding: 24px 0 16px !important;
+  }
+}

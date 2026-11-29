@@ -44,9 +44,11 @@ export function DeckFaqSection({
             <Heading as="h2" size="display" id="faq-title" data-enter="headline">
               <Title text={title} />
             </Heading>
-            <Text size="lg" tone="secondary" data-enter="sub">
-              {sub}
-            </Text>
+            {sub ? (
+              <Text size="lg" tone="secondary" data-enter="sub">
+                {sub}
+              </Text>
+            ) : null}
             {/* the page's own CTA (2026-10-28, the user's ask: "as the other CTAs"): the design system's
                 primary button with the shared arrow, as the closing card's Apply Now */}
             <Button asChild size="lg" variant="primary" className="dkf-cta">
@@ -122,23 +124,32 @@ export type CloseContent = Pick<typeof deckClose, 'title' | 'line' | 'image' | '
 
 /** `content`, `id` (the admission page, 2026-11-11: its request-a-callback band); each CTA may name its
  *  icon (by default an arrow on the primary, a download on the secondary). */
-export function DeckCloseSection({ content: c = deckClose, id = 'dk-close' }: { content?: CloseContent; id?: string } = {}) {
+export function DeckCloseSection({
+  content: c = deckClose,
+  id = 'dk-close',
+}: { content?: CloseContent; id?: string } = {}) {
   return (
-    <Section id={id === 'dk-close' ? undefined : id} density="roomy" aria-labelledby={`${id}-title`} className="dkc">
+    <Section
+      id={id === 'dk-close' ? undefined : id}
+      density="roomy"
+      aria-labelledby={`${id}-title`}
+      className="dkc"
+    >
       <Container>
         <div className="dkc-card" data-brand="ssb" data-theme="dark">
           {/* eslint-disable-next-line @next/next/no-img-element -- fills its box */}
-          <img
-            className="dkc-photo"
-            src={c.image}
-            alt={c.imageAlt}
-            loading="lazy"
-            decoding="async"
-          />
+          <img className="dkc-photo" src={c.image} alt={c.imageAlt} loading="lazy" decoding="async" />
           {/* the blur: a blurred copy of the photo, masked to ease in under the copy (a real blur, not a
               tint), then a neutral charcoal gradient for the white type */}
           {/* eslint-disable-next-line @next/next/no-img-element -- fills its box */}
-          <img className="dkc-photo dkc-photo-blur" src={c.imageSmall} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <img
+            className="dkc-photo dkc-photo-blur"
+            src={c.imageSmall}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+          />
           <span className="dkc-scrim" aria-hidden="true" />
           <div className="dkc-copy">
             {c.eyebrow ? (
@@ -148,7 +159,8 @@ export function DeckCloseSection({ content: c = deckClose, id = 'dk-close' }: { 
               </p>
             ) : null}
             <Heading as="h2" size="display" id={`${id}-title`} className="dkc-title">
-              {c.title}
+              {/* a "Lead.|Tail." title (/v2) as the page's titles; a plain one (every other page) as it was */}
+              {c.title.includes('|') ? <Title text={c.title} /> : c.title}
             </Heading>
             <Text size="lg" className="dkc-line">
               {c.line}

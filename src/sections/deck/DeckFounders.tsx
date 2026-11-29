@@ -1,5 +1,6 @@
 'use client';
 
+import { Title } from '@/sections/shared/Title';
 import * as React from 'react';
 import { Container, Heading, Section, Text } from '@kishanscaler/ssx-ui';
 
@@ -150,7 +151,14 @@ function FounderMedia({ f }: { f: Founder }) {
   );
 }
 
-export function DeckFounders() {
+/** `head` (UG /v2, 2026-11-27): another eyebrow, title ("Lead.|Tail.") and sub; default the main page's. */
+const HEAD = {
+  eyebrow: 'World-class faculty',
+  title: 'Learn from world-class faculty.|Founders, investors & top B-school professors.',
+  sub: 'India’s best-known founders, in Scaler’s classrooms.',
+};
+
+export function DeckFounders({ head = HEAD }: { head?: { eyebrow: string; title: string; sub?: string } } = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dkf-card'] });
@@ -160,14 +168,16 @@ export function DeckFounders() {
       <Container>
         <div className="dkf-head" data-enter="header">
           <Heading as="p" size="eyebrow" className="text-content-brand" data-enter="eyebrow">
-            World-class faculty
+            {head.eyebrow}
           </Heading>
           <Heading as="h2" size="display" id="dkf-title" className="dkf-title" data-enter="headline">
-            Learn from world-class faculty: founders, investors & top B-school professors.
+            <Title text={head.title} />
           </Heading>
-          <Text size="lg" tone="secondary" className="dkf-sub" data-enter="sub">
-            India’s best-known founders, in Scaler’s classrooms.
-          </Text>
+          {head.sub ? (
+            <Text size="lg" tone="secondary" className="dkf-sub" data-enter="sub">
+              {head.sub}
+            </Text>
+          ) : null}
         </div>
       </Container>
       {/* five cards now (2026-11-16): a row scrolled sideways at every width, three to a screen on the

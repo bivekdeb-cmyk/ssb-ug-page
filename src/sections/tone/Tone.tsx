@@ -7,9 +7,19 @@ import './tone.css';
  * the design system needs), on the dark page ground. `data-section-tone` is what the navbar reads
  * (`SsbNavbar followTone`) to take the tone of the section passing under it.
  */
-export function Tone({ dark = true, children }: { dark?: boolean; children: React.ReactNode }) {
-  return dark ? (
-    <div className="tn tn-dark" data-section-tone="dark" data-brand="ssb" data-theme="dark">
+export function Tone({
+  dark = true,
+  green = false,
+  children,
+}: {
+  dark?: boolean;
+  /** UG (2026-11-27, the stakeholders' ask): a band on the brand's deep green, to break the dark page up.
+      A dark tone underneath, so every dark-section fix applies; tone.css swaps its grounds for greens. */
+  green?: boolean;
+  children: React.ReactNode;
+}) {
+  return dark || green ? (
+    <div className={green ? 'tn tn-dark tn-green' : 'tn tn-dark'} data-section-tone="dark" data-brand="ssb" data-theme="dark">
       {children}
     </div>
   ) : (

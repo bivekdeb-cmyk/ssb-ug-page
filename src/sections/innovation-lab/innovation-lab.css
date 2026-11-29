@@ -233,3 +233,7 @@ main section.lab + section [data-enter='header'] {
   .lab-hero { aspect-ratio: 16 / 9; }
   .lab-tile:not(.lab-hero) { aspect-ratio: 1; }
 }
+
+/* no photos (InnovationLabSection photos={false}, the UG page, 2026-11-27): the header and figures run
+   straight into the startups' subheading, the page's sub-heading step apart (the next section's top) */
+.lab.lab[data-photos='none'] .lab-head { margin-bottom: 0; }

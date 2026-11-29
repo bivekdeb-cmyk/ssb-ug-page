@@ -1,0 +1,104 @@
+/* V4 audit pass, sheet d (2026-11-29, the user's ask: "audit web and mweb, fix every unwanted gap and flaw").
+   Loaded after every other V4 sheet. The lower page: campus life and its clubs, the super mentor sessions,
+   the student voices, admissions, the FAQ, the closing band, the footer and the page's fixed bars. */
+
+/* ── campus life: the desktop moment ─────────────────────────────────────────────────────────────────── */
+/* While the mosaic is pinned (desktop with motion, innovation-lab.css), its stage runs to the window's foot,
+   24px under the photos, and the bottom bar (20px up, 46 tall) covered the tiles' feet and the cohort photo's
+   Instagram buttons for the whole moment. The stage now keeps the bar's 66px plus 16 clear at its foot. */
+@media (min-width: 1056px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  html body .v4-root main section.cm .lab-frame {
+    padding-bottom: 82px;
+  }
+  /* ...which leaves the photos 82px over the section's end; the clubs' sub-head comes up to the page's
+     sub-head step under them, 64px (it sat 89 under the photos, 64 on tablets and without motion) */
+  html body .v4-root main section[aria-labelledby='clubs-title'] {
+    margin-top: -18px;
+  }
+}
+
+/* ── the sideways rows: clubs, sessions, student voices ─────────────────────────────────────────────── */
+/* each row keeps 8px of room under its cards (focus rings), which put the controls 40px under the cards
+   (the page's carousels sit 32) and a row without controls 72 over its section's end (64): the room stays,
+   the row stops counting it (phones already drop it: mweb.css and the phone .cn margin) */
+@media (width >= 672px) {
+  html
+    body
+    .v4-root
+    main
+    :is(
+      [aria-labelledby='clubs-title'] .rs-row,
+      [aria-labelledby='sessions-title'] .rs-row,
+      [aria-labelledby='dk-stories-title'] .in-reels-row
+    ) {
+    margin-bottom: -8px;
+  }
+}
+
+/* the clubs: two 38rem cards on a row with no arrows or dots (fit side by side from 1312px only); from 672 to
+   1311 the second card ran past the window's edge with nothing to bring it in. One card a row on tablets,
+   two that share the width from 1056 up (the photo 2/5 of the card, the copy the rest). */
+@media (width >= 672px) {
+  html body .v4-root main [aria-labelledby='clubs-title'] .rs-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
+  }
+  html body .v4-root main [aria-labelledby='clubs-title'] .rs-row > li {
+    width: auto;
+    min-width: 0;
+  }
+}
+@media (width >= 1056px) {
+  html body .v4-root main [aria-labelledby='clubs-title'] .rs-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (1056px <= width < 1312px) {
+  html body .v4-root main [aria-labelledby='clubs-title'] .vc {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+/* ── admissions, stacked (below 1056px) ──────────────────────────────────────────────────────────────── */
+/* the waitlist button and the fees link sat between the eligibility card and the five steps, mid-section,
+   and the steps closed it with no action. Stacked, the section now reads header > eligibility > steps >
+   actions: the left column's pieces join the steps' column (display: contents) and the actions go last. */
+@media (width < 1056px) {
+  :root:root:root:root body .v4-root #admissions .ad4-top {
+    display: flex !important;
+    flex-direction: column;
+    row-gap: var(--space-3);
+  }
+  :root:root:root:root body .v4-root #admissions .ad4-left {
+    display: contents !important;
+  }
+  /* header to the first card: a header's step (48 on tablets) */
+  :root:root:root:root body .v4-root #admissions .ad4-elig {
+    margin-top: calc(var(--space-12) - var(--space-3)) !important;
+  }
+  /* the two cards 16 apart */
+  :root:root:root:root body .v4-root #admissions .ad4-right {
+    margin-top: calc(var(--space-4) - var(--space-3)) !important;
+  }
+  /* the actions 32 under the steps */
+  :root:root:root:root body .v4-root #admissions .ad4-ctas {
+    order: 1;
+    margin-top: calc(var(--space-8) - var(--space-3)) !important;
+  }
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root #admissions .ad4-top {
+    row-gap: var(--space-2);
+  }
+  /* phones: 24 from the header (it was 22), the cards 16 apart, the actions 24 under the steps */
+  :root:root:root:root body .v4-root #admissions .ad4-elig {
+    margin-top: var(--space-4) !important;
+  }
+  :root:root:root:root body .v4-root #admissions .ad4-right {
+    margin-top: var(--space-2) !important;
+  }
+  :root:root:root:root body .v4-root #admissions .ad4-ctas {
+    margin-top: var(--space-4) !important;
+  }
+}

@@ -1,7 +1,8 @@
 import { Banner, Button, Heading, Text } from '@kishanscaler/ssx-ui';
-import { ArrowUpRight, CalendarBlank } from '@phosphor-icons/react/ssr';
+import { ArrowUpRight, CalendarBlank, PlayCircle } from '@phosphor-icons/react/ssr';
 
 import type { HeroFrameContent } from '@/content/home';
+import { Title } from '@/sections/shared/Title';
 import { HeroFrameBarHeight } from './HeroFrameBarHeight';
 import { HeroFrameCountdown } from './HeroFrameCountdown';
 import { HeroFrameFlipLogos } from './HeroFrameFlipLogos';
@@ -19,7 +20,25 @@ import './hero-frame.css';
 /** `variant="deck"` (the deck variant, /v7, 2026-10-28): the eyebrow as a brand-green chip, the title on
  *  the display line height, the logos turning over all together in a quick wave. */
 /** `tone="dark"` (/v8, 2026-10-28, the user's ask: the first two folds dark): the black ground, white type. */
-export function HeroFrame({ content: c, variant, tone = 'light', title }: { content: HeroFrameContent; variant?: 'deck'; tone?: 'light' | 'dark'; /** UG: another headline in place of the content's (the deck's options) */ title?: string }) {
+/** `watch` (UG /v2, 2026-11-27): a text link with a play icon after the actions (the vision film, opened
+ *  in a new tab). A title written "Lead.|Tail." renders through `Title` (the tail in `.h-tail`); a title
+ *  with no bar renders as it is. */
+export function HeroFrame({
+  content: c,
+  variant,
+  tone = 'light',
+  title,
+  watch,
+}: {
+  content: HeroFrameContent;
+  variant?: 'deck';
+  tone?: 'light' | 'dark';
+  /** UG: another headline in place of the content's (the deck's options) */
+  title?: string;
+  /** UG /v2: the vision film as a link under the actions */
+  watch?: { label: string; href: string };
+}) {
+  const h1 = title ?? c.title;
   return (
     <section
       className="hf"
@@ -39,7 +58,7 @@ export function HeroFrame({ content: c, variant, tone = 'light', title }: { cont
           <p className="hf-eyebrow">{c.eyebrow}</p>
           <div className="hf-copy">
             <Heading as="h1" size="display" id="hf-title" className="hf-title">
-              {title ?? c.title}
+              {h1.includes('|') ? <Title text={h1} /> : h1}
             </Heading>
             {/* the three pointers as pills (2026-11-16, the team's review; were one line split by dots) */}
             <ul className="hf-line hf-pills" aria-label="Highlights">
@@ -67,6 +86,12 @@ export function HeroFrame({ content: c, variant, tone = 'light', title }: { cont
                   {c.deadline.message}
                 </p>
               ) : null}
+              {watch ? (
+                <a className="hf-watch" href={watch.href} target="_blank" rel="noopener">
+                  <PlayCircle weight="fill" aria-hidden="true" />
+                  {watch.label}
+                </a>
+              ) : null}
             </div>
           </div>
 
@@ -88,7 +113,11 @@ export function HeroFrame({ content: c, variant, tone = 'light', title }: { cont
             <dl className="hf-facts">
               {c.facts.map((f) => (
                 <div key={f.value}>
-                  <dt>{f.value}</dt>
+                  <dt>
+                    {/* UG: what the fact is, a small label over the figure */}
+                    {f.label ? <span className="hf-fact-k">{f.label}</span> : null}
+                    {f.value}
+                  </dt>
                   <dd>{f.caption}</dd>
                 </div>
               ))}

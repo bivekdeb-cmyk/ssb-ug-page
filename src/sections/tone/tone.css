@@ -200,3 +200,22 @@
   --cn-ink: var(--pg-white);
 }
 .tn-dark .cn:not([data-tone='dark']) .cn-arrow:disabled { color: var(--pg-white-a30); }
+
+/* the green band (Tone green, UG, 2026-11-27): the brand's deep forest green as the ground, cards a
+   step lighter in the same green, hairlines in white; mint accents kept */
+.tn-green[data-theme='dark'],
+.tn-green [data-theme='dark'] {
+  --surface-page: var(--pg-green-14) !important;
+  --surface-default: color-mix(in srgb, var(--pg-green-24) 88%, white) !important;
+  --surface-subtle: var(--pg-green-23) !important;
+  --surface-sunken: var(--pg-green-23) !important;
+  --surface-tray: var(--pg-green-24) !important;
+  --surface-raised: color-mix(in srgb, var(--pg-green-24) 82%, white) !important;
+  --surface-raised-hover: color-mix(in srgb, var(--pg-green-24) 76%, white) !important;
+  --surface-hover: color-mix(in srgb, var(--pg-green-24) 82%, white) !important;
+  --surface-active: color-mix(in srgb, var(--pg-green-24) 76%, white) !important;
+  --surface-brand-subtle: var(--pg-green-24) !important;
+  --border-subtle: rgb(255 255 255 / 0.16) !important;
+  --border-decorative: rgb(255 255 255 / 0.16) !important;
+}
+.tn-green { background: var(--pg-green-14); }

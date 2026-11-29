@@ -536,3 +536,8 @@ body:has(.hf-deadline) header.sn { top: var(--hf-bar, 0px); }
 
 /* UG: who backs the school, a quiet line between the logos and the facts */
 .hf-backed { margin: 0 0 var(--space-4); font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-lh); color: var(--on-image-ink-secondary); }
+
+/* UG: a fact's small label over its figure (HeroFrame, `facts[].label`); none on the main page */
+.hf-fact-k { display: block; margin-bottom: var(--space-1); font-size: var(--type-caption-size); line-height: 1.4; font-weight: var(--font-weight-medium); letter-spacing: 0.06em; text-transform: uppercase; color: var(--on-image-ink-secondary); }
+/* phones: the backers' line keeps its place under the logos when the columns dissolve (27.) */
+@media (width < 672px) { .hf-side > .hf-backed { order: 3; margin: var(--space-3) 0 0; } }

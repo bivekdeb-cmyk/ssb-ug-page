@@ -1,0 +1,93 @@
+/* V4 audit pass, sheet c (2026-11-29, the user's ask: "audit web and mweb, fix every unwanted gap and flaw").
+   Loaded after every other V4 sheet. Area: the curriculum chapter (the USPs' header, the rail and its five
+   chapters). The rhythm it sets:
+     desktop and tablet  header → first tag 64, tag → title 28, a head → its content 32, a sub-head 48 under
+                         the block before and 20 over its row, controls 32 under the row, an inner section
+                         64 under the block before, a chapter's last content → the next tag 112 (64 + 48)
+     phones              header → first tag 32, tag → title 8, a head → its content 24, a sub-head 48 / 16,
+                         controls 32, an inner section 48, chapter to chapter 64 (32 + 32) */
+
+/* ── desktop rail ───────────────────────────────────────────────────────────────────────────────────── */
+@media (width >= 1056px) {
+  /* the side list started 16px under the first chapter's tag (V1's 64px top padding against V4's 48px
+     chapter top): its first item now lines up with the tag */
+  :root:root:root:root body .v4-root main .cr-nav {
+    padding-top: 48px !important;
+  }
+}
+
+/* ── tablet pill (672–1055px) ───────────────────────────────────────────────────────────────────────── */
+@media (672px <= width < 1056px) {
+  /* the labels wrapped (the pillar items' `white-space: normal`), so the pill was a 93px block of
+     three-line items: one line each, the row scrolling sideways as V1's pill does */
+  :root:root:root:root body .v4-root main .cr-nav .cr-item {
+    white-space: nowrap !important;
+  }
+  /* the sticky pill kept its own height in the flow after the last chapter, an empty band between the
+     internship's logos and campus life: it takes no room now and rests in the chapter's bottom padding */
+  :root:root:root:root body .v4-root main .cr-nav {
+    height: 0;
+    align-items: flex-end;
+  }
+}
+
+/* ── heads to their content ─────────────────────────────────────────────────────────────────────────── */
+@media (width >= 672px) {
+  /* immersions, live projects and the internships sat 48px under their heads, the businesses, the AI
+     products, the global immersions and the AI journey 32: all 32 */
+  :root:root:root:root body .v4-root main .dk-usp .dk-track {
+    margin-top: 32px !important;
+  }
+  :root:root:root:root body .v4-root main .dk-usp :is(#live-projects, #internship) .mb-10 {
+    margin-bottom: 32px !important;
+  }
+  /* the reels' sub-head sat 24px over its row, every other sub-head in the chapters 20 */
+  :root:root:root:root body .v4-root main .dk-usp .in-reels-head .in-reels-title {
+    margin-bottom: 20px !important;
+  }
+}
+
+/* ── the businesses → the backing: the same 64px gap, held by the first section's bottom padding (16px
+   + the backing's 48px top read as a 16px section edge) ───────────────────────────────────────────── */
+@media (width >= 672px) {
+  :root:root:root:root body .v4-root main .dk-usp section[aria-labelledby='dk-biz-title'] {
+    padding-bottom: 64px !important;
+  }
+  :root:root:root:root body .v4-root main .dk-usp section[aria-labelledby='dk-backed-title'] {
+    padding-top: 0 !important;
+  }
+}
+@media (width < 672px) {
+  /* phones: the same 48px (16 + 32), held as 32 + 16 like the other inner sections below */
+  :root:root:root:root body .v4-root main .dk-usp section[aria-labelledby='dk-biz-title'] {
+    padding-bottom: 32px !important;
+  }
+  :root:root:root:root body .v4-root main .dk-usp section[aria-labelledby='dk-backed-title'] {
+    padding-top: 16px !important;
+  }
+  /* the global immersions and the AI journey sat 64px under the block before, as far as the next chapter's
+     tag, so a chapter's inner section read as a new chapter: 48, as the backing and the sub-heads */
+  :root:root:root:root body .v4-root main .dk-usp > :is(section.dkg, .pv-page) {
+    padding-top: 16px !important;
+  }
+}
+
+/* ── carousel controls 32px under their row ─────────────────────────────────────────────────────────── */
+@media (width >= 672px) {
+  /* the AI journey (8px of the track's grid gap left after the frame's -15px), live projects and the
+     reels (their rows' 8px bottom padding) sat 40px under the cards: 32 */
+  :root:root:root:root body .v4-root main .cr-main :is(.sj-ai > .cn-frame, .h-scroller + div .cn-frame, .in-reels-row + .cn-frame) > .cn {
+    margin-top: 24px !important;
+  }
+}
+
+/* ── phones: sideways rows to the window's edge ─────────────────────────────────────────────────────── */
+@media (width < 672px) {
+  /* the global immersions' destination tabs and live projects' chips stopped 4px short of the window
+     (a 16px bleed against the 20px gutter), so the next tab was cut mid-air */
+  :root:root:root:root body .v4-root main .dk-usp :is(.dkg-days, #live-projects .ug-chips) {
+    margin-inline: calc(-1 * var(--v4-bleed)) !important;
+    padding-inline: var(--v4-bleed) !important;
+    scroll-padding-inline: var(--v4-bleed) !important;
+  }
+}

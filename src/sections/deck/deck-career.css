@@ -39,3 +39,56 @@
   .dcp-wrap { align-items: center; }
   .dcp-head { justify-content: flex-start; }
 }
+
+/* Titled cards (DeckCareerPrep `content` with titles, UG's six pillars, 2026-11-27): the header across
+   the top, then the cards three to a row from 1056px, two on a tablet; a sideways row with dots on a
+   phone (no tall stack of six). The row's edge sits on the page's content edge, as BuiltCards' row. */
+.dcp[data-layout='cards'] .dcp-head { margin-bottom: var(--space-8); }
+.dcp-cards {
+  --scroller-inset: calc(max(0px, (100% - var(--size-container-max)) / 2) + var(--space-gutter));
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4);
+  margin: 0; padding: 0 var(--scroller-inset); list-style: none;
+}
+@media (width >= 1056px) { .dcp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.dcp-cards > li { display: flex; min-width: 0; }
+.dcp-card { flex: 1; gap: var(--space-3); padding: var(--space-6); }
+.dcp-num { font-size: 12px; line-height: 1; font-weight: var(--font-weight-semibold); letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: var(--content-brand); }
+.dcp-title { margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; font-weight: var(--font-weight-medium); color: var(--content-primary); text-wrap: balance; }
+.dcp-line { margin: 0; font-size: 14px; line-height: 1.55; color: var(--content-secondary); text-wrap: pretty; }
+.dcp-fig { display: flex; flex-direction: column; gap: var(--space-1); margin: var(--space-2) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--border-decorative); }
+.dcp-fig b {
+  font-size: 2rem; line-height: 1; letter-spacing: -0.03em; font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums; color: var(--color-ssb-light-9);
+}
+.dcp-fig span { font-size: 14px; line-height: 1.45; color: var(--content-primary); }
+.dcp-points { display: flex; flex-direction: column; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.dcp-points li { display: flex; gap: var(--space-2); font-size: 14px; line-height: 1.5; color: var(--content-secondary); }
+.dcp-points svg { flex: none; width: 14px; height: 14px; margin-top: 0.25em; color: var(--content-brand); }
+.dcp-dots { display: none; }
+
+@media (width < 672px) {
+  .dcp[data-layout='cards'] .dcp-head { margin-bottom: var(--space-6); }
+  .dcp-cards {
+    display: flex; gap: var(--space-3); padding-bottom: var(--space-1);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--scroller-inset); scrollbar-width: none;
+  }
+  .dcp-cards::-webkit-scrollbar { display: none; }
+  .dcp-cards > li { flex: none; width: 82vw; scroll-snap-align: start; }
+  .dcp-card { gap: var(--space-2); padding: var(--space-5); }
+  .dcp-title { font-size: 17px; }
+  .dcp-line { font-size: 13px; }
+  .dcp-fig span, .dcp-points li { font-size: 12px; }
+  .dcp-fig { margin-top: var(--space-1); padding-top: var(--space-3); }
+  .dcp-fig b { font-size: 1.75rem; }
+  .dcp-dots { display: block; margin-top: var(--space-8); }
+}
+/* from 672px every card's parts on the row's shared tracks (subgrid), so the titles, lines, figures and
+   points start level across a row whatever their lengths */
+@media (width >= 672px) {
+  .dcp-cards > li { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .dcp-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-3); align-content: start; }
+  .dcp-card > * { min-width: 0; }
+  .dcp-cards { row-gap: var(--space-4); }
+}
+@media (width < 672px) { .dcp-line:empty { display: none; } }

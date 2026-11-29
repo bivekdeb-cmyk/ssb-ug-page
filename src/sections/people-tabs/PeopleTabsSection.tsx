@@ -406,8 +406,12 @@ export function PeopleTabsSection({
   stack = false,
   borrow,
   still = false,
+  head,
 }: {
   groups?: PeopleGroupId[];
+  /** one fixed header (eyebrow, title, sub) over every tab, in place of each tab's own (/v2, 2026-11-27:
+   *  faculty, investors and mentors in one section); the tabs keep their labels */
+  head?: { eyebrow: string; title: string; sub?: string };
   /** One still row of the photo cards, with the company's mark and name (2026-10-23, the team's ask). */
   still?: boolean;
   /** Faculty cards in two drifting rows, as Alumni's (2026-10-13). */
@@ -478,7 +482,22 @@ export function PeopleTabsSection({
     <Section ref={sectionRef} id={id} density="roomy" aria-labelledby={titleId} className="overflow-x-clip pt-section">
       <Container>
         <div className="mb-8 flex flex-col gap-6 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
-          {/* keyed: the header comes on afresh with its tab */}
+          {head ? (
+            <div className="pt-head flex max-w-(--size-measure-max) flex-col gap-3">
+              <Heading as="p" size="eyebrow" className="text-content-brand">
+                {head.eyebrow}
+              </Heading>
+              <Heading as="h2" size="display" id={titleId}>
+                <Title text={head.title} />
+              </Heading>
+              {head.sub ? (
+                <Text size="lg" tone="secondary">
+                  {head.sub}
+                </Text>
+              ) : null}
+            </div>
+          ) : (
+          /* keyed: the header comes on afresh with its tab */
           <div key={GROUPS[active].id} className="pt-panel flex max-w-(--size-measure-max) flex-col gap-3">
             <Heading as="p" size="eyebrow" className="text-content-brand">
               {GROUPS[active].eyebrow}
@@ -507,6 +526,7 @@ export function PeopleTabsSection({
               ))}
             </div>
           </div>
+          )}
           {/* the tabs: at the header's right; left-aligned above the cards on phones */}
           {/* one group (faculty and mentors as sections of their own, 2026-10-12): no tabs */}
           <div className="pt-tabs" hidden={GROUPS.length < 2}>

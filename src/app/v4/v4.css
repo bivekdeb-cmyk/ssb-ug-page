@@ -1,0 +1,1151 @@
+/* ── V4: V1's sections in /v3's design language ─────────────────────────────────────────────────────
+   Only type and colour change here; every layout, card and spacing rule is V1's. Everything hangs off
+   .v4-root (the /v4 layout's wrapper), one class above V1's own selectors (ug-dark.css writes
+   `html body main ...` with !important; these write `html body .v4-root main ...`), so / is untouched.
+
+   From /v3 (src/sections/v3/system/tokens.css):
+     ground #08130D · cards a lifted green-black · forest bands #0A2416 with the forest wash
+     inks #EDEAE0 / #B3B8AC / #98A196 · accent mint #76C496
+     Source Serif 4 for the hero, section titles and big figures, all at 400, lighter than
+     /v3's (the user's ask: "the serif weight is a bit too much"); Plus Jakarta Sans (V1's) for everything
+     else, never heavier than semibold (600); the type roles' sizes below. */
+
+/* ── palette and type tokens ─────────────────────────────────────────────────────────────────────── */
+.v4-root {
+  --v4-ground: #08130d;
+  --v4-ground-2: #0d1b13;
+  /* cards: a step of the brand's forest green off the ground (the grey-green #0F1F16 read off-brand) */
+  --v4-card: #0c2116;
+  --v4-card-in: #112c1e;
+  --v4-forest: #0a2416;
+  --v4-forest-card: #0e3320;
+  --v4-forest-card-in: #123b26;
+  --v4-ink-1: #edeae0;
+  --v4-ink-2: #b3b8ac;
+  --v4-ink-3: #98a196;
+  /* the accent text, softer (2026-11-29, the user's ask: the mint read too contrasty on the dark green):
+     #76C496, 9.1:1 on the ground, 8.1 on cards, 6.7 on the forest cards (a step softer than the midpoint, the user's call); between the old bright mint (12.7:1) and a sage tried first, which lost too much contrast */
+  --v4-mint: #76c496;
+  /* hairlines (rules and card edges): the ink's white leaned to the brand's green, so an edge reads as a
+     lit rim of the green card rather than a grey outline */
+  --v4-line: rgb(180 228 198 / 0.13);
+  --v4-line-strong: rgb(180 228 198 / 0.28);
+  --v4-card-edge: var(--v4-line);
+  --v4-forest-card-edge: rgb(180 228 198 / 0.17);
+  /* no gradients anywhere on V4 (2026-11-29, the user's ask): the forest bands and the footer are flat */
+  --v4-grad-forest: none;
+
+  --v4-serif: var(--v3-serif, 'Source Serif 4'), Georgia, 'Times New Roman', serif;
+  --v4-sans:
+    var(--v4-jakarta, 'Plus Jakarta Sans'), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial,
+    sans-serif;
+
+  /* /v3's roles (390 → 1312, fluid) */
+  --v4-t-display: clamp(2.125rem, 1.543rem + 2.386vw, 3.5rem); /* 34 → 56 */
+  --v4-t-title: clamp(1.75rem, 1.327rem + 1.735vw, 2.75rem); /* 28 → 44 */
+  --v4-t-figure: clamp(2.25rem, 1.933rem + 1.302vw, 3rem); /* 36 → 48 */
+  --v4-t-lead: clamp(1rem, 0.947rem + 0.217vw, 1.125rem); /* 16 → 18 */
+  --v4-t-card: clamp(1.0625rem, 1.036rem + 0.108vw, 1.125rem); /* 17 → 18 */
+  --v4-t-body: 0.9375rem; /* 15 */
+  --v4-t-meta: 0.8125rem; /* 13 */
+  /* the serif's weights and one optical size (2026-11-29, the user's asks: "is the header weight the same?",
+     then "the titles carry too much weight"). Source Serif 4's optical sizing (opsz 8-60) gave each size its
+     own cut, the 56px hero the thin display strokes and the 24-44px titles heavier ones, so they read as
+     two weights. Every serif on the page now takes the hero's cut (--v4-opsz, below the type rules), and
+     the titles, the closing and the footer statements come down to the hero's colour at 370. The hero and
+     the figures keep 400. */
+  --v4-w-display: 400;
+  --v4-w-title: 370;
+  --v4-opsz: 56;
+  font-synthesis-weight: none;
+  /* medium at most (2026-11-29, the user's ask: "no semibold anywhere"): the design system's heavy weight
+     tokens and the roles that read them (labels, billboards) point at 500 */
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 500;
+  --font-weight-black: 500;
+  --type-label-weight: 500;
+  --type-billboard-sm-weight: 500;
+  --type-billboard-md-weight: 500;
+  --type-billboard-lg-weight: 500;
+  --type-billboard-xl-weight: 500;
+
+  /* the design system's faces, re-pointed (globals.css resolves them on :root, so they're set again here) */
+  --ssx-font-sans: var(--v4-jakarta); /* sheets that name the face directly (the curriculum, the navbar) */
+  --font-family-sans: var(--v4-sans);
+  --font-sans: var(--v4-sans);
+  font-family: var(--v4-sans);
+  background-color: var(--v4-ground);
+  color: var(--v4-ink-1);
+
+  /* V1's type roles (typography.css), on /v3's sizes */
+  --tp-title: var(--v4-t-title);
+  --tp-title-lh: 1.12;
+  --tp-close: var(--v4-t-display);
+  --tp-close-lh: 1.05;
+  --tp-intro: var(--v4-t-lead);
+  --tp-intro-lh: 1.5;
+  --tp-item: var(--v4-t-card);
+  --tp-item-lh: 1.3;
+  --tp-read: var(--v4-t-body);
+  --tp-read-lh: 1.55;
+  --tp-card: var(--v4-t-body);
+  --tp-card-lh: 1.55;
+  --tp-meta: var(--v4-t-meta);
+  --tp-meta-lh: 1.45;
+}
+@media (width < 672px) {
+  .v4-root {
+    --tp-card: 0.875rem; /* 14: V1's small phone cards stay inside their frames */
+  }
+}
+/* /v3's own blocks on this page (the first fold, the pillars) take the same faces and weights */
+.v4-root .v3-root {
+  --v3-f-sans: var(--v4-sans);
+  --v3-w-serif: var(--v4-w-title);
+  --v3-w-serif-lg: var(--v4-w-display);
+}
+html:has(.v4-root) {
+  background-color: #08130d;
+  color-scheme: dark;
+}
+
+/* ── colours: V1's tokens re-pointed at /v3's (ug-dark.css's selector lists, one class higher) ─────── */
+html:has(.v4-root) body,
+html body .v4-root,
+html body .v4-root main,
+html body .v4-root main .tn-dark,
+html body .v4-root .tn-dark[data-theme='dark'],
+html body .v4-root .dkft-wrap,
+html body .v4-root .ugh {
+  --surface-page: var(--v4-ground) !important;
+  background-color: var(--v4-ground) !important;
+}
+html:has(.v4-root) body,
+html body .v4-root,
+html body .v4-root main .tn-dark,
+html body .v4-root .tn-dark[data-theme='dark'],
+html body .v4-root .tn-dark [data-theme='dark'],
+html body .v4-root [data-theme='dark'] {
+  --ug-ink-1: var(--v4-ink-1);
+  --ug-ink-2: var(--v4-ink-2);
+  --ug-ink-3: var(--v4-ink-3);
+  --ug-brand: var(--v4-mint);
+  --pg-white: var(--v4-ink-1) !important;
+  --pg-mint: var(--v4-mint) !important;
+  --pg-mint-soft: var(--v4-mint);
+  --pg-logo-green: var(--v4-mint);
+  --pg-dark-0: #050d08;
+  --pg-dark-1: var(--v4-ground);
+  --pg-dark-2: var(--v4-ground-2);
+  --pg-dark-3: var(--v4-card);
+  --pg-dark-4: var(--v4-card);
+  --pg-dark-5: var(--v4-card-in);
+  --pg-dark-5-warm: var(--v4-card-in);
+  --pg-dark-6: var(--v4-card-in);
+  --pg-dark-card: var(--v4-card);
+  --pg-dark-card-hover: var(--v4-card-in);
+  --pg-dark-ground: var(--v4-ground);
+  --pg-dark-ground-warm: var(--v4-ground);
+  --content-primary: var(--v4-ink-1) !important;
+  --content-secondary: var(--v4-ink-2) !important;
+  --content-brand: var(--v4-mint) !important;
+  --color-ssb-light-9: var(--v4-mint) !important;
+  --on-image-ink: var(--v4-ink-1) !important;
+  --on-image-ink-secondary: rgb(237 234 224 / 0.8) !important;
+  --border-decorative: var(--v4-line) !important;
+  --border-subtle: var(--v4-line) !important;
+  --surface-default: var(--v4-card);
+  --surface-raised: var(--v4-card);
+  --surface-subtle: var(--v4-ground-2);
+  --surface-sunken: var(--v4-ground);
+  /* the primary button: /v3's off-white pill, the ground's ink */
+  --action-primary-bg: var(--v4-ink-1);
+  --action-primary-bg-hover: var(--v4-mint);
+  --action-primary-bg-active: var(--v4-mint);
+  --action-primary-fg: var(--v4-ground);
+  /* solid brand fills (the bottom nav's lit item, solid badges): /v3 keeps the logo green for marks and
+     lights a selected item off-white, so they follow the button */
+  --surface-brand-solid: var(--v4-ink-1);
+  --content-on-brand-solid: var(--v4-ground);
+}
+html body .v4-root main {
+  --ug-card: var(--v4-card) !important;
+  --ug-card-in: var(--v4-card-in) !important;
+  --ug-card-edge: var(--v4-card-edge) !important;
+}
+/* the forest bands (V1's `Tone green`): /v3's forest panel and its wash, cards a step up in the same green */
+html body .v4-root main .tn-dark.tn-green,
+html body .v4-root .tn-dark.tn-green[data-theme='dark'],
+html body .v4-root .tn-dark.tn-green [data-theme='dark'] {
+  --surface-page: var(--v4-forest) !important;
+  background-color: var(--v4-forest) !important;
+  --ug-card: var(--v4-forest-card) !important;
+  --ug-card-in: var(--v4-forest-card-in) !important;
+  --ug-card-edge: var(--v4-forest-card-edge) !important;
+  --border-decorative: var(--v4-forest-card-edge) !important;
+  --border-subtle: var(--v4-forest-card-edge) !important;
+  --content-secondary: var(--v4-ink-2) !important;
+  --ug-ink-2: var(--v4-ink-2);
+}
+html body .v4-root main .tn-dark.tn-green {
+  background-image: var(--v4-grad-forest) !important;
+}
+/* V1 sets the forest bands' cards as white glass (white 6% over the green, a white 14% edge), which reads
+   grey-green over /v4's forest: the band's own card step and hairline instead, titles in ink 1. (The
+   careers band's own sheet, v4-a.css, does the same for its figures and press card.) */
+:root:root:root body .v4-root main .tn-green .ad4 .ad4-card {
+  border-color: var(--v4-forest-card-edge) !important;
+  background: var(--v4-forest-card) !important;
+}
+:root:root:root body .v4-root main .tn-green .ad4 :is(.ad4-steps > li, .ad4-dlg-list > li, .ad4-card-h) {
+  border-color: var(--v4-forest-card-edge) !important;
+}
+:root:root:root
+  body
+  .v4-root
+  main
+  .tn-green
+  .ad4
+  :is(.ad4-card h3, .ad4-card-h, .ad4-steps b, .ad4-item b, .ad4-elig b) {
+  color: var(--v4-ink-1) !important;
+}
+/* its primary action: the page's off-white pill (V1: pure white with the deep brand green) */
+:root:root:root body .v4-root main .tn-green .ad4 .ad4-ctas [data-slot='button'][data-variant='primary'] {
+  background: var(--v4-ink-1) !important;
+  border-color: var(--v4-ink-1) !important;
+  color: var(--v4-ground) !important;
+}
+/* the careers ticker strip: a quiet band in the ground's green */
+html body .v4-root main .dko-ticker {
+  background: var(--v4-ground-2) !important;
+  border-bottom-color: var(--v4-line) !important;
+}
+
+/* ── type ────────────────────────────────────────────────────────────────────────────────────────── */
+/* the eyebrows: /v3's (12px caps, 500, 0.1em, mint), one style for every section's kicker, card tag and
+   label. V1 sets them 600 (tone.css, !important) and 11px on phones (ug-dark.css, :root:root:root:root),
+   hence the weight of these selectors. Text over a photo keeps its on-image ink. */
+html body .v4-root {
+  --type-eyebrow-weight: 500;
+  --type-eyebrow-tracking: 0.1em;
+}
+:root:root:root:root
+  body
+  .v4-root
+  :is(main, footer)
+  :is(
+    .type-eyebrow,
+    .sj-eyebrow,
+    .ugh-eyebrow,
+    .dk-track-label,
+    .bc-k,
+    .dko-press-kicker,
+    .dko-fig dt small,
+    .dk-biz-proof-k,
+    .dkft-col-title,
+    .sj-ai-tag span
+  ):not(.v3-root *) {
+  font-size: 0.75rem !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+}
+:root:root:root:root
+  body
+  .v4-root
+  :is(main, footer)
+  :is(
+    .type-eyebrow,
+    .sj-eyebrow,
+    .ugh-eyebrow,
+    .dk-track-label,
+    .bc-k,
+    .dko-press-kicker,
+    .dko-fig dt small,
+    .dk-biz-proof-k,
+    .dkft-col-title
+  ):not(.v3-root *, [data-surface-ink='on-image'] *) {
+  color: var(--v4-mint) !important;
+}
+/* small tags that aren't caps (the lab's fact tags, the bottom-line chips): medium, not semibold */
+html body .v4-root main :is(.dk-fact-tag, .dk-biz-venture-line, .dk-biz-proof-t, .cr-num) {
+  font-weight: 500 !important;
+}
+/* the 12px floor: the AI tools' initial (a mark for a tool with no logo) and the phone tab bar's labels
+   were 11px (they fit at 12 down to 320px) */
+html body .v4-root main .sj-tool-mono {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+}
+html body .v4-root .bn-tab span {
+  font-size: 0.75rem !important;
+}
+
+/* section titles and the closing statement: Source Serif 4, 400, the title role */
+html body .v4-root :is(main, footer) :is(h2, .dkc-title):not(.v3-root *) {
+  font-family: var(--v4-serif) !important;
+  font-synthesis: none;
+  font-weight: var(--v4-w-title) !important;
+  letter-spacing: -0.012em !important;
+}
+html body .v4-root main h2.type-display:not(.v3-root *),
+html body .v4-root main :is(.sj-learn-head, .sj-ai-head, .sj-career-header) h2 {
+  font-size: var(--v4-t-title) !important;
+  line-height: 1.12 !important;
+}
+/* the hero's headline: the display role */
+html body .v4-root main h1:not(.v3-root *) {
+  font-family: var(--v4-serif) !important;
+  font-synthesis: none;
+  font-size: var(--v4-t-display) !important;
+  line-height: 1.05 !important;
+  font-weight: var(--v4-w-display) !important;
+  letter-spacing: -0.02em !important;
+}
+/* the big figures (the careers' tiles, the internship boxes, the fund, the lab's stats): the figure role's
+   face and weight; their sizes stay V1's, which each tile is cut to */
+html
+  body
+  .v4-root
+  main
+  :is(
+    .dko-fig dd,
+    .dk-fact-figure,
+    p.type-h1,
+    .in-boxes .type-h1,
+    .lab-stats dd,
+    .ug-proof-fig dt,
+    .ug-ih-stat dt,
+    .dk-step-figures dd,
+    .lab-stat-value
+  ) {
+  font-family: var(--v4-serif) !important;
+  font-synthesis: none;
+  font-weight: var(--v4-w-display) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
+}
+/* the careers' figures were pure white: the page's first ink, like every other figure */
+html body .v4-root main .dko-fig dd {
+  color: var(--v4-ink-1) !important;
+}
+/* the fund's figure (ug-slice-c.css sets it 600 at :root:root:root weight) */
+:root:root:root body .v4-root main .dk-facts > li[data-feature] .dk-fact-figure {
+  font-weight: var(--v4-w-display) !important;
+}
+/* the footer's statement ("For people who build."): the display face, its green word too */
+html body .v4-root footer :is(.dkft-statement, .dkft-statement span) {
+  font-family: var(--v4-serif) !important;
+  font-weight: var(--v4-w-title) !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* supporting text: /v3's body (15) and lead (16 → 18), in its muted ink (ug-dark.css sets 14 / 16) */
+html
+  body
+  .v4-root
+  :is(main, footer)
+  :is(
+    .dk-card-text,
+    .bc-blurb,
+    .bc-by,
+    .lp-desc,
+    .dko-long,
+    .dko-short,
+    .lab-stat-label,
+    .dkf-line,
+    .ug-bb-text,
+    .sc-text,
+    .ug-pb-examples small,
+    .ug-sc-examples small,
+    .ugh-facts dd,
+    .ug-proof-fig dd,
+    .ug-ih-stat dd,
+    .dko-press-date,
+    .dko-press-by,
+    .dko-clip-sub,
+    .ugh-credit-k,
+    .tk-role,
+    .fc-card__credentials,
+    .meet-card__role,
+    .ad4-elig p,
+    .ad4-steps small,
+    .dkc p,
+    .vc-text,
+    .vc p,
+    .creator-card__niche,
+    .ug-pc-stat span
+  ) {
+  font-size: var(--tp-card) !important;
+  color: var(--v4-ink-2) !important;
+}
+html
+  body
+  .v4-root
+  :is(main, footer)
+  :is(.ug-row-sub, .ug-pb-line, .ug-sc-line, p.type-body-lg, .dkf-sub, .dko-head p, .ad4-lede) {
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* phones: V1 drops card text to 12px and leads to 13px there (ug-dark.css, :root:root:root), which left
+   /v4's leads smaller than its card text and one card type at two sizes. /v3's phone roles instead: card
+   text 14, leads 16. (One class lighter than the section sheets' rules, so their own choices stand.) */
+@media (width < 672px) {
+  :root:root
+    body
+    .v4-root
+    :is(main, footer)
+    :is(
+      .dkf-a-inner > p,
+      .dkf-line,
+      .bc-blurb:not(:where(#built *)),
+      .bc-by:not(:where(#built *)),
+      .dko-long,
+      .dko-press-date,
+      .dko-press-by,
+      .dko-clip-sub,
+      .ug-pc-stat > span,
+      .ug-pc-points > li,
+      .ug-pb-examples small,
+      .ug-sc-examples small,
+      .lab-stat-label,
+      .ug-bb-text,
+      .ug-bb-steps > li,
+      .dk-card-text,
+      .lp-desc,
+      .ug-ih-stat > dd,
+      .ug-proof-fig dd,
+      .sc-text,
+      .tk-role,
+      .ad4-card > p,
+      .dkk-by span > span,
+      .ugh-facts dd,
+      .ug-ih-points li,
+      .ug-ad-list li,
+      .ug-ad-step p,
+      .ad4-steps small
+    ) {
+    font-size: var(--tp-card) !important;
+    line-height: 1.55 !important;
+  }
+  :root:root
+    body
+    .v4-root
+    :is(main, footer)
+    :is(
+      p.type-body-lg,
+      .ug-row-sub,
+      .ug-pb-line,
+      .ug-sc-line,
+      .ug-global-head > p,
+      .dkf-sub,
+      .dko-head p:not(.type-eyebrow),
+      .ad4-lede
+    ) {
+    font-size: var(--v4-t-lead) !important;
+    line-height: 1.5 !important;
+  }
+}
+/* over a photo: the same size, the lighter on-image ink */
+html body .v4-root :is(main, footer) :is(.bc-met-l, .ug-pc-stat span, .dkc p) {
+  color: rgb(237 234 224 / 0.82) !important;
+}
+/* headings in ink 1 */
+html body .v4-root :is(main, footer) :is(h1, h2, h3, h4) {
+  color: var(--v4-ink-1);
+}
+
+/* item titles (every card's and step's title, the FAQ's questions): Plus Jakarta 500, 1.3, -0.005em.
+   V1 gave each card its own (normal, -0.005em, -0.015em, -0.025em), 1.35 on desktop but 1.3 on phones
+   (ug-dark.css, :root:root:root, hence this weight) and the business cards 20px at 600. */
+:root:root
+  body
+  .v4-root
+  :is(main, footer)
+  :is(
+    h3,
+    h4,
+    .dk-card-title,
+    .bc-name,
+    .lp-title,
+    .lp-company,
+    .sc-title,
+    .meet-card__name,
+    .ug-bb-title,
+    .ug-pc-title,
+    .dko-clip-title,
+    .dk-biz-title,
+    .dk-track-title,
+    .dkf-card-title,
+    .ug-sc-title,
+    .dkg-day-title,
+    .dkf-q-text
+  ):not(.v3-root *, .type-eyebrow, .fc-card__course) {
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.005em !important;
+}
+html body .v4-root main .dk-biz-title {
+  font-size: var(--v4-t-card) !important;
+}
+
+/* leads: ink 2 at a readable measure (the people tabs' ran 843px, ~95 characters) */
+html body .v4-root main p.type-body-lg:not(.v3-root *) {
+  max-inline-size: 38em;
+}
+/* the forest bands' supporting text was a cool off-palette white (rgb 236 246 240 / 0.8): ink 2, like the
+   rest of the page */
+:root:root:root
+  body
+  .v4-root
+  main
+  .tn-green
+  :is(
+    .dko-press-by,
+    .dko-clip-sub,
+    .ad4-steps small,
+    .ad4-item small,
+    .ad4-elig small,
+    .ad4-lede,
+    .ad4-fast
+  ) {
+  color: var(--v4-ink-2) !important;
+}
+
+/* no semibold or bold anywhere (2026-11-29, the user's ask): medium (500) at most. A safety net under every
+   section's own choice, in three layers:
+   1. the browser's bold defaults (b, strong, headings, th) at no specificity, so anything a section sets
+      lighter stays;
+   2. the utilities that ask for a heavy weight (ssx's and Tailwind's font-semibold / bold, the
+      design system's label role), which never mean lighter than 500;
+   3. the classes V1's sheets set at 600 (measured on /v4 at 1440, 768, 390 and 320, visible or not):
+      held to 500 at the page's highest weight. Each is a name, tag, number or chip, so 500 is its role. */
+.v4-root :where(b, strong, h1, h2, h3, h4, h5, h6, th, optgroup) {
+  font-weight: 500;
+}
+/* V1's Tone re-declares the bold token (tone.css, .tn) */
+.v4-root .tn,
+.v4-root [data-brand] {
+  --font-weight-semibold: 500;
+  --font-weight-bold: 500;
+  --font-weight-extrabold: 500;
+  --font-weight-black: 500;
+  --type-label-weight: 500;
+}
+:root:root:root:root
+  body
+  .v4-root
+  :is(.font-semibold, .font-bold, .font-extrabold, .font-black, .type-label, .dk-usp-num, .dkg-day-text b) {
+  font-weight: 500 !important;
+}
+
+/* V1's buttons inside /v3's blocks (the hero's primary CTA): /v3's reset (`:where(.v3-root) a { color:
+   inherit }`) is unlayered, so it beat the button's layered ink and the label vanished on the off-white
+   pill */
+.v4-root .v3-root [data-slot='button'][data-variant='primary'] {
+  color: var(--action-primary-fg);
+}
+
+/* the footer's panel: /v3's forest wash in place of V1's bright green mesh */
+html body .v4-root .dkft {
+  background: var(--v4-forest) !important;
+  background-color: var(--v4-forest) !important;
+}
+html body .v4-root footer .dkft-statement span {
+  color: var(--v4-mint) !important;
+}
+
+/* /v3's own blocks (the first fold, the pillars) keep /v3's weights: ug-dark.css sets every heading in
+   main to 500 !important */
+html body .v4-root .v3-root :is(.v3-display, .v3-figure) {
+  font-weight: var(--v3-w-serif-lg) !important;
+}
+html body .v4-root .v3-root :is(.v3-title, .v3-subtitle) {
+  font-weight: var(--v3-w-serif) !important;
+}
+/* one optical size for every serif on the page (the tokens' note): set on every element, since only the
+   serif has an opsz axis (Plus Jakarta Sans ignores it) and no sheet on /v4 sets other variations; at the
+   page's highest weight so /v3's, the careers' and the sections' `font-optical-sizing: auto` stand down */
+:root:root:root:root body .v4-root,
+:root:root:root:root body .v4-root * {
+  font-optical-sizing: none !important;
+  font-variation-settings: 'opsz' var(--v4-opsz) !important;
+}
+/* the closing band's and the footer's statements at the titles' weight (the section sheets set them at the
+   display weight) */
+:root:root:root:root
+  body
+  .v4-root
+  :is(#v4-w, main, footer, section)
+  :is(.dkc-title, .dkc-title *, .dkft-statement, .dkft-statement *) {
+  font-weight: var(--v4-w-title) !important;
+}
+
+/* /v3's first fold under V1's nav: V1's bar sits in the page's flow (61px; 69 from 1056px) rather than over
+   the film, so the film fills the rest of the first screen and its band (the leaders' logos, the backers)
+   ends on the screen's bottom edge; the copy no longer clears an overlaid nav */
+.v4-root {
+  --v4-nav-h: 61px;
+}
+@media (width >= 1056px) {
+  .v4-root {
+    --v4-nav-h: 69px;
+  }
+}
+html body .v4-root .v4-hero .v3-hero-stage {
+  min-height: max(480px, calc(100svh - var(--v4-nav-h)));
+}
+html body .v4-root .v4-hero .v3-hero-in {
+  padding-top: var(--v3-s-8);
+}
+
+/* ── no gradients (2026-11-29, the user's ask) ──────────────────────────────────────────────────────────
+   Every decorative wash is flat colour: the forest bands and the footer (--v4-grad-forest is none), the
+   business cards' plate, the AI steps' panels (v4-b.css), the people cards' glow (v4-c.css), and below, the
+   internship tiles' tint. The lab startups' logo bands keep their own brand colours (the user's call). Kept: the dark fades over photos and the
+   film that keep text on them legible, and the soft edges where a photo or a logo row melts into its card. */
+html body .v4-root main .pl-tint {
+  background-image: none !important;
+}
+
+/* ── carousel controls: one quiet look down the page (2026-11-29, the user's asks: "not polished … taking a
+   lot of space … make it subtle and minimal", then "dots only, no bar; square buttons as before, not
+   round"). Two 36px square arrows (4px corners) on the inner card's green with a hairline, and between
+   them 6px dots on nothing, the current one a mint dot. The arrows' ink goes faint where there's nowhere
+   to go. Every row's CarouselNav (and ScrollDots, which renders one) takes it. ── */
+:root:root:root body .v4-root .cn.cn,
+:root:root:root body .v4-root .tn-dark .cn.cn {
+  --cn-h: 36px;
+  --cn-active: 6px;
+  --cn-gap: 8px !important;
+  --cn-pill: transparent;
+  --cn-pill-hover: rgb(237 234 224 / 0.06);
+  --cn-dot: rgb(237 234 224 / 0.22);
+  --cn-dot-hover: rgb(237 234 224 / 0.5);
+  --cn-fill: var(--v4-mint);
+  --cn-ink: var(--v4-ink-2);
+  gap: 12px !important;
+}
+:root:root:root body .v4-root .cn.cn .cn-dots {
+  height: var(--cn-h) !important;
+  padding: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+:root:root:root body .v4-root .cn.cn .cn-dot::before,
+:root:root:root body .v4-root .cn.cn .cn-fill {
+  height: 6px !important;
+}
+:root:root:root body .v4-root .cn.cn .cn-dot::before {
+  width: 6px;
+}
+:root:root:root body .v4-root .cn.cn .cn-dot[aria-current='true']::before {
+  width: var(--cn-active);
+}
+:root:root:root body .v4-root .cn.cn .cn-fill {
+  width: calc(6px + (var(--cn-active) - 6px) * var(--cn-p, 0));
+}
+:root:root:root body .v4-root .cn.cn .cn-arrow {
+  width: var(--cn-h) !important;
+  height: var(--cn-h) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--v4-card-in) !important;
+  box-shadow: inset 0 0 0 1px var(--v4-line) !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root .cn.cn .cn-arrow svg {
+  width: 14px !important;
+  height: 14px !important;
+}
+:root:root:root body .v4-root .cn.cn .cn-arrow:hover:not(:disabled) {
+  background: #173826 !important;
+  box-shadow: inset 0 0 0 1px rgb(237 234 224 / 0.3) !important;
+}
+:root:root:root body .v4-root .cn.cn .cn-arrow:disabled {
+  color: rgb(237 234 224 / 0.25) !important;
+}
+
+/* ── photos stay visible (2026-11-29, the user's ask: "the blur is too much, the photo is not visible") ──
+   V1 lays a blurred copy of the photo (28px) over most of the frame under its words, with a charcoal shade
+   on top. Here the blur covers only the band the words sit on, is lighter, and the shade is the ground's
+   green-black and only as dark as the words need (4.5:1 on white text). */
+/* the global immersions' photos (DeckGlobalImmersion): words along the foot */
+:root:root:root body .v4-root main .dkg-img.dkg-img-blur {
+  filter: blur(12px) saturate(1.05) !important;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 40%) !important;
+  mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 40%) !important;
+}
+:root:root:root body .v4-root main .dkg-shade {
+  background: linear-gradient(
+    to top,
+    rgb(8 19 13 / 0.78) 0%,
+    rgb(8 19 13 / 0.5) 26%,
+    rgb(8 19 13 / 0) 46%
+  ) !important;
+}
+/* the closing band: words at the left on desktop, along the foot on phones */
+:root:root:root body .v4-root section.dkc .dkc-photo.dkc-photo-blur {
+  filter: blur(12px) saturate(1.05) !important;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 48%) !important;
+  mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 48%) !important;
+}
+:root:root:root body .v4-root section.dkc .dkc-scrim {
+  background: linear-gradient(
+    to right,
+    rgb(8 19 13 / 0.8) 0%,
+    rgb(8 19 13 / 0.62) 32%,
+    rgb(8 19 13 / 0.2) 52%,
+    rgb(8 19 13 / 0) 64%
+  ) !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root section.dkc .dkc-photo.dkc-photo-blur {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 40%, #000 56%) !important;
+    mask-image: linear-gradient(to bottom, transparent 40%, #000 56%) !important;
+  }
+  :root:root:root body .v4-root section.dkc .dkc-scrim {
+    background: linear-gradient(
+      to bottom,
+      rgb(8 19 13 / 0) 32%,
+      rgb(8 19 13 / 0.55) 48%,
+      rgb(8 19 13 / 0.85) 64%
+    ) !important;
+  }
+}
+/* the live projects' cards: the soft copy lighter and lower, under the company and its line only */
+:root:root:root body .v4-root main .lp-card .ssx-card__media > .lp-soft {
+  filter: blur(6px) saturate(1.05) !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 52%, rgb(0 0 0 / 0.6) 62%, #000 72%) !important;
+  mask-image: linear-gradient(to bottom, transparent 52%, rgb(0 0 0 / 0.6) 62%, #000 72%) !important;
+}
+
+/* ── phones: body text at 12px (2026-11-29, the user's asks: "every subtext and body text 12px at most", then
+   "don't reduce the headers, make them a bit bigger against the body"): the hero, section titles, card
+   titles and sub-heads keep their phone sizes (34 · 28 · 17 · 17); body, leads, card text, captions and
+   meta drop to 12; eyebrows 11; figures 24. Tokens first, then the classes that size themselves. */
+@media (width < 672px) {
+  .v4-root {
+    --v4-t-figure: 1.5rem;
+    --v4-t-lead: 0.75rem;
+    --v4-t-body: 0.75rem;
+    --v4-t-meta: 0.75rem;
+    --tp-intro: 0.75rem;
+    --tp-intro-lh: 1.5;
+    --tp-read: 0.75rem;
+    --tp-read-lh: 1.55;
+    --tp-card: 0.75rem;
+    --tp-card-lh: 1.5;
+    --tp-meta: 0.75rem;
+    --tp-meta-lh: 1.45;
+  }
+  .v4-root .v3-root {
+    --v3-t-lead: 0.75rem;
+    --v3-t-body: 0.75rem;
+    --v3-t-figure: 1.5rem;
+    --v3-t-meta: 0.75rem;
+  }
+}
+/* the classes that set their own sizes, held to the phone scale (measured at 390: body text up to 16px, figures
+   up to 40).
+   :root ×4 to beat the section sheets' own :root ×3 phone rules. */
+@media (width < 672px) {
+  /* body and supporting text: 12 */
+  :root:root:root:root
+    body
+    .v4-root
+    :is(
+      .dkft-col a,
+      .ad4-link,
+      .dkft-top,
+      .dkft-place,
+      .v4cb-stat-l,
+      .v4cb-label,
+      .v4cb-lead,
+      .v4cb-src-t,
+      .v3-hero-point,
+      .bc-by:not(:where(#built *)),
+      .dk-biz-proof-t,
+      .dk-biz-proof-t strong,
+      .dkg-line,
+      .lab-stat-label,
+      .lp-company,
+      .lp-desc,
+      .in-boxes p.text-content-secondary,
+      .ad4-elig-list small,
+      .ad4-dlg-list small,
+      .dk-usp-tag span,
+      .sj-tools-set span,
+      .sj-tool-mono,
+      .sj-ai-tab .dkg-day-n,
+      .sj-ai-tab b,
+      p.type-body-sm,
+      p.type-body-lg
+    ) {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+  }
+  /* figures: 24 (the closing band's facts 18, the immersion stops' numbers 14) */
+  :root:root:root:root
+    body
+    .v4-root
+    :is(.v4cb-figure, .dk-step-figures dd, .in-boxes .type-h1, .lab-stat-value, .lab-stat-value span) {
+    font-size: 1.5rem !important;
+    line-height: 1.1 !important;
+  }
+  :root:root:root:root body .v4-root .v4cb-stat-v {
+    font-size: 1.375rem !important;
+  }
+  :root:root:root:root body .v4-root .v4cb .v4cb-stat {
+    grid-template-columns: 4rem minmax(0, 1fr);
+  }
+  :root:root:root:root body .v4-root .dkc-facts dd {
+    font-size: 1.125rem !important;
+  }
+  :root:root:root:root body .v4-root .dkg .dkg-day-n {
+    font-size: 0.875rem !important;
+  }
+}
+/* phones, the leftovers the section sheets size by id (#admissions, #built, #sil, the curriculum's): the same
+   caps, at id weight (`#v4-w` matches nothing; inside :is() it only lends the id's specificity) */
+@media (width < 672px) {
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main, footer)
+    :is(
+      .bc-by:not(:where(#built *)),
+      .dk-biz-proof-t,
+      .dkg-line,
+      .in-boxes p.text-content-secondary,
+      small,
+      .ad4-dlg-list small
+    ) {
+    font-size: 0.75rem !important;
+    line-height: 1.5 !important;
+  }
+  :root:root:root:root body .v4-root :is(#v4-w, main) .in-boxes .type-h1 {
+    font-size: 1.5rem !important;
+  }
+
+  /* eyebrows 11px (2026-11-29, the user's ask): every section's kicker, card tag and label, /v3's blocks too */
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main, footer)
+    :is(
+      .type-eyebrow,
+      .sj-eyebrow,
+      .ugh-eyebrow,
+      .dk-track-label,
+      .bc-k,
+      .dko-press-kicker,
+      .dko-fig dt small,
+      .dk-biz-proof-k,
+      .dkft-col-title,
+      .sj-ai-tag span,
+      .v3-eyebrow,
+      .v4cb-tag,
+      .v4lt-eyebrow
+    ) {
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.1em !important;
+  }
+}
+
+/* every copy up front (2026-11-29, the user's ask: "no dots anywhere"): the faculty cards' credentials and
+   company names were cut to two lines with an ellipsis; measured at 390 and 1440, every card holds its full
+   text inside its 480 × 320 design */
+html body .v4-root .fc-card :is(.fc-card__credentials, .fc-card__co-name) {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+/* and page-wide: no line clamp on any element (V1 clamps the live projects' lines, the AI cards' and the
+   curriculum's descriptions, the photo cards' stats ...), and the single lines V1 cuts with an ellipsis wrap
+   instead. Measured at 1440, 390 and 320: every one of them already fits in full, so this changes nothing
+   today and holds the rule if copy grows. Not the outcomes cards (#built): the user keeps V1's 3:2 card and
+   its 3-line blurb on phones (2026-11-29), so no phone rule in this sheet sizes or unclamps their text
+   (`:not(:where(#built *))`, which adds no weight). */
+:root:root:root:root body .v4-root *:not(:where(#built *)) {
+  -webkit-line-clamp: none !important;
+  line-clamp: none !important;
+}
+:root:root:root:root
+  body
+  .v4-root
+  :is(
+    .dk-usp-tag > span:last-child,
+    .bc-by:not(:where(#built *)),
+    .lv-top-title,
+    .lv-watch-title,
+    .sp-track-title,
+    .sp-track-sub,
+    .pp-video
+  ) {
+  white-space: normal !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+}
+
+/* phones: one side margin, 20px, and one card padding, 16px (2026-11-29, the user's ask). The gutters are
+   variables, so every container, carousel inset and bleed reads them: the design system's (--space-gutter:
+   ssx's Container, V1's sections, the scrollers' --scroller-inset and V1's --pg-bleed are built on it),
+   /v3's (--v3-gutter, and --v3-bleed on it) and V1's old footer (--sf-gutter). The card padding is a default
+   under the section sheets (one class lighter than theirs, no !important on their own rules' weight). */
+@media (width < 672px) {
+  .v4-root,
+  .v4-root .tn,
+  .v4-root [data-brand] {
+    --space-gutter: 20px;
+  }
+  .v4-root .v3-root {
+    --v3-gutter: 20px;
+  }
+  .v4-root .sf {
+    --sf-gutter: 20px;
+  }
+  /* the sheets that write the gutter as a number: the curriculum's page (16) and the navbar (16) */
+  html body .v4-root .pv-page,
+  html body .v4-root .sn-bar {
+    padding-inline: var(--space-gutter);
+  }
+  /* the text's padding in V1's cards: 16 on every side (they ran 12 to 24), the page's card rule on phones.
+     Only the text boxes (an image card's body, a card with no image), never a card's frame, so an image's
+     8px inset is the section sheets' to set. Above V1's own phone rules (:root:root body main), below the
+     section sheets' (:root:root:root body .v4-root main), so a section's own padding stands. Not the outcomes
+     cards (#built, V1's own on phones) or the faculty cards (a fixed design, scaled). */
+  :root:root
+    body
+    .v4-root
+    main
+    :not(:where(#built *, .fc-card *)):is(
+      .dk-photo-card-body,
+      .dk-biz-body,
+      .dk-step-body,
+      .dk-track-body,
+      .dk-biz-proof--panel,
+      .vc-body,
+      .sc-body,
+      .ad4-card,
+      .v3-gl-fact
+    ) {
+    padding: 16px;
+  }
+  :root:root body .v4-root main .dkf-item:not(:where(#built *, .fc-card *)) {
+    padding-inline: 16px;
+  }
+}
+
+/* phones: the section titles a step smaller (2026-11-29, the user's ask: "the headers are a little too big",
+   which replaces the earlier "don't reduce the headers"): section titles 24 at 1.15 (from 28), a chapter's
+   inner heads (the global immersions, the AI journey) 20, the closing band's statement 26. The tokens first
+   (every sheet that reads --v4-t-title, /v3's --v3-t-title), then the titles that size themselves (the
+   chapters' heads in v4-b.css, the careers' head), at id weight. The hero's headline is its own sheet's. */
+@media (width < 672px) {
+  .v4-root {
+    --v4-t-title: 1.5rem;
+    --tp-title: 1.5rem;
+    --tp-title-lh: 1.15;
+  }
+  .v4-root .v3-root {
+    --v3-t-title: 1.5rem;
+  }
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main)
+    :is(
+      h2.type-display,
+      h2.v3-title,
+      .v4cb-title,
+      .v4cb-head h2,
+      .dk-usp > section:nth-child(2) h2,
+      .sj-learn-head h2,
+      .sj-career-header h2
+    ) {
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+  }
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main)
+    :is(#dkg-title, .dk-usp > :nth-child(n + 3) h2, .sj-ai-head h2, .sj-ai-head h2 *) {
+    font-size: 1.25rem !important;
+    line-height: 1.2 !important;
+  }
+  /* (the class tripled: the section titles' rule above lends the same h2 more weight) */
+  :root:root:root:root body .v4-root :is(#v4-w, main, footer) .dkc-title.dkc-title.dkc-title {
+    font-size: 1.625rem !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* phones: every section header's steps at 8px, eyebrow to title and title to subtext (2026-11-29, the
+   user's ask: "too much gap"; measured at 390 they ran 6, 12 and 22 above the titles, 8, 16 and 18 under
+   them). V1 spaces most headers with a flex gap (8, the admissions' 10) and adds margins on top (the eyebrow
+   -2px, ug-dark.css; the subtext +8px); a few are blocks or gapless flex (the video's, the faculty's, the
+   closing band's) and space with margins alone. So: the margins between the three go to 0, a header that
+   lays them out with a gap takes 8, and the gapless ones take 8px margins. */
+@media (width < 672px) {
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main, footer)
+    :is(.type-eyebrow, .v3-eyebrow, .v4cb-tag, .adm-video-k, .dkc-eyebrow):has(
+      + :is(h2, .dkc-title, .v3-title)
+    ) {
+    margin-bottom: 0 !important;
+  }
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main, footer)
+    :is(.type-eyebrow, .v3-eyebrow, .v4cb-tag, .adm-video-k, .dkc-eyebrow)
+    + :is(h2, .dkc-title, .v3-title) {
+    margin-top: 0 !important;
+  }
+  :root:root:root:root body .v4-root :is(#v4-w, main, footer) :is(h2, .v3-title, .dkc-title) + p {
+    margin-top: 0 !important;
+  }
+  :root:root:root:root
+    body
+    .v4-root
+    :is(#v4-w, main, footer)
+    :is(
+      :has(> :is(.type-eyebrow, .v3-eyebrow, .v4cb-tag, .adm-video-k) + :is(h2, .v3-title)),
+      :has(> :is(h2, .v3-title) + p)
+    ) {
+    row-gap: 8px !important;
+  }
+  /* the people tabs' eyebrow over its title row (ug-dark.css: -2px) */
+  :root:root:root:root body .v4-root :is(#v4-w, main) .pt-panel > .type-eyebrow {
+    margin-bottom: 0 !important;
+  }
+  /* the curriculum chapters' tag (01 Immersions ...) over the chapter's title: it sat in a block of its own,
+     6px over the next section's 16px top padding (22) */
+  :root:root:root:root body .v4-root :is(#v4-w, main) .dk-usp-tag {
+    margin-bottom: 8px !important;
+  }
+  :root:root:root:root body .v4-root :is(#v4-w, main) .dk-usp > :has(> .dk-usp-tag) + section {
+    padding-top: 0 !important;
+  }
+  /* the closing band's copy is a block: margins */
+  :root:root:root:root body .v4-root :is(#v4-w, main, footer) .dkc-copy > .dkc-eyebrow {
+    margin-bottom: 8px !important;
+  }
+  :root:root:root:root body .v4-root :is(#v4-w, main, footer) .dkc-copy > .dkc-title + p {
+    margin-top: 8px !important;
+  }
+}
+
+/* /v3's blocks on this page (the first fold, the pillars) take the same softer accent */
+.v4-root .v3-root {
+  --v3-mint: var(--v4-mint);
+  --v3-accent: var(--v4-mint);
+}
+
+/* ── phones: one compact CTA (2026-11-29, the user's ask: "the CTAs are way too big on mweb … make them
+   premium"). Every text button is 40px tall with 13px medium text, a 14px icon and 16px sides, and hugs
+   its label instead of spanning the screen. Two actions side by side share the row in equal halves,
+   without icons (both labels fit at 360px and up); under 360px they stack. The sticky bottom bar keeps
+   its 36px height and takes the same type. ── */
+@media (width < 672px) {
+  :root:root:root:root body .v4-root [data-slot='button']:not([data-size^='icon']) {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 16px !important;
+    gap: 6px !important;
+    font-size: 0.8125rem !important; /* 13px */
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+  }
+  :root:root:root:root body .v4-root [data-slot='button']:not([data-size^='icon']) svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  :root:root:root:root body .v4-root .bn-apply [data-slot='button'] {
+    min-height: 36px !important;
+    height: 36px !important;
+  }
+  /* the pairs: equal halves of the row, icons off so both labels fit */
+  :root:root:root:root body .v4-root :is(.v3-hero-ctas, .dkc-actions, .dkft-actions, .sn-actions) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    width: 100% !important;
+  }
+  :root:root:root:root body .v4-root :is(.v3-hero-ctas, .dkc-actions, .dkft-actions, .sn-actions) > [data-slot='button'] {
+    width: 100% !important;
+    padding: 0 10px !important;
+    justify-content: center !important;
+  }
+  :root:root:root:root body .v4-root :is(.v3-hero-ctas, .dkc-actions, .dkft-actions, .sn-actions) > [data-slot='button'] svg {
+    display: none !important;
+  }
+  /* a single action hugs its label, at the start of its column */
+  :root:root:root:root body .v4-root :is(.v4cb-actions, .ad4-ctas, .dkf-aside, .adm-video-copy) > [data-slot='button'] {
+    flex: none !important;
+    align-self: flex-start !important;
+    justify-content: center !important;
+  }
+}
+@media (width < 360px) {
+  :root:root:root:root body .v4-root :is(.v3-hero-ctas, .dkc-actions, .dkft-actions, .sn-actions) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* phones: the floating call-back's corners (2026-11-29, the user's ask: "the corner radius is way too
+   much"): the page's card radius, 8px, in place of V1's 16 */
+@media (width < 672px) {
+  :root:root:root body .v4-root .bn-call {
+    border-radius: var(--radius-lg) !important;
+  }
+}
+
+/* ── sideways rows run to the window's edge (2026-11-29, the user's ask: "no margin that cuts the card, the
+   cards should flow"). The curriculum's rows (immersions, the businesses, the backing, the AI products and
+   what's been built, live projects, the internship figures and reels) and the student reels stopped at the
+   page margin, so the next card was cut mid-air. Each now reaches the window's edge and pads itself back,
+   so its first card still lines up with the header: both edges below 1056px, the right one beside the
+   curriculum's side rail. --v4-bleed is the distance from the content's edge to the window's. ── */
+.v4-root {
+  --v4-bleed: 20px;
+  /* 100vw counts the scrollbar, so the bleed can overshoot the window by its width: clip it (clip, not
+     hidden: no scroll box, so sticky parts still stick) */
+  overflow-x: clip;
+}
+@media (width >= 672px) {
+  .v4-root {
+    --v4-bleed: max(24px, calc((100vw - 80rem) / 2 + 24px));
+  }
+}
+:root:root:root body .v4-root :is(.dk-facts, .dk-biz-grid, .in-reels-row, .sj-ai-track) {
+  margin-inline: calc(-1 * var(--v4-bleed)) !important;
+  padding-inline: var(--v4-bleed) !important;
+  scroll-padding-inline: var(--v4-bleed) !important;
+}
+/* live projects' row already runs edge to edge below 1056px (its own wrapper bleeds); beside the rail it
+   takes the right edge as the others do */
+@media (width >= 1056px) {
+  :root:root:root body .v4-root .cr-main .h-scroller {
+    margin-right: calc(-1 * var(--v4-bleed)) !important;
+    padding-right: var(--v4-bleed) !important;
+    scroll-padding-right: var(--v4-bleed) !important;
+  }
+  :root:root:root body .v4-root .cr-main :is(.dk-facts, .dk-biz-grid, .in-reels-row, .h-scroller, .sj-ai-track) {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    scroll-padding-left: 0 !important;
+  }
+}

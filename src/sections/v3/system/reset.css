@@ -1,0 +1,127 @@
+/* ── /v3 reset ──────────────────────────────────────────────────────────────────────────────────
+   The root layout loads V1's global sheets on every route. Audited (2026-11-29) for what reaches a
+   plain element inside .v3-root:
+     - Tailwind preflight and ssx-ui's base layer (both in cascade layers): margins, h1–h6 font-size
+       and weight inherit, img/svg max-width, list-style none, and a focus ring with a 2px radius on
+       every :focus-visible element. Re-stated here unlayered so /v3 owns them.
+     - body (ssx-ui base): the dark theme's page colour, sans font, 16px, and a background transition.
+       Overridden on body for /v3 in tokens.css; .v3-root sets its own font, size and colour.
+     - V1's own sheets (globals, type-standard, card-standard, color-standard, typography, corners,
+       mweb) target V1 classes (.type-display, .h-tail, .pv-home, [data-slot=…], .dk-…) or only
+       re-point --type-* / --tp-* tokens on `main`. None matches an element here as long as /v3 uses
+       only v3- classes and no ssx-ui data-slot/data-density attributes.
+   Everything is zero-specificity (:where), so any v3- class wins without a fight; unlayered, so it
+   still beats Tailwind's and ssx-ui's layers. */
+
+:where(.v3-root) {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-body);
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  font-synthesis-weight: none;
+  min-height: 100vh;
+}
+
+:where(.v3-root) :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(.v3-root) :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul, pre, hr) {
+  margin: 0;
+  padding: 0;
+}
+:where(.v3-root) :where(h1, h2, h3, h4, h5, h6) {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-wrap: balance;
+}
+:where(.v3-root) :where(section, header, footer, article, aside, nav, main) {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+:where(.v3-root) :where(ol, ul, menu) {
+  list-style: none;
+}
+:where(.v3-root) :where(img, video, canvas, svg, picture) {
+  display: block;
+  max-width: 100%;
+}
+:where(.v3-root) :where(img, video) {
+  height: auto;
+}
+:where(.v3-root) :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.v3-root) :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+:where(.v3-root) :where(button, summary, [role='button'], [role='tab']) {
+  cursor: pointer;
+}
+:where(.v3-root) :where(summary) {
+  list-style: none;
+}
+:where(.v3-root) :where(summary)::-webkit-details-marker {
+  display: none;
+}
+:where(.v3-root) :where(table) {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+/* /v3 sets no italics */
+.v3-root :is(em, i, cite, dfn) {
+  font-style: normal;
+}
+:where(.v3-root) :where(strong, b) {
+  font-weight: 500;
+}
+:where(.v3-root) :where(dialog) {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+}
+:where(.v3-root) ::selection {
+  background: var(--v3-mark);
+  color: var(--v3-bg);
+}
+
+/* /v3 is dark only: native controls, scrollbars and form UI follow */
+:where(.v3-root) {
+  color-scheme: dark;
+}
+
+/* one focus ring for /v3: 2px in the tone's accent, 3px out; the element keeps its own radius */
+:where(.v3-root) :where(:focus) {
+  outline: none;
+}
+:where(.v3-root) :where(:focus-visible) {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 3px;
+  border-radius: 0; /* undoes ssx-ui's 2px; any v3- class's own radius wins */
+}
+
+/* in-page anchors land under the fixed nav */
+:where(.v3-root) :where([id]) {
+  scroll-margin-top: calc(var(--v3-nav-h) + 16px);
+}
+
+/* no `scroll-behavior: smooth` on html: it fights ScrollTrigger's refresh. V3Nav scrolls to anchors itself. */

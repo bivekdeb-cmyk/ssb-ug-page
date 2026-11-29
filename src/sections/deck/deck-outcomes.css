@@ -847,3 +847,15 @@ main[data-page='v7'] .peers-flip-logo[style] {
   font-size: var(--type-label-size); line-height: 1.2; font-weight: var(--font-weight-semibold);
   letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ssb-light-9);
 }
+
+/* four figures (UG's careers, 2026-11-27): 2 × 2 at every width, not three and one */
+.dko[data-count='4'] .dko-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* seven figures (UG, 2026-11-27: the hero's hiring partners folded in): three across, the lead figure
+   and the last two cells wide, so the grid closes on full rows; phones two across, the last full width */
+@media (width >= 672px) {
+  .dko[data-count='7'] .dko-fig[data-lead],
+  .dko[data-count='7'] .dko-fig:last-child { grid-column: span 2; }
+}
+@media (width < 672px) {
+  .dko[data-count='7'] .dko-fig:last-child { grid-column: 1 / -1; }
+}

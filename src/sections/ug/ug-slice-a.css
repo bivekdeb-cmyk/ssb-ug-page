@@ -1,0 +1,70 @@
+/* UG slice a: overrides for this slice's sections only (the hero on HeroFrame, the vision on
+   AdmissionVideo in the first green Tone). Scoped under `.tn` so the main page's HeroFrame is untouched. */
+
+/* ── the hero's facts: the deck's three boxes and the proof bar's two figures, each a glass box (the
+   user's ask on the UG hero, 2026-11-26: "aligned, same size, transparent with a background blur").
+   Tablet: the three boxes in a row (two of six columns each); desktop: one row of three (below). The label, the figure, its line, all at the left. ── */
+.tn .hf .hf-side > .hf-facts {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2);
+  padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.tn .hf .hf-facts > div, .tn .hf .hf-facts > div + div {
+  grid-column: span 2; display: flex; flex-direction: column; justify-content: center;
+  padding: var(--space-3) var(--space-4); text-align: left;
+  border: 1px solid rgb(255 255 255 / 0.14); border-radius: var(--radius-lg);
+  background: rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+}
+.tn .hf .hf-facts > div:nth-child(n + 4) { grid-column: span 3; }
+.tn .hf .hf-facts dt { font-size: 1.125rem; line-height: 1.3; }
+.tn .hf .hf-facts dd { margin-top: var(--space-1); font-size: 0.8125rem; line-height: 1.4; color: var(--on-image-ink-secondary); opacity: 1; }
+/* the backers' line a step closer to the facts under it */
+.tn .hf .hf-side > .hf-backed { margin-bottom: var(--space-3); }
+
+/* desktop: the side column holds the logos and the backers only, its top level with the title's; the
+   five boxes run in one row of equal boxes along the frame's foot, under both columns (the side column
+   opened with display: contents, its parts placed on the body's grid) */
+@media (width >= 1056px) {
+  .tn .hf .hf-body {
+    grid-template-areas: 'eyebrow .' 'copy label' 'copy flip' 'copy backed' 'facts facts';
+    grid-template-rows: auto auto auto 1fr auto;
+  }
+  .tn .hf .hf-side { display: contents; }
+  .tn .hf .hf-side > .hf-label { grid-area: label; }
+  .tn .hf .hf-side > .hf-flip { grid-area: flip; margin-bottom: 0; }
+  .tn .hf .hf-side > .hf-backed { grid-area: backed; align-self: start; margin: var(--space-4) 0 0; }
+  .tn .hf .hf-side > .hf-facts { grid-area: facts; margin-top: var(--space-10); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tn .hf .hf-facts > div, .tn .hf .hf-facts > div + div, .tn .hf .hf-facts > div:nth-child(n + 4) { grid-column: auto; justify-content: flex-start; }
+}
+
+/* ── phones: the UG hero's order and fit (the user's asks, 2026-11-26) ──
+   eyebrow (one line) → headline (three lines) → the three pills → "Built by 100+ Industry leaders"
+   and the logos, the backers under them → the two actions → the five fact boxes. The boxes one width,
+   each one row: the figure at the left, its line at the right (the labels left out: the figures say
+   what they are). */
+@media (width < 672px) {
+  .tn .hf[data-variant='deck'] .hf-eyebrow { white-space: nowrap; padding: var(--space-1) var(--space-2-5); font-size: var(--type-caption-size); line-height: 1.4; }
+  /* three lines ("A UG Program built for / the next generation of / founders & business leaders"):
+     scaled with the screen, held at its 375px size above that */
+  .tn .hf[data-variant='deck'] .hf-title { font-size: min(1.625rem, calc((100vw - 32px) / 13.4)); line-height: 1.2; letter-spacing: -0.01em; }
+  .tn .hf .hf-pills { order: 2; margin-top: var(--space-4); }
+  .tn .hf .hf-label { order: 3; margin-top: var(--space-6); }
+  .tn .hf .hf-side > .hf-flip { order: 4; }
+  .tn .hf .hf-side > .hf-backed { order: 5; margin: var(--space-3) 0 0; font-size: var(--type-caption-size); }
+  .tn .hf .hf-actions { order: 6; margin-top: var(--space-6); }
+  /* the three facts as blocks, two across (2026-11-27, the user's ask): label, figure, its line, stacked;
+     the third block across both columns */
+  .tn .hf .hf-side > .hf-facts { order: 7; margin-top: var(--space-6); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: var(--space-2); }
+  .tn .hf .hf-facts > div, .tn .hf .hf-facts > div + div, .tn .hf .hf-facts > div:nth-child(n + 4) {
+    grid-column: auto; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px;
+    padding: var(--space-3) var(--space-4);
+  }
+  .tn .hf .hf-facts > div:nth-child(3):last-child { grid-column: 1 / -1; }
+  .tn .hf .hf-fact-k { display: block; margin-bottom: 2px; }
+  .tn .hf .hf-facts dt { font-size: 1.0625rem; line-height: 1.3; }
+  .tn .hf .hf-facts dd { margin: 0; font-size: 0.75rem; line-height: 1.4; }
+}
+
+/* ── the vision: AdmissionVideo's band on the dark page (2026-11-27, the user's ask: dark, not the brand
+   green). Its own green panel stands down; the copy and the thumbnail sit straight on the dark. ── */
+.tn .adm-video-band { padding: 0; border-radius: 0; background: none; }

@@ -135,33 +135,73 @@ export function DeckOnCampusQuote() {
  * top with a play button (the film opens in the learn-by-doing lightbox), the programme's name and its
  * line, three figures in a highlighted strip, then the proof under a hairline.
  */
-export function DeckBusinessSection() {
+/** One business card: its name, points, and the proof panel; on top the video's thumbnail with a play
+ *  button, or (UG, no video) the photo alone, `position` keeping its subject in the 16:9 crop. */
+export type DeckBizCard = {
+  label: string;
+  points: string[];
+  image?: string;
+  position?: string;
+  video?: { id: string; title: string };
+  /** the panel at the foot: a kicker over one line, or several (UG: the ventures built in it) */
+  proof?: { tag: string; text: string | string[] };
+};
+
+/** the figure (₹15L+) lit in the proof panel's mint */
+function ProofLine({ text }: { text: string }) {
+  return (
+    <p className="dk-biz-proof-t">
+      {text.split(/(₹[\d.,]+ ?(?:Cr|[KLC])r?\+?)/).map((part, k) =>
+        k % 2 ? <strong key={k}>{part}</strong> : <React.Fragment key={k}>{part}</React.Fragment>,
+      )}
+    </p>
+  );
+}
+
+export function DeckBusinessSection({
+  content = deckBusinesses,
+  carousel = false,
+}: {
+  /** another page's copy (UG: the four businesses, each with a venture's photo and the ventures built in it) */
+  content?: { eyebrow?: string; title: string; sub?: string; cards: DeckBizCard[] };
+  /** UG (2026-11-27, the user's ask): the cards smaller, in a sideways row at every width, as the backing
+      cards under them, with the page's dots and arrows */
+  carousel?: boolean;
+} = {}) {
   const ref = React.useRef<HTMLElement>(null);
+  const rowRef = React.useRef<HTMLDivElement>(null);
   useSectionEntrance(ref, { decks: ['.dk-biz-grid > article'] });
   const [open, setOpen] = React.useState<{ id: string; title: string } | null>(null);
-  const c = deckBusinesses;
+  const c = content;
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-biz-title">
       <Container>
         <div className="mb-8">
-          <Header id="dk-biz" title={c.title} />
+          <Header id="dk-biz" eyebrow={c.eyebrow} title={c.title} sub={c.sub} />
         </div>
-        <div className="dk-biz-grid">
+        <div ref={rowRef} className="dk-biz-grid" data-row={carousel || undefined}>
           {c.cards.map((b) => (
             <article key={b.label} className="dk-biz">
-              <button
-                type="button"
-                className="dk-biz-media"
-                onClick={() => setOpen(b.video)}
-                aria-label={`Play video: ${b.video.title}`}
-                data-part="photo"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={b.image} alt="" width={1280} height={720} loading="lazy" decoding="async" />
-                <span className="lb-play-disc" aria-hidden="true">
-                  <PlayIcon weight="fill" />
-                </span>
-              </button>
+              {b.video && b.image ? (
+                <button
+                  type="button"
+                  className="dk-biz-media"
+                  onClick={() => setOpen(b.video ?? null)}
+                  aria-label={`Play video: ${b.video.title}`}
+                  data-part="photo"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.image} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+                  <span className="lb-play-disc" aria-hidden="true">
+                    <PlayIcon weight="fill" />
+                  </span>
+                </button>
+              ) : b.image ? (
+                <div className="dk-biz-media dk-biz-media--still" data-part="photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={b.image} alt="" width={1280} height={720} loading="lazy" decoding="async" style={b.position ? { objectPosition: b.position } : undefined} />
+                </div>
+              ) : null}
               <div className="dk-biz-body">
                 <Heading as="h3" size="3" className="dk-biz-title" data-part="title">
                   {b.label}
@@ -178,39 +218,64 @@ export function DeckBusinessSection() {
                 </ul>
                 {/* (2026-10-28, the user's ask) no stat strip: the figures are in the line above; the proof
                     highlighted on its own, green on grey */}
-                <div className="dk-biz-proof dk-biz-proof--panel" data-part="description">
-                  <span className="dk-biz-proof-k">{b.proof.tag}</span>
-                  <p className="dk-biz-proof-t">
-                    {/* the figure (₹15L+) lit in the panel's mint */}
-                    {b.proof.text.split(/(₹[\d.,]+[KLC]r?\+?)/).map((part, k) =>
-                      k % 2 ? (
-                        <strong key={k}>{part}</strong>
-                      ) : (
-                        <React.Fragment key={k}>{part}</React.Fragment>
-                      ),
+                {b.proof ? (
+                  <div className="dk-biz-proof dk-biz-proof--panel" data-part="description">
+                    <span className="dk-biz-proof-k">{b.proof.tag}</span>
+                    {Array.isArray(b.proof.text) ? (
+                      // several ventures (UG, 2026-11-27, the user's ask: a clearer hierarchy): each its
+                      // name and figure as one bold line, what it is under it, smaller
+                      <ul className="dk-biz-ventures">
+                        {b.proof.text.map((t) => {
+                          const [head, ...rest] = t.split(': ');
+                          return (
+                            <li key={t}>
+                              <ProofLine text={head} />
+                              {rest.length ? <span className="dk-biz-venture-line">{rest.join(': ')}</span> : null}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    ) : (
+                      <ProofLine text={b.proof.text} />
                     )}
-                  </p>
-                </div>
+                  </div>
+                ) : null}
               </div>
             </article>
           ))}
         </div>
       </Container>
+      {carousel ? (
+        <div className="dk-facts-dots">
+          <ScrollDots scroller={rowRef} count={c.cards.length} itemName="business" fill="solid" autoplay={false} />
+        </div>
+      ) : null}
       {open ? <Lightbox id={open.id} title={open.title} onClose={() => setOpen(null)} /> : null}
     </Section>
   );
 }
 
+/** One backing card: a photo card, or (no `image`) a text card; `value` sets a figure over the title,
+ *  `feature` lifts the card (UG: the ₹5 Cr venture fund), `position` keeps the photo's subject in crop. */
+export type DeckFact = { title: string; text: string; image?: string; position?: string; value?: string; feature?: boolean };
+
 /**
  * Slide 9, under the two businesses (2026-10-28, the user's ask: images, padding, a gap from the cards
  * above): a sub-heading, then the fund, the demo days, the lab and the mentors as photo cards (the
- * photo inset at the top, 12px in, then the title and its line).
+ * photo inset at the top, 12px in, then the title and its line). With text cards only (UG), the row is
+ * a grid of four on desktop and stays a sideways row below it.
  */
-export function DeckBusinessFacts() {
+export function DeckBusinessFacts({
+  content = deckBusinessFacts,
+}: {
+  /** another page's copy (UG: the venture fund first, then what backs the businesses) */
+  content?: { title: string; items: DeckFact[] };
+} = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dk-facts > li'] });
-  const c = deckBusinessFacts;
+  const c = content;
+  const text = c.items.every((f) => !f.image);
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-backed-title" className="dk-tight-top">
       <Container>
@@ -219,12 +284,19 @@ export function DeckBusinessFacts() {
         </Heading>
         {/* a row scrolled sideways (2026-10-28, the user's ask: four in the column read cramped), as the
             page's other rows: snapping card to card, the dots and arrows under it */}
-        <ul ref={rowRef} className="dk-facts" aria-label={c.title}>
+        <ul ref={rowRef} className={text ? 'dk-facts dk-facts--text' : 'dk-facts'} aria-label={c.title}>
           {c.items.map((f) => (
-            <li key={f.title} className="dk-photo-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={f.image} alt="" loading="lazy" decoding="async" data-part="photo" />
+            <li key={f.title} className="dk-photo-card" data-feature={f.feature || undefined}>
+              {f.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={f.image} alt="" loading="lazy" decoding="async" data-part="photo" style={f.position ? { objectPosition: f.position } : undefined} />
+              ) : null}
               <div className="dk-photo-card-body">
+                {f.value ? (
+                  <p className="dk-fact-figure" data-part="title">
+                    {f.value}
+                  </p>
+                ) : null}
                 <p className="dk-card-title" data-part="title">
                   {f.title}
                 </p>
@@ -236,7 +308,7 @@ export function DeckBusinessFacts() {
           ))}
         </ul>
       </Container>
-      <div className="dk-facts-dots">
+      <div className={text ? 'dk-facts-dots dk-facts-dots--text' : 'dk-facts-dots'}>
         <ScrollDots scroller={rowRef} count={c.items.length} itemName="card" fill="solid" autoplay={false} />
       </div>
     </Section>
@@ -266,11 +338,22 @@ function ToolMark({ name }: { name: string }) {
  * products as a sideways row of cards, each an icon on a pale green panel (as the live site's
  * "products like" tiles) over its name and line, the dots and arrows under them.
  */
-export function DeckAiProductsSection() {
-  const c = deckAiProducts;
+export function DeckAiProductsSection({
+  built,
+  content = deckAiProducts,
+}: {
+  /** UG: what students and the Innovation Lab's startups have shipped with AI, under the products in
+   *  the products' own row: photo cards (the photo, a tag, the name, a line); with no photos, text cards */
+  built?: { title: string; items: { tag: string; title: string; text: string; image?: string; position?: string }[] };
+  /** another page's copy (/v2: the header with the Innovation Lab folded into the sub, the products' names) */
+  content?: typeof deckAiProducts;
+} = {}) {
+  const c = content;
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
-  useSectionEntrance(ref, { decks: ['.dk-steps > li', '.dk-products > li'] });
+  const builtRef = React.useRef<HTMLUListElement>(null);
+  useSectionEntrance(ref, { decks: ['.dk-steps > li', '.dk-products > li', '.dk-built > li'] });
+  const builtText = !built?.items.every((b) => b.image);
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-ai-title">
       <Container>
@@ -380,6 +463,37 @@ export function DeckAiProductsSection() {
       <div className="dk-facts-dots">
         <ScrollDots scroller={rowRef} count={c.products.length} itemName="product" fill="solid" autoplay={false} />
       </div>
+      {built ? (
+        <>
+          <Container>
+            <Heading as="h3" size="2" className="dk-facts-head dk-products-head">
+              {built.title}
+            </Heading>
+            <ul ref={builtRef} className={builtText ? 'dk-facts dk-facts--text dk-built' : 'dk-facts dk-built'} aria-label={built.title}>
+              {built.items.map((b) => (
+                <li key={b.title} className="dk-photo-card">
+                  {b.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={b.image} alt="" loading="lazy" decoding="async" data-part="photo" style={b.position ? { objectPosition: b.position } : undefined} />
+                  ) : null}
+                  <div className="dk-photo-card-body">
+                    <span className="dk-fact-tag">{b.tag}</span>
+                    <p className="dk-card-title" data-part="title">
+                      {b.title}
+                    </p>
+                    <p className="dk-card-text" data-part="description">
+                      {b.text}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Container>
+          <div className={builtText ? 'dk-facts-dots dk-facts-dots--text' : 'dk-facts-dots'}>
+            <ScrollDots scroller={builtRef} count={built.items.length} itemName="project" fill="solid" autoplay={false} />
+          </div>
+        </>
+      ) : null}
     </Section>
   );
 }
@@ -388,10 +502,14 @@ export function DeckAiProductsSection() {
  * Slide 15: the students' success stories, as the internship section's shorts (StoryReels: each plays
  * the campus film until the learner's own short is in the project), here as a section of their own.
  */
-export function DeckStoriesSection() {
+export function DeckStoriesSection({
+  content: c = deckStories,
+}: {
+  /** another page's header (/v2) */
+  content?: { eyebrow?: string; title: string; sub?: string };
+} = {}) {
   const ref = React.useRef<HTMLElement>(null);
   useSectionEntrance(ref, { decks: [] });
-  const c = deckStories;
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-stories-title" className="overflow-x-clip">
       <Container>
@@ -411,21 +529,38 @@ export function DeckStoriesSection() {
  * numbered side navigation (CurriculumRail), each block tagged with its number ("01 Build real
  * businesses"), as the live site numbers its pillars. `DeckUspHead` is the header; `DeckUsp` tags one block.
  */
-export function DeckUspHead() {
+export function DeckUspHead({
+  content: c = deckUsps,
+}: {
+  /** another page's header (/v2: the curriculum's four chapters) */
+  content?: { eyebrow?: string; title: string; sub?: string };
+} = {}) {
   const ref = React.useRef<HTMLElement>(null);
   useSectionEntrance(ref, { decks: [] });
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-usp-title" className="dk-usp-head">
       <Container>
-        <Header id="dk-usp" eyebrow={deckUsps.eyebrow} title={deckUsps.title} sub={deckUsps.sub} />
+        <Header id="dk-usp" eyebrow={c.eyebrow} title={c.title} sub={c.sub} />
       </Container>
     </Section>
   );
 }
 
-export function DeckUsp({ num, label, children }: { num: string; label: string; children: React.ReactNode }) {
+export function DeckUsp({
+  num,
+  label,
+  usp = num,
+  children,
+}: {
+  num: string;
+  label: string;
+  /** the block's styling key (`data-usp`), when its number moves (UG, 2026-11-27: immersions first, the
+      businesses' rules still keyed '01') */
+  usp?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="dk-usp" data-usp={num}>
+    <div className="dk-usp" data-usp={usp}>
       <Container>
         <p className="dk-usp-tag">
           <span className="dk-usp-num">{num}</span>
@@ -443,12 +578,29 @@ export function DeckUsp({ num, label, children }: { num: string; label: string; 
  * track (the Jio Creative Labs photo), their photos on alternate sides; then the lab's creators as
  * vFinal's creator cards, refined.
  */
-export function DeckImmersionsSection({ track = true, lead }: { /** false (UG): no creator-preneur track, no creators */ track?: boolean; /** UG: shown straight under the header, before the domestic immersions (the global stage) */ lead?: React.ReactNode } = {}) {
+export function DeckImmersionsSection({
+  track = true,
+  lead,
+  feature = true,
+  tripPhotos = true,
+  head,
+}: {
+  /** another page's header (/v4, 2026-11-29); the chips and cards stay */
+  head?: { eyebrow?: string; title: string; sub?: string };
+  /** false (UG): no creator-preneur track, no creators */
+  track?: boolean;
+  /** UG: shown straight under the header, before the domestic immersions (the global immersion) */
+  lead?: React.ReactNode;
+  /** false (UG): the domestic immersions' feature card (its photo) becomes a plain sub-heading and line */
+  feature?: boolean;
+  /** false (UG): the domestic immersions as text cards (the term as a tag, the logo where there is one) */
+  tripPhotos?: boolean;
+} = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const tripRef = React.useRef<HTMLUListElement>(null);
   const creatorRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dk-track', '.dk-trips > li', '.dk-creators > li'] });
-  const c = deckImmersions;
+  const c = head ? { ...deckImmersions, ...head } : deckImmersions;
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-imm-title">
       <Container>
@@ -456,6 +608,7 @@ export function DeckImmersionsSection({ track = true, lead }: { /** false (UG): 
           <Header id="dk-imm" eyebrow={c.eyebrow} title={c.title} sub={c.sub} chips={c.chips} />
         </div>
         {lead}
+        {feature ? (
         <article className="dk-track dk-track--flip">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="dk-track-photo" src={c.trips.image} alt={c.trips.imageAlt} loading="lazy" decoding="async" data-part="photo" />
@@ -469,21 +622,32 @@ export function DeckImmersionsSection({ track = true, lead }: { /** false (UG): 
             </p>
           </div>
         </article>
+        ) : (
+          <div className="dk-trips-head">
+            <Heading as="h3" size="2" className="dk-facts-head" data-enter="headline">
+              {c.trips.title}
+            </Heading>
+            <p className="dk-card-text dk-track-line">{c.trips.line}</p>
+          </div>
+        )}
         </Container>
         <Container>
-        <ul ref={tripRef} className="dk-facts dk-trips" aria-label={c.trips.title}>
+        <ul ref={tripRef} className={tripPhotos ? 'dk-facts dk-trips' : 'dk-facts dk-facts--text dk-trips'} aria-label={c.trips.title}>
           {domesticImmersions.map((t) => (
             <li key={t.name} className="dk-photo-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={t.image.src}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                data-part="photo"
-                style={t.image.position ? { objectPosition: t.image.position } : undefined}
-              />
+              {tripPhotos ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={t.image.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  data-part="photo"
+                  style={t.image.position ? { objectPosition: t.image.position } : undefined}
+                />
+              ) : null}
               <div className="dk-photo-card-body">
+                {tripPhotos ? null : <span className="dk-fact-tag">{t.place}</span>}
                 {/* the company's logo, then the industry as the title, then the line (2026-10-28) */}
                 {t.logo ? (
                   <span className="dk-trip-logo-box" data-part="title">
@@ -503,7 +667,7 @@ export function DeckImmersionsSection({ track = true, lead }: { /** false (UG): 
           ))}
         </ul>
       </Container>
-      <div className="dk-facts-dots">
+      <div className={tripPhotos ? 'dk-facts-dots' : 'dk-facts-dots dk-facts-dots--text'}>
         <ScrollDots scroller={tripRef} count={domesticImmersions.length} itemName="immersion" fill="solid" autoplay={false} />
       </div>
       {track ? (<>

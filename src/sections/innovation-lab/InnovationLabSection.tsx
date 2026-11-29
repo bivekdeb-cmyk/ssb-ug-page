@@ -62,7 +62,12 @@ export function InnovationLabSection({
   ventures = labVentures,
   variant,
   builtCards = false,
+  photos = true,
 }: {
+  /** `false` (the UG page, 2026-11-27): no photo mosaic and no scroll moment, the header and figures
+   *  straight into the startups (campus life plays the same moment on that page; the startups carry
+   *  the proof). */
+  photos?: boolean;
   /** The startups on the student startups' cards (BuiltCards, its deck look), every field kept (/v7, 2026-10-28). */
   builtCards?: boolean;
   band?: typeof labBand;
@@ -73,7 +78,7 @@ export function InnovationLabSection({
 } = {}) {
   return (
     <>
-      <LabBand band={band} variant={variant} />
+      <LabBand band={band} variant={variant} photos={photos} />
       {builtCards ? (
         <BuiltCards
           id="sil"
@@ -150,16 +155,12 @@ function toBuiltCard(v: Venture): BuiltCard {
 }
 const first = (name: string) => name.split(' ')[0];
 
-function LabBand({ band: labBand, variant }: { band: typeof defaultBand; variant?: 'deck' }) {
+function LabBand({ band: labBand, variant, photos = true }: { band: typeof defaultBand; variant?: 'deck'; photos?: boolean }) {
   const scope = React.useRef<HTMLElement>(null);
   useLabMotion(scope);
   const [first, ...rest] = labBand.photos;
 
-  return (
-    <Section ref={scope} density="roomy" aria-labelledby="sil-band-title" className="lab" data-variant={variant}>
-      <div data-lab-track className="lab-track">
-        <div data-lab-stage className="lab-stage">
-          <Container className="lab-frame">
+  const head = (
             <div data-lab-head className="lab-head">
               {/* the page's section header, as the curriculum's: eyebrow, heading, the line under it */}
               <div className="lab-copy flex flex-col gap-3">
@@ -191,6 +192,23 @@ function LabBand({ band: labBand, variant }: { band: typeof defaultBand; variant
                 ))}
               </ul>
             </div>
+  );
+
+  // no photos: the header and figures alone (no track, stage or mosaic, so no scroll moment)
+  if (!photos) {
+    return (
+      <Section ref={scope} density="roomy" aria-labelledby="sil-band-title" className="lab" data-variant={variant} data-photos="none">
+        <Container>{head}</Container>
+      </Section>
+    );
+  }
+
+  return (
+    <Section ref={scope} density="roomy" aria-labelledby="sil-band-title" className="lab" data-variant={variant}>
+      <div data-lab-track className="lab-track">
+        <div data-lab-stage className="lab-stage">
+          <Container className="lab-frame">
+            {head}
 
             <div data-lab-mosaic className="lab-mosaic">
               {/* the first photo's tile: the moment lifts the photo out of it, over the whole stage */}

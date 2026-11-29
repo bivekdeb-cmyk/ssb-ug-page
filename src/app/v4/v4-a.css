@@ -1,0 +1,460 @@
+/* v4-a.css: /v4 from the vision band to the pillars (the vision, the founders, the outcomes, the careers
+   band, the pillars). Scoped to .v4-root; loaded after v4.css. V1's sheets write `html body main ...` and,
+   for the UG slices, `:root:root:root body main ...`, both with !important; these add .v4-root (and a class
+   or two) above them, so / is untouched.
+
+   One header rhythm through these sections (2026-11-29, the user's ask: premium hierarchy and spacing):
+   the eyebrow 16px over the title, the lead 16px under it, the content 40px under the header (12 / 8 / 24
+   on phones: mweb.css's step, the lead at the page's 8px title-to-subtext gap). Eyebrows in mint. */
+
+/* ── the header rhythm ──────────────────────────────────────────────────────────────────────────────── */
+.v4-root {
+  --v4a-eyebrow-gap: 16px;
+  --v4a-lead-gap: 16px;
+  --v4a-head-gap: 40px;
+}
+@media (width < 672px) {
+  .v4-root {
+    --v4a-eyebrow-gap: 12px;
+    --v4a-lead-gap: 8px; /* the page's title-to-subtext step on phones (v4.css) */
+    --v4a-head-gap: 24px;
+  }
+}
+:root:root:root body .v4-root main :is(.dkf-head, #built .bc-head, .dko-head) {
+  gap: 0 !important;
+}
+:root:root:root body .v4-root main :is(.dkf-head, #built .bc-head, .dko-head) > :is(p:first-child) {
+  margin: 0 0 var(--v4a-eyebrow-gap) !important;
+  color: var(--v4-mint) !important;
+}
+:root:root:root body .v4-root main :is(.dkf-head, #built .bc-head, .dko-head) > :is(h2) {
+  margin: 0 !important;
+}
+:root:root:root body .v4-root main :is(.dkf-head, #built .bc-head, .dko-head) > h2 + * {
+  margin: var(--v4a-lead-gap) 0 0 !important;
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+}
+
+/* ── 1. the vision band (AdmissionVideo, #vision) ──────────────────────────────────────────────────────
+   The film leads: on the web it takes two thirds of the row at the left, the copy in the third beside it,
+   its foot level with the film's foot; tablet and phones, the film full width over the copy. The copy runs
+   eyebrow (mint caps) > the title (serif, the title role) > the title's second half set as the lead (sans,
+   the lead role, ink 2) > the action. The film in a hairline frame, not V1's white mat. */
+:root:root:root body .v4-root main #vision .adm-video-band {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px !important;
+  align-items: stretch !important;
+  padding: 0 !important;
+  background: none !important;
+}
+:root:root:root body .v4-root main #vision .adm-video-media {
+  order: -1;
+  margin: 0 !important;
+  width: 100%;
+  border: 1px solid var(--v4-line) !important;
+  border-radius: var(--radius-lg) !important;
+  background: var(--v4-card) !important;
+  box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7) !important;
+}
+:root:root:root body .v4-root main #vision .adm-video-media .lb-play-disc {
+  width: 72px;
+  height: 72px;
+}
+:root:root:root body .v4-root main #vision .adm-video-media .lb-play-disc svg {
+  width: 24px;
+  height: 24px;
+}
+:root:root:root body .v4-root main #vision .adm-video-copy {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0 !important;
+  max-width: 34rem;
+}
+:root:root:root body .v4-root main #vision .adm-video-k {
+  margin: 0 0 var(--v4a-eyebrow-gap) !important;
+  color: var(--v4-mint) !important;
+}
+:root:root:root body .v4-root main #vision .adm-video-title {
+  margin: 0 !important;
+  font-size: var(--v4-t-title) !important;
+  line-height: 1.12 !important; /* every section title's (v4.css) */
+  text-wrap: balance;
+}
+/* the title's second half ("Watch the launch film.") as the lead under it, on phones too */
+:root:root:root body .v4-root main #vision .adm-video-title .h-tail {
+  display: block !important;
+  margin-top: var(--v4a-lead-gap);
+  font-family: var(--v4-sans) !important;
+  font-size: var(--v4-t-lead) !important;
+  line-height: 1.5 !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root body .v4-root main #vision .adm-video-copy .adm-apply {
+  margin-top: 32px !important;
+  padding-inline: 24px !important;
+  border-color: var(--v4-ink-1) !important;
+  background: var(--v4-ink-1) !important;
+  color: var(--v4-ground) !important;
+}
+:root:root:root body .v4-root main #vision .adm-video-copy .adm-apply:is(:hover, :focus-visible) {
+  border-color: var(--v4-mint) !important;
+  background: var(--v4-mint) !important;
+}
+@media (width >= 1056px) {
+  :root:root:root body .v4-root main #vision .adm-video-band {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 56px !important;
+  }
+  :root:root:root body .v4-root main #vision .adm-video-copy {
+    padding-bottom: 4px;
+  }
+}
+/* no "Watch the launch video" action (2026-11-29, the user's ask): the film itself is the button (a tap
+   opens it), so the copy ends on the lead */
+:root:root:root body .v4-root main #vision .adm-video-copy .adm-apply {
+  display: none !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root main #vision .adm-video-band {
+    gap: 24px !important;
+  }
+  :root:root:root body .v4-root main #vision .adm-video-media .lb-play-disc {
+    width: 56px;
+    height: 56px;
+  }
+  :root:root:root body .v4-root main #vision .adm-video-copy .adm-apply {
+    margin-top: 24px !important;
+  }
+}
+
+/* ── 2. the founders (DeckFounders) ────────────────────────────────────────────────────────────────────
+   V1's cards on the page's card green; the copy on the card and meta roles; the person pinned to the foot
+   so the row lines up. */
+:root:root:root body .v4-root main .dkf-row {
+  margin-top: var(--v4a-head-gap) !important;
+}
+:root:root:root body .v4-root main .dkf-card {
+  border: 1px solid var(--v4-line) !important;
+  background: var(--v4-card) !important;
+}
+:root:root:root body .v4-root main .dkf-card-title {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dkf-line {
+  margin-top: 8px !important;
+  line-height: 1.55 !important;
+}
+:root:root:root body .v4-root main .dkf-card .dkk-by {
+  border-top-color: var(--v4-line) !important;
+}
+:root:root:root body .v4-root main .dkf-card .dkk-by b {
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .dkf-card .dkk-by b + span {
+  font-size: var(--v4-t-meta) !important;
+  line-height: 1.45 !important;
+  color: var(--v4-ink-2) !important;
+}
+/* the clip's label: a quiet chip on the still */
+:root:root:root body .v4-root main .dkf-card .dkk-chip {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  background: rgb(8 19 13 / 0.6) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--v4-ink-1) !important;
+}
+
+/* ── 3. the outcomes (BuiltCards, #built) ──────────────────────────────────────────────────────────────
+   The header 40px over the row (it sat 32 under it); the cards on the card green, their rule a hairline. */
+:root:root:root body .v4-root main #built .bc-row {
+  margin-top: var(--v4a-head-gap) !important;
+}
+:root:root:root body .v4-root main #built .bc-card {
+  border: 1px solid var(--v4-line) !important;
+  background: var(--v4-card) !important;
+}
+:root:root:root body .v4-root main #built .bc-name {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main #built .bc-by {
+  margin-top: 4px !important;
+  font-size: var(--v4-t-meta) !important;
+  line-height: 1.45 !important;
+}
+:root:root:root body .v4-root main #built .bc-rule {
+  border-color: var(--v4-line) !important;
+  background: var(--v4-line) !important;
+}
+:root:root:root body .v4-root main #built .bc-blurb {
+  line-height: 1.55 !important;
+}
+/* every copy up front (2026-11-29, the user's rule) from the tablet up: V1 clamps the line to 3–5 lines; here it
+   runs whole. Phones keep V1's card as it was (the user's later ask: the same card size as before), so its
+   clamp stays there. */
+@media (width >= 672px) {
+  :root:root:root:root body .v4-root main #built .bc-blurb {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    line-clamp: unset !important;
+    overflow: visible !important;
+  }
+}
+
+/* ── 4. the careers band (DeckOutcomes ticker, on the forest Tone) ─────────────────────────────────────
+   One layer of cards on the forest: every tile, the press card and the recruiter tiles on the forest card
+   green with its hairline (V1's UG slice had them white glass, which read grey). The ticker strip stays
+   hidden, as on V1 (the user asked for tickers and glowing strips to go). The figures in
+   the serif's figure weight, one size across the tiles, held inside the narrowest. */
+:root:root:root body .v4-root main .tn-green .dko .dko-card {
+  margin-top: var(--v4a-head-gap) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko :is(.dko-fig, .dko-press),
+:root:root:root body .v4-root main .tn-green .dko .peers-flip-face {
+  border: 1px solid rgb(237 234 224 / 0.14) !important;
+  background: var(--v4-forest-card) !important;
+  box-shadow: none !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-fig {
+  container-type: inline-size;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-fig dd {
+  /* one size across the tiles (36 at most), never wider than the narrowest tile ("₹2L/month") */
+  font-size: min(clamp(1.75rem, 2.4vw, 2.25rem), 21cqi) !important;
+  line-height: 1.05 !important;
+  font-weight: var(--v4-w-display) !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-fig[data-lead] dd {
+  color: var(--v4-mint) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-fig dt {
+  font-size: var(--v4-t-body) !important;
+  line-height: 1.5 !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-fig dt small {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  color: var(--v4-mint) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-press-kicker {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase;
+  color: var(--v4-mint) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-press-date {
+  font-size: var(--v4-t-meta) !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-clip-title {
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+}
+:root:root:root body .v4-root main .tn-green .dko :is(.dko-press-by, .dko-clip-sub) {
+  line-height: 1.55 !important;
+  color: var(--v4-ink-2) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-press-foot {
+  border-top-color: rgb(237 234 224 / 0.14) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-recruiters {
+  margin-top: 64px !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .dko-recruiters h3 {
+  margin-bottom: 8px;
+  font-size: var(--v4-t-card) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  color: var(--v4-ink-1) !important;
+}
+:root:root:root body .v4-root main .tn-green .dko .peers-flip-logo {
+  opacity: 0.82 !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root main .tn-green .dko .dko-fig dd {
+    /* one size for every tile, the full-width one too: 24px, 22 at 320 so "₹2L/month" fits its tile */
+    font-size: min(1.5rem, 7vw) !important;
+  }
+  :root:root:root body .v4-root main .tn-green .dko .dko-fig dt {
+    font-size: var(--v4-t-meta) !important;
+    line-height: 1.45 !important;
+  }
+  :root:root:root body .v4-root main .tn-green .dko .dko-recruiters {
+    margin-top: 48px !important;
+  }
+}
+
+/* ── 5. the pillars (/v3's Pillars, in .v4-pillars) ─────────────────────────────────────────────────────
+   Its cards as /v3 builds them; only its frame fitted to V1's: the same container (1232px, V1's gutter)
+   so its title and first card line up with every other section's left edge, and V1's section padding
+   (64px from the tablet up, 32 on phones) in place of /v3's 96, so the gap over it matches the page's. */
+html body .v4-root .v4-pillars {
+  --v3-max: 1232px;
+}
+html body .v4-root .v4-pillars .v3-pil {
+  padding-block: 64px;
+}
+/* its title on the page's title role (on phones /v3's ran 20px against every other title's 28) */
+html body .v4-root .v4-pillars .v3-pil .v3-title {
+  font-size: var(--v4-t-title) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.012em !important;
+}
+/* its lead at the header rhythm's step under the title (16; 8 on phones), not /v3's 12px gap (which on phones
+   sat on top of the page's 8px margin: 20) */
+html body .v4-root .v4-pillars .v3-pil .v3-head-text {
+  gap: 0;
+}
+html body .v4-root .v4-pillars .v3-pil .v3-title + .v3-lead {
+  margin-top: var(--v4a-lead-gap) !important;
+}
+/* its cards on the page's roles (2026-11-29, one text system): the card title as every card title (1.3,
+   -0.005em; /v3 set 1.35 and no tracking), the points on the meta ink 2 as every other meta line (/v3's ink 3) */
+html body .v4-root .v4-pillars .v3-pil-card .v3-card-title {
+  line-height: 1.3 !important;
+  letter-spacing: -0.005em !important;
+}
+html body .v4-root .v4-pillars .v3-pil-point {
+  color: var(--v4-ink-2);
+}
+@media (width < 672px) {
+  html body .v4-root .v4-pillars .v3-pil {
+    padding-block: 32px;
+  }
+}
+
+/* the pillars in the page's colours (2026-11-29, the user's ask: "make this in the same colour theme" as the
+   business cards): the forest card in place of /v3's black, the art cut out of its black (Pillars art="cut")
+   on the business cards' flat deep brand green, a hairline under it */
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
+  background: var(--v4-card);
+  border-color: var(--v4-line);
+}
+/* the art on a plate inset in the card, as the business cards' (v4-b.css): 8px in from the card's edges
+   (the page's card rule: the image at the least padding, the words at more), --radius-inset corners, the
+   art shown whole inside it with a little room (2026-11-29, the user's asks) */
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+  width: calc(100% - 14px);
+  margin: 7px 7px var(--v3-s-6); /* + the card's hairline: 8 */
+  border-bottom: 0;
+  border-radius: var(--radius-inset, 4px);
+  background: #136640;
+}
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media img {
+  inset: 2% 3% !important;
+  width: 94% !important;
+  height: 96% !important;
+  object-fit: contain !important;
+}
+
+/* an icon before each pillar point (2026-11-29, the user's ask): mint Phosphor marks, 16px, 10px before the
+   words, held to the first line */
+html body .v4-root .v4-pillars .v3-pil-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+html body .v4-root .v4-pillars .v3-pil-point-icon {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.15em;
+  color: var(--v4-mint);
+}
+html body .v4-root .v4-pillars .v3-pil-point-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the row runs window edge to window edge (2026-11-29, the user's ask: "when I scroll it shouldn't cut, it
+   should flow edge to edge"): /v3's track already bleeds off the right edge; here it reaches the left edge
+   too, its first card still on the title's line (the bleed as padding, and as the snap inset) */
+html body .v4-root .v4-pillars .v3-car-track {
+  margin-left: calc(-1 * var(--v3-bleed));
+  padding-left: var(--v3-bleed);
+  scroll-padding-left: var(--v3-bleed);
+}
+
+/* ── the card rule (2026-11-29, the user's rule): a card with an image holds it at the least padding and its
+   words at more. The image 8px in from the card's top, left and right edges, --radius-inset (4px) corners;
+   the words 16px in on phones, 20 from the tablet up, all counted from the card's outer edge (its 1px
+   hairline included, so the paddings below are a pixel short of the figures). The founders' cards and the pillar cards here; the glance's facts have no image and keep
+   16; the outcomes cards stay V1's (the user's ask). */
+:root:root:root:root body .v4-root main .dkf-card {
+  padding: 7px !important; /* + the hairline: 8 */
+}
+:root:root:root:root body .v4-root main .dkf-card .dkf-media {
+  overflow: hidden;
+  border-radius: var(--radius-inset, 4px) !important;
+}
+:root:root:root:root body .v4-root main .dkf-card .dkf-copy {
+  padding: 0 12px 12px !important; /* + the card's 8: 20 */
+}
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
+  --v3-pil-pad: 19px; /* + the hairline: 20 */
+  padding-bottom: 11px; /* + the last point's 8px and the hairline: 20 under the words */
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root main .dkf-card .dkf-copy {
+    padding: 0 8px 8px !important; /* + the card's 8: 16 */
+  }
+  html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
+    --v3-pil-pad: 15px; /* + the hairline: 16 */
+    padding-bottom: 7px; /* + the last point's 8px and the hairline: 16 */
+  }
+}
+
+/* phones: /v3's two blocks take the page's 20px gutter (v4.css sets V1's); the vision band 24px under the
+   first fold's facts (the user's ask: they read too far apart) */
+@media (width < 672px) {
+  :root:root:root:root body .v4-root main #vision {
+    padding-top: 24px !important;
+  }
+  html body .v4-root .v4-pillars {
+    --v3-gutter: 20px;
+  }
+  /* the outcomes cards keep their own size and padding on phones (2026-11-29, the user's ask: "the same card
+     size as before on mobile, don't change anything"): V1's 3:2 box, its padding, its 3-line blurb (a later
+     page-wide unclamp had let the line run past the box at 320) */
+  /* the card's title a step under the page's card titles here (2026-11-29, the user's ask: "Internship in San
+     Francisco" read too big against its 12px lines in this small card): 14px, medium */
+  :root:root:root:root body .v4-root :is(#v4-w, main) #built .bc-name {
+    font-size: 0.875rem !important;
+    line-height: 1.3 !important;
+  }
+  :root:root:root:root body .v4-root :is(#v4-w, main) #built .bc-blurb {
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical !important;
+    -webkit-line-clamp: 3 !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Pillars: the eyebrow (2026-11-29) sits 8px over the title at every width, as the other section heads do;
+   v3's head pulls a title up by --v3-s-1 when it follows an eyebrow, which overlapped it on desktop. */
+:root:root:root:root body .v4-root .v4-pillars .v3-head-text > .v3-eyebrow + .v3-title {
+  margin-top: 8px !important;
+}

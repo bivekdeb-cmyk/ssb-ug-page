@@ -7,6 +7,7 @@ import { PlayIcon } from '@phosphor-icons/react';
 import type { admissionVideo } from '@/content/admission';
 import { Lightbox } from '@/sections/learn-by-doing/LearnByDoingSection';
 import '@/sections/learn-by-doing/learn-by-doing.css';
+import { Title } from '@/sections/shared/Title';
 import './admission.css';
 
 /**
@@ -16,22 +17,28 @@ import './admission.css';
  * (the video card's, deck.css `dk-biz-media`); either opens the learn-by-doing lightbox. Phones: the
  * thumbnail over the copy.
  */
-export function AdmissionVideo({ content: c }: { content: typeof admissionVideo }) {
+/** /admission's copy, widened for the UG page's launch video (2026-11-27): `sub` optional, and an `id`
+ *  for the section when the band appears on another page. */
+export type AdmissionVideoContent = Omit<typeof admissionVideo, 'sub'> & { sub?: string };
+
+export function AdmissionVideo({ content: c, id = 'adm-video' }: { content: AdmissionVideoContent; id?: string }) {
   const [open, setOpen] = React.useState(false);
   return (
-    <Section id="adm-video" density="roomy" aria-labelledby="adm-video-title" className="adm-video-sec">
+    <Section id={id} density="roomy" aria-labelledby={`${id}-title`} className="adm-video-sec">
       <Container>
         <div className="adm-video-band" data-brand="ssb" data-theme="dark">
           <div className="adm-video-copy">
             <Heading as="p" size="eyebrow" className="adm-video-k">
               {c.eyebrow}
             </Heading>
-            <Heading as="h2" size="display" id="adm-video-title" className="adm-video-title">
-              {c.title}
+            <Heading as="h2" size="display" id={`${id}-title`} className="adm-video-title">
+              <Title text={c.title} />
             </Heading>
-            <Text size="md" className="adm-video-sub">
-              {c.sub}
-            </Text>
+            {c.sub ? (
+              <Text size="md" className="adm-video-sub">
+                {c.sub}
+              </Text>
+            ) : null}
             <Button
               type="button"
               size="lg"

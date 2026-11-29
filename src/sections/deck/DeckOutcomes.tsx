@@ -30,6 +30,7 @@ export function DeckOutcomes({
   content = deckOutcomes,
   label = 'Placement highlights',
   id = 'placements-showcase',
+  recruitersTitle,
 }: {
   glass?: boolean;
   strip?: boolean;
@@ -40,6 +41,8 @@ export function DeckOutcomes({
   /** the words on the ticker strip */
   label?: string;
   id?: string;
+  /** UG /v2: the recruiter wall's title (default: the main page's, deckOutcomes.recruitersTitle) */
+  recruitersTitle?: string;
 } = {}) {
   const c = content;
   const press: OutcomesContent['press'] = c.press;
@@ -155,14 +158,13 @@ export function DeckOutcomes({
           </div>
         )}
 
-        {recruiters ? <Recruiters /> : null}
+        {recruiters ? <Recruiters title={recruitersTitle} /> : null}
       </Container>
     </Section>
   );
 }
 
-function Recruiters() {
-  const c = deckOutcomes;
+function Recruiters({ title = deckOutcomes.recruitersTitle }: { title?: string } = {}) {
   return (
     <div className="dko-recruiters">
       <PeersTicker
@@ -172,7 +174,7 @@ function Recruiters() {
           ink,
           wordmark: name,
         }))}
-        title={c.recruitersTitle}
+        title={title}
         sub={null}
         label="Companies that have visited SSB"
       />

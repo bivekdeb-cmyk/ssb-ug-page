@@ -1,0 +1,5 @@
+/* Campus life (Campus.tsx). Prefix: v3-camp-. A caption-only card: the caption sits 16px under the photo. */
+
+.v3-camp .v3-card > .v3-meta {
+  margin-top: 0;
+}

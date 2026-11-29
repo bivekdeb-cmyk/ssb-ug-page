@@ -1,0 +1,24 @@
+/* FAQ (Faq.tsx). Prefix: v3-faq-. Rows on hairlines: question left, answer right (stacked on phones). */
+
+.v3-faq-list {
+  margin: 0;
+  border-bottom: 1px solid var(--v3-line);
+}
+.v3-faq-row {
+  display: grid;
+  gap: var(--v3-s-2);
+  padding-block: var(--v3-s-6);
+  border-top: 1px solid var(--v3-line);
+}
+.v3-faq-row > :is(dt, dd) {
+  margin: 0;
+}
+.v3-faq-row > dd {
+  max-width: 60ch;
+}
+@media (width >= 1056px) {
+  .v3-faq-row {
+    grid-template-columns: 5fr 7fr;
+    column-gap: calc(var(--v3-gap) * 3);
+  }
+}

@@ -1,0 +1,120 @@
+/* /v4's careers band: the logo ticker (LogoTicker.tsx). Full bleed: the hairlines run the window's width and
+   the row runs off both edges, no fade (the user's rule: no gradients). The rail clips the track, so the
+   page never widens. --v3-logo-h is the height inkStyle sizes every mark from. */
+.v4lt {
+  --v3-logo-h: 30px;
+  --v4lt-gap: 56px;
+  --v4lt-dur: 36s; /* a row of ~16 marks at ~60px/s: about a third slower than the one row of 31 (~90px/s; the user's ask) */
+  width: 100%;
+  /* the band's own rhythm: the section's 64px over the eyebrow (its padding), 64px under the rail */
+  padding-block: 0 64px;
+}
+@media (width < 672px) {
+  .v4lt {
+    --v3-logo-h: 24px;
+    --v4lt-gap: 40px;
+    --v4lt-dur: 32s;
+    /* mweb.css's 32px step on phones */
+    padding-block: 0 32px;
+  }
+}
+
+.v4lt .v4lt-eyebrow {
+  margin: 0 auto 20px;
+  /* the page's 20px side margin on phones (the rail itself runs edge to edge) */
+  padding-inline: 20px;
+  max-width: 40rem;
+  font-family: var(--v4-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--v4-mint);
+}
+
+.v4lt-rail {
+  overflow: clip;
+  border-block: 1px solid var(--v4-line);
+  padding-block: 28px;
+}
+@media (width < 672px) {
+  .v4lt-rail {
+    padding-block: 24px;
+  }
+}
+
+.v4lt-track {
+  display: flex;
+  width: max-content;
+  animation: v4lt-slide var(--v4lt-dur) linear infinite;
+}
+/* the second row the other way, starting half a loop in so its marks don't sit under the first row's */
+.v4lt-track[data-dir='right'] {
+  margin-top: 24px;
+  animation-direction: reverse;
+  animation-delay: calc(var(--v4lt-dur) / -2);
+}
+@media (width < 672px) {
+  .v4lt-track[data-dir='right'] {
+    margin-top: 16px;
+  }
+}
+.v4lt-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--v4lt-gap);
+  margin: 0;
+  padding: 0 var(--v4lt-gap) 0 0;
+  list-style: none;
+  min-height: 40px;
+}
+.v4lt-item {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.v4lt .v4lt-logo {
+  display: block;
+  width: auto;
+  max-width: none;
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+@keyframes v4lt-slide {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* reduced motion: the set once, wrapped and centred */
+@media (prefers-reduced-motion: reduce) {
+  .v4lt-track {
+    width: auto;
+    animation: none;
+  }
+  .v4lt-group {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 32px;
+    padding-inline: 16px;
+  }
+  .v4lt-group[aria-hidden='true'] {
+    display: none;
+  }
+  .v4lt-track[data-dir='right'] {
+    margin-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) and (width < 672px) {
+  .v4lt-group {
+    row-gap: 24px;
+    padding-inline: 20px;
+  }
+}

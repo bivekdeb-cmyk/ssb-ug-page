@@ -2,9 +2,9 @@
 
 import * as React from 'react';
 
-import { brandMark } from '@/content/brand-marks';
 import { brandTile } from '@/content/brand-tiles';
 import type { ShowcasePerson } from '@/sections/faculty/PeopleShowcase';
+import { useBrandMark, useShowCourses } from './marks-context';
 import './faculty-card.css';
 
 /** The card's design width in px (faculty-card.css sizes it 480 x 320, as the alumni card). */
@@ -41,6 +41,11 @@ export function FacultyCard({
     return () => ro.disconnect();
   }, []);
 
+  const brandMark = useBrandMark();
+  // a page may show names only (/v4): the course and its "by" line drop out, the name leads
+  const title = useShowCourses() ? course : undefined;
+  const mark = p.logo?.src ? brandMark(p.logo.src) : null;
+
   return (
     <article ref={ref} className="fc-card" data-brand="ssb" data-theme="dark">
       <img
@@ -53,19 +58,23 @@ export function FacultyCard({
         fetchPriority={priority ? 'high' : undefined}
       />
       <div className="fc-card__body">
-        <h3 className="fc-card__course">{course ?? p.name}</h3>
-        {course ? <p className="fc-card__by">by {p.name}</p> : null}
+        <h3 className="fc-card__course">{title ?? p.name}</h3>
+        {title ? <p className="fc-card__by">by {p.name}</p> : null}
         <hr className="fc-card__rule" />
         <p className="fc-card__credentials">{credentials}</p>
-        {p.logo?.src && brandMark(p.logo.src) ? (
+        {mark ? (
           // the company as its mark in a box and its name beside it (2026-10-23, the team's ask)
           <span className="fc-card__co">
             {/* data-inset: a mark on a ground (not its own full square) sits a little in from the edge */}
-            <span className="fc-card__mark" data-inset={brandMark(p.logo.src)!.bg ? '' : undefined} style={{ background: brandMark(p.logo.src)!.bg }}>
+            <span
+              className="fc-card__mark"
+              data-inset={mark.bg ? '' : undefined}
+              style={{ background: mark.bg }}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={brandMark(p.logo.src)!.src} alt="" loading="lazy" decoding="async" />
+              <img src={mark.src} alt="" loading="lazy" decoding="async" />
             </span>
-            <span className="fc-card__co-name">{p.logo.name}</span>
+            <span className="fc-card__co-name">{p.logo?.name}</span>
           </span>
         ) : p.logo?.src ? (
           // no mark yet: the wordmark on its brand's tile (2026-10-13)

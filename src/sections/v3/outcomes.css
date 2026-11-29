@@ -1,0 +1,6 @@
+/* Proven outcomes (Outcomes.tsx). Prefix: v3-out-. The bottom line under the row, in full ink. */
+
+.v3-out-bottom {
+  margin-top: var(--v3-head-gap);
+  color: var(--v3-fg);
+}

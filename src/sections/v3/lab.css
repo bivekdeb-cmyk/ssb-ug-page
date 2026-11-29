@@ -1,0 +1,39 @@
+/* Innovation Lab (Lab.tsx). Prefix: v3-lab-. The lab's photo, then the Shark Tank still over the
+   figures; two columns from 1056px (the photo the height of the column beside it). */
+
+.v3-lab-grid {
+  display: grid;
+  gap: var(--v3-s-8);
+}
+.v3-lab-photo,
+.v3-lab-still {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--v3-r-photo);
+  background: var(--v3-bg-2);
+}
+.v3-lab-photo {
+  aspect-ratio: 16 / 10;
+}
+.v3-lab-still {
+  aspect-ratio: 16 / 9;
+}
+.v3-lab-photo img,
+.v3-lab-still img {
+  object-fit: cover;
+}
+.v3-lab-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v3-s-8);
+  min-width: 0;
+}
+@media (width >= 1056px) {
+  .v3-lab-grid {
+    grid-template-columns: 7fr 5fr;
+    column-gap: var(--v3-s-12);
+  }
+  .v3-lab-photo {
+    aspect-ratio: auto; /* stretched to the row: the still and the figures set its height */
+  }
+}

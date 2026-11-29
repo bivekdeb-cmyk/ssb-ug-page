@@ -1,0 +1,62 @@
+/* Admissions (Admissions.tsx). Prefix: v3-adm-. Two columns, the numbered steps, the CTA row. */
+
+.v3-adm-grid {
+  display: grid;
+  gap: var(--v3-block-gap);
+}
+@media (width >= 1056px) {
+  .v3-adm-grid {
+    grid-template-columns: 5fr 7fr;
+    column-gap: calc(var(--v3-gap) * 3);
+  }
+}
+.v3-adm-col > .v3-eyebrow {
+  margin: 0 0 var(--v3-s-4);
+}
+.v3-adm-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v3-adm-item {
+  padding-block: var(--v3-s-4) var(--v3-s-6);
+  border-top: 1px solid var(--v3-line);
+}
+@media (width < 672px) {
+  .v3-adm-item {
+    padding-block: var(--v3-s-3) var(--v3-s-4);
+  }
+}
+.v3-adm-item :is(h4, p) {
+  margin: 0;
+}
+.v3-adm-item .v3-body {
+  margin-top: var(--v3-s-1);
+  max-width: 60ch;
+}
+.v3-adm-step {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--v3-s-3);
+  align-items: baseline;
+}
+.v3-adm-no.v3-adm-no {
+  font-size: 1.5rem; /* 24: the step number, a small figure */
+  color: var(--v3-accent);
+}
+
+/* the actions (#waitlist) */
+.v3-adm-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--v3-s-3) var(--v3-s-4);
+  margin-top: var(--v3-block-gap);
+  scroll-margin-top: calc(var(--v3-nav-h) + var(--v3-s-8));
+}
+@media (width < 672px) {
+  .v3-adm-ctas > :not(.v3-btn--link) {
+    width: 100%;
+  }
+}

@@ -1,0 +1,77 @@
+/* V4 audit pass, sheet a (2026-11-29, the user's ask: "audit web and mweb, fix every unwanted gap and flaw").
+   Loaded after every other V4 sheet. Area: the navbar, the first fold (hero, glance), the vision film, the
+   founders, the outcomes (#built), the careers bento and its logo ticker. */
+
+/* ── the navbar ──────────────────────────────────────────────────────────────────────────────────────── */
+
+/* 672–1279px: the bar padded 16 (navbar.css) while every section's content starts at the 24px gutter, so the
+   logo sat 8px left of the headline under it; the bar takes the page gutter (phones: v4.css already does) */
+@media (width >= 672px) {
+  html body .v4-root .sn .sn-bar {
+    padding-inline: var(--space-gutter);
+  }
+}
+
+/* phones: v4.css's CTA-pair rule (a 2-column, full-width grid) also caught the bar's .sn-actions, whose two
+   buttons are hidden on phones, so the burger sat at the start of a 261px grid, next to the logo, not at the
+   right edge; the bar's actions back to a row that hugs the right */
+@media (width < 672px) {
+  :root:root:root:root:root body .v4-root .sn .sn-bar > .sn-actions {
+    display: flex !important;
+    width: auto !important;
+    margin-left: auto;
+  }
+  /* the open menu: navbar.css pads each link 4px at the sides, so the words sat at 24, off the logo's 20px
+     line above them */
+  :root:root:root:root:root body .v4-root .sn .sn-mlinks a {
+    padding-inline: 0 !important;
+  }
+  /* its action was the only phone CTA at 16px (the user's rule: 40px tall, 13px text, as the hero's) */
+  :root:root:root:root:root body .v4-root .sn .sn-mcta {
+    font-size: 0.8125rem !important;
+  }
+}
+
+/* ── the first fold (hero + glance) ──────────────────────────────────────────────────────────────────── */
+
+/* /v3's root has `min-height: 100vh`: on a phone (or any window taller than the fold) the hero + glance block
+   is shorter than the window, so it grew an empty band under the facts (36px at 390 × 844, more on taller
+   phones) before the vision film */
+html body .v4-root .v4-hero {
+  min-height: 0;
+}
+
+/* tablet and desktop: the fold sat on /v3's 1320px container, every other section (and the navbar's logo)
+   on V1's 1232; at 1440 the headline, the band and the facts started 44px left of the logo and of every
+   section below. The same container as the pillars (v4-a.css), so the band's full-bleed ground (--v3-bleed)
+   follows it. */
+@media (width >= 672px) {
+  html body .v4-root .v4-hero {
+    --v3-max: 1232px;
+  }
+  /* the glance was the only section on 48px (the page's rhythm is 64 from a section's edge to its content):
+     64 under the hero's band and 64 over the vision band's own 64, the 128 every other pair of sections has */
+  :root:root body .v4-root .v4-hero .v3-gl {
+    padding-block: 64px;
+  }
+}
+
+/* ── the founders ────────────────────────────────────────────────────────────────────────────────────── */
+
+/* the row's inset was computed from 100vw, which counts a classic scrollbar: from 1280px up the first card
+   started 7px right of the header (104 against 97 at 1440) and the three cards ran 14px short of the
+   container. 100% (the section's width, without the scrollbar) in its place; % in padding and
+   scroll-padding both resolve against the full-width row. */
+html body .v4-root main .dkf-row {
+  --dkf-inset: calc(max(0px, (100% - var(--size-container-max)) / 2) + var(--space-gutter));
+}
+
+/* ── the outcomes (#built) ───────────────────────────────────────────────────────────────────────────── */
+
+/* tablet and desktop: the row's 8px bottom padding plus the controls' 32 put the arrows 40px under the
+   cards (the founders' sit 32 under theirs); phones keep it as it is (32 there already) */
+@media (width >= 672px) {
+  :root:root:root:root body .v4-root main #built .bc-row {
+    padding-bottom: 0 !important;
+  }
+}

@@ -1,0 +1,90 @@
+/* Footer (Footer.tsx). Prefix: v3-foot-. Compact: brand + actions, address + links, legal. */
+
+.v3-foot {
+  border-top: 1px solid var(--v3-line);
+}
+.v3-foot :is(p, h2, ul, address) {
+  margin: 0;
+}
+.v3-foot-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v3-s-6);
+}
+.v3-foot-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--v3-s-3);
+  color: var(--v3-fg);
+}
+.v3-foot-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--v3-s-3);
+}
+@media (width < 672px) {
+  .v3-foot-ctas {
+    width: 100%;
+  }
+  .v3-foot-ctas > * {
+    width: 100%;
+  }
+}
+
+.v3-foot-mid {
+  display: grid;
+  gap: var(--v3-s-8);
+  margin-top: var(--v3-s-12);
+  padding-top: var(--v3-s-8);
+  border-top: 1px solid var(--v3-line);
+}
+.v3-foot-mid .v3-eyebrow {
+  margin-bottom: var(--v3-s-3);
+}
+.v3-foot-campus address {
+  display: grid;
+  font-style: normal;
+}
+/* the link groups stack, each an inline row of links, so the footer reads as two columns (campus | links),
+   never three */
+.v3-foot-nav {
+  display: grid;
+  gap: var(--v3-s-6);
+}
+.v3-foot-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--v3-s-6);
+  padding: 0;
+  list-style: none;
+}
+.v3-foot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--v3-fg);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--v3-d-fast) linear;
+}
+.v3-foot-link:hover {
+  text-decoration-color: currentColor;
+}
+.v3-foot-link:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+@media (width >= 1056px) {
+  .v3-foot-mid {
+    grid-template-columns: 5fr 7fr;
+    column-gap: calc(var(--v3-gap) * 3);
+  }
+}
+
+.v3-foot-legal {
+  margin-top: var(--v3-s-8);
+}

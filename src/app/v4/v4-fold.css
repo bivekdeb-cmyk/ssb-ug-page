@@ -1,0 +1,482 @@
+/* v4-fold.css: the first fold (/v3's Hero and Glance inside `.v3-root.v4-hero`, src/app/v4/page.tsx).
+   Scoped to .v4-root .v4-hero; loaded after v4.css, so /v3 and / are untouched.
+     1. the two actions: V1's ssx-ui buttons (page.tsx passes them through Hero's `ctas`), drawn as V1's
+        hero draws them (48px, 4px corners, 16px medium, 24px at the sides, 18px icons; 40px / 14px on
+        phones, globals.css), the primary in
+        the off-white v4.css gives the action tokens;
+     2. the pills under the headline: a steadier ground under them so they read over any frame;
+     3. the glance: the three facts only (`proof={false}`) as one strip between two hairlines, three
+        equal cells split by vertical hairlines, a serif figure over a short caption in ink 2; on phones
+        a three-row table (figure | caption), stacked figure over caption below 375px. */
+
+/* ── 0. phones: the film on top, the copy under it (2026-11-29, the user's ask) ──────────────────────────
+   Below 672px the first fold is no longer a full-screen film with words over it: the film (the same video
+   element, 1920 × 1080) sits at 16:9, full width, straight under the nav; under it, on the page's ground,
+   the headline, the pills, the two actions, then the leaders' band and the backers as built. No words over
+   the film, so no scrim. Tablet and desktop are untouched. */
+@media (width < 672px) {
+  html body .v4-root .v4-hero .v3-hero-stage {
+    min-height: 0;
+  }
+  html body .v4-root .v4-hero .v3-hero-media {
+    position: relative;
+    inset: auto;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+  html body .v4-root .v4-hero .v3-hero-scrim {
+    display: none;
+  }
+  /* the film's foot dissolves into the ground (2026-11-29, the user's ask): whole to 55% of its height, then
+     an eased fall to nothing at the foot, no edge; the copy rises 48px onto the dissolved foot, so the
+     headline's first line sits over it (measured at 4.5:1 or more on the film's brightest frames) */
+  html body .v4-root .v4-hero .v3-hero-media {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 55%,
+      rgb(0 0 0 / 0.82) 62%,
+      rgb(0 0 0 / 0.58) 69%,
+      rgb(0 0 0 / 0.36) 76%,
+      rgb(0 0 0 / 0.19) 83%,
+      rgb(0 0 0 / 0.08) 90%,
+      rgb(0 0 0 / 0.02) 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 55%,
+      rgb(0 0 0 / 0.82) 62%,
+      rgb(0 0 0 / 0.58) 69%,
+      rgb(0 0 0 / 0.36) 76%,
+      rgb(0 0 0 / 0.19) 83%,
+      rgb(0 0 0 / 0.08) 90%,
+      rgb(0 0 0 / 0.02) 96%,
+      transparent 100%
+    );
+  }
+  html body .v4-root .v4-hero .v3-hero-in {
+    z-index: 1;
+    /* 48px at 390 and up; at 320, where the film is 180px tall, 40 (the lower 22% of the film either way) */
+    margin-top: max(-48px, -12.3vw);
+    padding-top: 0;
+  }
+  /* the headline smaller against the 12px text under it (the user's asks, 34 → 30 → 26): a step over the
+     section titles' 24 */
+  html body .v4-root .v4-hero .v3-hero-title {
+    font-size: 1.625rem !important;
+    line-height: 1.12 !important;
+  }
+
+  /* the order under the film (the user's ask): the headline, the pills, the leaders' label and marquee, the
+     two actions, then "Backed by" and the backers. The copy, its row and the band give up their boxes
+     (`display: contents`), so their parts sit in the container's one column and `order` places them; the
+     band's hairline and ground (for the full-screen film) go with it. 24px between groups, 16 under the
+     headline, 24 to the glance. */
+  html body .v4-root .v4-hero :is(.v3-hero-row, .v3-hero-copy, .v3-hero-band) {
+    display: contents;
+  }
+  html body .v4-root .v4-hero .v3-hero-band::before,
+  html body .v4-root .v4-hero .v3-hero-band::after {
+    content: none;
+  }
+  html body .v4-root .v4-hero .v3-hero-in {
+    padding-bottom: var(--v3-s-6);
+  }
+  html body .v4-root .v4-hero .v3-hero-title {
+    order: 1;
+  }
+  html body .v4-root .v4-hero .v3-hero-points {
+    order: 2;
+    margin-top: var(--v3-s-4);
+  }
+  html body .v4-root .v4-hero .v3-hero-band-leaders {
+    order: 3;
+    margin-top: var(--v3-s-6);
+  }
+  html body .v4-root .v4-hero .v3-hero-ctas {
+    order: 4;
+    margin-top: var(--v3-s-6);
+  }
+  html body .v4-root .v4-hero .v3-hero-band-group:not(.v3-hero-band-leaders) {
+    order: 5;
+    margin-top: var(--v3-s-6);
+  }
+  html body .v4-root .v4-hero .v3-hero-toggle {
+    order: 6;
+  }
+}
+
+/* ── 0b. tablet and desktop: the copy's side of the film, like a film poster (2026-11-29, the user's ask) ──
+   The headline sits over the moving film. Three quiet layers keep it legible on a bright frame and leave
+   the right half of the film bright and sharp:
+     - a frosted layer under the copy (a 16px backdrop blur), full height over the left 40%, dissolving to
+       nothing by 78% of the width through an eased mask, so it has no edge;
+     - over it, the ground's green-black at 0.48 along the same eased falloff;
+     - the bottom scrim deepened (eased stops, the ground colour) so the lower third and the logo band sit on
+       a calm dark base.
+   Measured on 21 frames of the film (worst pixel under the headline's glyph boxes, after the blur and the
+   three layers): 4.9:1 at 1280, 5.3 at 768, the pills' mint on their glass 9.8+. The top fade for the nav
+   stays /v3's. Phones (< 672px) have no words over the film and no scrim (0 above). */
+@media (width >= 672px) {
+  html body .v4-root .v4-hero .v3-hero-scrim {
+    background:
+      linear-gradient(to bottom, rgb(8 19 13 / 0.55) 0%, rgb(8 19 13 / 0) 18%),
+      linear-gradient(
+        to top,
+        var(--v3-ground) 0%,
+        rgb(8 19 13 / 0.94) 10%,
+        rgb(8 19 13 / 0.86) 20%,
+        rgb(8 19 13 / 0.74) 30%,
+        rgb(8 19 13 / 0.58) 40%,
+        rgb(8 19 13 / 0.4) 50%,
+        rgb(8 19 13 / 0.22) 60%,
+        rgb(8 19 13 / 0.09) 70%,
+        rgb(8 19 13 / 0) 80%
+      ),
+      linear-gradient(
+        to right,
+        rgb(8 19 13 / 0.48) 0%,
+        rgb(8 19 13 / 0.48) 40%,
+        rgb(8 19 13 / 0.43) 46%,
+        rgb(8 19 13 / 0.34) 52%,
+        rgb(8 19 13 / 0.22) 59%,
+        rgb(8 19 13 / 0.1) 66%,
+        rgb(8 19 13 / 0.03) 72%,
+        rgb(8 19 13 / 0) 78%
+      );
+  }
+  /* the frost only behind the copy (2026-11-29, the user's ask: "the blur is too much, the whole video is
+     getting blurred"): 8px, the lower-left only (the left 32% easing out by 52%, the lower half easing in
+     from 40% of the height), the rest of the film sharp; the tint above keeps the words legible */
+  html body .v4-root .v4-hero .v3-hero-scrim::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image:
+      linear-gradient(
+        to right,
+        #000 0%,
+        #000 32%,
+        rgb(0 0 0 / 0.6) 40%,
+        rgb(0 0 0 / 0.2) 47%,
+        transparent 52%
+      ),
+      linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.5) 52%, #000 64%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(
+        to right,
+        #000 0%,
+        #000 32%,
+        rgb(0 0 0 / 0.6) 40%,
+        rgb(0 0 0 / 0.2) 47%,
+        transparent 52%
+      ),
+      linear-gradient(to bottom, transparent 40%, rgb(0 0 0 / 0.5) 52%, #000 64%);
+    mask-composite: intersect;
+    pointer-events: none;
+  }
+}
+
+/* ── 0. the logo band (2026-11-29, the user's ask: the hairline over the film "feels like a glitch"): a strip
+   filled with the page's brand green, window edge to window edge, in place of /v3's 1px rule. Desktop and
+   tablet only; phones unwrap the band (below). ── */
+@media (width >= 672px) {
+  html body .v4-root .v4-hero .v3-hero-band {
+    isolation: isolate;
+  }
+  html body .v4-root .v4-hero .v3-hero-band::after {
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    height: auto;
+    background: var(--v4-forest);
+  }
+  /* a hairline between the leaders and the backers (the user's ask), centred in the columns' gap, the
+     groups' full height */
+  html body .v4-root .v4-hero .v3-hero-band-group:not(.v3-hero-band-leaders) {
+    position: relative;
+  }
+  html body .v4-root .v4-hero .v3-hero-band-group:not(.v3-hero-band-leaders)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--v3-s-16) / -2);
+    width: 1px;
+    background: rgb(237 234 224 / 0.16);
+  }
+}
+
+/* ── 1. the actions ────────────────────────────────────────────────────────────────────────────────── */
+html body .v4-root .v4-hero .v3-hero-ctas {
+  gap: var(--v3-s-4);
+}
+html body .v4-root .v4-hero .v4-cta {
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-family: var(--v4-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+/* /v3's reset gives links `color: inherit` (unlayered, so it beats the Button's utility): the primary's ink
+   set again, the ground on off-white (mint on hover, from the action tokens) */
+html body .v4-root .v4-hero .v4-cta:not(.v4-cta-2) {
+  color: var(--v4-ground);
+}
+html body .v4-root .v4-hero .v4-cta svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+/* the secondary: an off-white outline over the film (V1's hero outline, a step firmer for the moving frame) */
+html body .v4-root .v4-hero .v4-cta-2 {
+  background: transparent;
+  color: var(--v4-ink-1);
+  border-color: rgb(237 234 224 / 0.4);
+}
+html body .v4-root .v4-hero .v4-cta-2:hover {
+  background: rgb(237 234 224 / 0.08);
+  border-color: rgb(237 234 224 / 0.7);
+}
+@media (width < 672px) {
+  /* V1's phone actions: one under the other, full width; globals.css sets every phone button 40px / 14px,
+     as on V1 */
+  html body .v4-root .v4-hero .v3-hero-ctas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--v3-s-3);
+  }
+  html body .v4-root .v4-hero .v4-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── 2. the pills ──────────────────────────────────────────────────────────────────────────────────── */
+/* in the page's mint, as the facts' icons (2026-11-29, the user's ask: "highlight them in the same green"):
+   mint words on a deep-green glass, a mint edge; 9.6:1 on the glass */
+html body .v4-root .v4-hero .v3-hero-point {
+  background: rgb(10 36 22 / 0.72);
+  border-color: rgb(118 196 150 / 0.45);
+  font-weight: 500;
+  color: var(--v4-mint);
+}
+/* phones: two to a row, the three in two rows down to 320 (the user's ask: one per line "not looking good"):
+   11px medium, 28px tall, 10px at the sides, 6px apart. :root ×5 over v4.css's phone 12px. */
+@media (width < 672px) {
+  html body .v4-root .v4-hero .v3-hero-points {
+    gap: 6px;
+  }
+  :root:root:root:root:root body .v4-root .v4-hero .v3-hero-point {
+    height: 28px;
+    padding-inline: 10px;
+    font-size: 0.6875rem !important;
+    line-height: 1 !important;
+  }
+}
+
+/* ── 3. the glance: one strip of three facts ───────────────────────────────────────────────────────── */
+html body .v4-root .v4-hero .v3-gl {
+  padding-block: var(--v3-s-12);
+}
+html body .v4-root .v4-hero .v3-gl-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--v4-line-strong);
+  border-bottom: 1px solid var(--v4-line);
+}
+html body .v4-root .v4-hero .v3-gl-fact {
+  gap: var(--v3-s-3);
+  padding: var(--v3-s-8) var(--v3-s-8) var(--v3-s-8) clamp(1.5rem, 0.5rem + 2vw, 2.5rem);
+  border-top: 0;
+}
+html body .v4-root .v4-hero .v3-gl-fact + .v3-gl-fact {
+  border-left: 1px solid var(--v4-line);
+}
+html body .v4-root .v4-hero .v3-gl-fact:first-child {
+  padding-left: 0;
+}
+html body .v4-root .v4-hero .v3-gl-value {
+  font-family: var(--v4-serif);
+  font-size: var(--v4-t-figure);
+  font-weight: var(--v4-w-display) !important;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--v4-ink-1);
+}
+html body .v4-root .v4-hero .v3-gl-label {
+  max-width: 30ch;
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-body);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v4-ink-2);
+}
+
+/* tablets: the same three cells, a little closer */
+@media (672px <= width < 1056px) {
+  html body .v4-root .v4-hero .v3-gl-fact {
+    padding: var(--v3-s-6) var(--v3-s-4) var(--v3-s-6) var(--v3-s-6);
+  }
+  html body .v4-root .v4-hero .v3-gl-value {
+    font-size: 1.875rem; /* 30: /v3's phone figure; "Only 100 seats" in a third of the row */
+    text-wrap: balance;
+  }
+}
+
+/* phones: a three-row table, the figures in one column (as wide as the widest) and the captions in the
+   next, each row on a hairline */
+@media (width < 672px) {
+  /* 24px from the backers to the facts (the copy's own 24 at its foot) and 24 from the facts to the vision
+     band (with the band's own top padding, v4-a.css) */
+  html body .v4-root .v4-hero .v3-gl {
+    padding-block: 0;
+  }
+  html body .v4-root .v4-hero .v3-gl-row {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: var(--v3-s-4);
+    row-gap: 0;
+  }
+  html body .v4-root .v4-hero .v3-gl-fact {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    gap: 0 var(--v3-s-4); /* a subgrid's own gap replaces its grid's */
+    padding: var(--v3-s-4) 0;
+  }
+  html body .v4-root .v4-hero .v3-gl-fact + .v3-gl-fact {
+    border-left: 0;
+    border-top: 1px solid var(--v4-line);
+  }
+  html body .v4-root .v4-hero .v3-gl-value {
+    font-size: 1.875rem; /* 30: /v3's phone figure */
+  }
+  html body .v4-root .v4-hero .v3-gl-label {
+    max-width: none;
+    font-size: 0.875rem; /* 14: the phone card text */
+    line-height: 1.45;
+  }
+}
+/* narrow phones (320–374): the figure over its caption, still a row per fact */
+@media (width < 375px) {
+  html body .v4-root .v4-hero .v3-gl-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html body .v4-root .v4-hero .v3-gl-fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v3-s-1);
+    padding: var(--v3-s-3) 0 var(--v3-s-4);
+  }
+}
+
+/* no play/pause button on the film (2026-11-29, the user's ask): it loops silently; the CTAs take the
+   room it kept on phones */
+html body .v4-root .v4-hero .v3-hero-toggle {
+  display: none;
+}
+html body .v4-root .v4-hero .v3-hero-ctas {
+  padding-right: 0;
+}
+
+/* four facts (2026-11-29, the user's asks: the hiring partners added, then "four separate card-type
+   boxes"): each fact its own card, the page's forest card with its hairline and 8px corners, 16px apart;
+   no rules across the row. Four across from the tablet up (each at least as wide as its figure, which never
+   wraps; figures 22 → 28px); phones two by two, the figures free to wrap. */
+html body .v4-root .v4-hero .v3-gl-row[data-count='4'] {
+  gap: var(--v3-s-4);
+  border: 0;
+}
+html body .v4-root .v4-hero .v3-gl-row[data-count='4'] > .v3-gl-fact.v3-gl-fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--v3-s-2);
+  padding: var(--v3-s-6);
+  border: 1px solid var(--v4-line);
+  border-radius: var(--v3-r-photo);
+  background: var(--v4-card);
+}
+@media (width >= 672px) {
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] {
+    grid-template-columns: repeat(4, minmax(min-content, 1fr));
+  }
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-value {
+    font-size: clamp(1.125rem, 0.7rem + 0.9vw, 1.375rem); /* 18 → 22 (the user's ask: smaller) */
+    white-space: nowrap;
+  }
+}
+@media (672px <= width < 1056px) {
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] {
+    gap: var(--v3-s-3);
+  }
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] > .v3-gl-fact.v3-gl-fact {
+    padding: var(--v3-s-4);
+  }
+}
+@media (width < 672px) {
+  /* smaller cards, closer (the user's ask): 8px apart, 16px inside, the figure 4px over its caption */
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--v3-s-2);
+  }
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] > .v3-gl-fact.v3-gl-fact {
+    grid-column: auto;
+    gap: var(--v3-s-1);
+    padding: var(--v3-s-4);
+  }
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-value {
+    font-size: 1.125rem; /* 18 */
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+/* each fact's icon (2026-11-29, the user's ask): a mint Phosphor icon over the figure, 24px (20 on phones),
+   12px above it; the captions at the meta size, smaller with the figures */
+html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-bottom: var(--v3-s-3);
+  color: var(--v4-mint);
+}
+html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-label {
+  font-size: var(--v4-t-meta);
+  line-height: 1.45;
+}
+@media (width < 672px) {
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-icon {
+    width: 18px;
+    height: 18px;
+    margin-bottom: var(--v3-s-2);
+  }
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* phones: the page's 20px side margin (2026-11-29, the user's rule; v4.css sets V1's gutter, this /v3's for
+   the first fold); the glance's fact cards keep their 16px inner padding */
+@media (width < 672px) {
+  html body .v4-root .v4-hero {
+    --v3-gutter: 20px;
+  }
+}

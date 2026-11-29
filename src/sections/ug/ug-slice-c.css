@@ -1,0 +1,55 @@
+/* UG slice c: overrides for this slice's sections only. */
+
+/* the venture fund lifted over the other backing cards (2026-11-27, the user's ask: "the colours look
+   faded"): a solid deep brand green, the logo green's edge, the figure in a bright mint and the copy in
+   white (ug-dark.css paints every .dk-photo-card with !important, so this needs the same weight and more) */
+:root:root:root body main .dk-facts > li[data-feature] {
+  background-color: var(--pg-green-24) !important;
+  border-color: #1d925b !important;
+}
+:root:root:root body main .dk-facts > li[data-feature] .dk-fact-figure { color: #8ee6b0 !important; opacity: 1 !important; font-size: clamp(1.75rem, 3vw, 2.5rem) !important; line-height: 1.1 !important; font-weight: 600 !important; }
+:root:root:root body main .dk-facts > li[data-feature] .dk-card-title { color: #fff !important; }
+:root:root:root body main .dk-facts > li[data-feature] .dk-card-text { color: rgb(255 255 255 / 0.85) !important; }
+
+/* the business cards in the row (2026-11-27, the user's ask: the hierarchy): the name, the line in the
+   card's text ink, then the ventures' panel held at the card's foot, so the panels line up across the
+   row; the panel's label the page's eyebrow, the ventures' names over their lines */
+:root:root body main .dk-biz-grid[data-row] > .dk-biz { height: auto; }
+:root:root body main .dk-biz-grid[data-row] .dk-biz-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-3); }
+:root:root body main .dk-biz-grid[data-row] .dk-biz-title { font-size: 1.25rem !important; line-height: 1.3; font-weight: var(--font-weight-semibold) !important; }
+:root:root body main .dk-biz-grid[data-row] .dk-biz-points li { font-size: 14px !important; line-height: 1.45; color: var(--content-secondary) !important; }
+:root:root body main .dk-biz-grid[data-row] .dk-biz-proof--panel { margin-top: auto !important; }
+:root:root body main .dk-biz-grid[data-row] .dk-biz-proof-k { font-size: 11px !important; line-height: 1.4; letter-spacing: 0.08em; }
+:root:root body main .dk-biz-ventures .dk-biz-proof-t { font-size: 14px !important; font-weight: var(--font-weight-semibold) !important; color: var(--ug-ink-1) !important; }
+:root:root body main .dk-biz-venture-line { font-size: 13px !important; color: var(--ug-ink-2) !important; }
+@media (width < 672px) {
+  :root:root body main .dk-biz-grid[data-row] .dk-biz-title { font-size: 17px !important; }
+  :root:root body main .dk-biz-grid[data-row] .dk-biz-points li,
+  :root:root body main .dk-biz-ventures .dk-biz-proof-t { font-size: 13px !important; }
+  :root:root body main .dk-biz-venture-line { font-size: 12px !important; }
+}
+
+/* live projects without the stand-in photos: the cards on the deep green ground, shorter than the
+   photo cards' portrait (the words are all they carry) */
+@media (width >= 672px) {
+  :root:root body main #live-projects[data-photos='off'] .lp-card { aspect-ratio: 4 / 3.4; }
+}
+@media (width < 672px) {
+  :root:root body main #live-projects[data-photos='off'] .lp-phone-row > li { aspect-ratio: 2 / 1; }
+}
+
+/* the global immersion (in the rail's USP 03) and its destinations on the dark page: the chosen one on the card's inner grey with a
+   mint edge (the main page's pale tile left its light text unreadable), as the page's other tabs */
+:root:root body main .dk-usp .dkg .dkg-days { border-color: var(--ug-card-edge); background: var(--ug-card); }
+:root:root body main .dk-usp .dkg .dkg-days li + li { border-top-color: var(--ug-card-edge); }
+:root:root body main .dk-usp .dkg .dkg-day:hover { background: var(--ug-card-in); }
+:root:root body main .dk-usp .dkg .dkg-day[aria-selected='true'] { background: var(--ug-card-in); box-shadow: inset 3px 0 0 var(--pg-mint); }
+:root:root body main .dk-usp .dkg .dkg-day[aria-selected='true'] .dkg-day-n { color: var(--pg-mint); }
+:root:root body main .dk-usp .dkg .dkg-day-text b { color: var(--ug-ink-1, var(--pg-white)); }
+:root:root body main .dk-usp .dkg .dkg-day-text span { color: var(--ug-ink-2, var(--pg-white-a70)); }
+@media (width < 672px) {
+  :root:root body main .dk-usp .dkg .dkg-days { background: none; }
+  :root:root body main .dk-usp .dkg .dkg-day { border-color: var(--ug-card-edge); background: var(--ug-card); }
+  :root:root body main .dk-usp .dkg .dkg-day[aria-selected='true'] { border-color: var(--pg-mint); background: var(--ug-card-in); box-shadow: none; }
+  :root:root body main .dk-usp .dkg .dkg-day[aria-selected='true'] :is(.dkg-day-n, .dkg-day-text b) { color: var(--pg-mint); }
+}

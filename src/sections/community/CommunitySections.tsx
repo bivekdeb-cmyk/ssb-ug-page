@@ -119,8 +119,11 @@ export function FoundingTeamSection() {
 }
 
 /** Deck p15: Super Mentor Sessions: video cards like the Shark Tank's, with the company logo (the video plays in the card). */
-export function SuperMentorsSection() {
-  const c = superMentors;
+/** `head` (/v4, 2026-11-29): another page's eyebrow, title and sub over the same sessions. */
+export function SuperMentorsSection({
+  head,
+}: { head?: { eyebrow: string; title: string; sub?: string } } = {}) {
+  const c = head ? { ...superMentors, ...head } : superMentors;
   return (
     <RowSection
       id="sessions"
@@ -188,7 +191,13 @@ function ClubCard({ club }: { club: (typeof campusLife.clubs)[number] }) {
 }
 
 /** One mosaic tile: the photo with its caption on a glass chip, or a marked placeholder naming it. */
-function CampusTile({ photo, eager }: { photo: { media?: string; alt: string; caption?: string; position?: string }; eager?: boolean }) {
+function CampusTile({
+  photo,
+  eager,
+}: {
+  photo: { media?: string; alt: string; caption?: string; position?: string };
+  eager?: boolean;
+}) {
   if (!photo.media) {
     return (
       <div className="cm-ph" role="img" aria-label={photo.alt}>
@@ -199,7 +208,15 @@ function CampusTile({ photo, eager }: { photo: { media?: string; alt: string; ca
   return (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={photo.media} alt={photo.alt} width={1600} height={1067} loading={eager ? 'eager' : 'lazy'} decoding="async" style={{ objectPosition: photo.position }} />
+      <img
+        src={photo.media}
+        alt={photo.alt}
+        width={1600}
+        height={1067}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        style={{ objectPosition: photo.position }}
+      />
       {photo.caption ? <figcaption className="cm-cap">{photo.caption}</figcaption> : null}
     </>
   );
@@ -210,7 +227,15 @@ function CampusTile({ photo, eager }: { photo: { media?: string; alt: string; ca
  * a segmented control (the people tabs' pill) under the heading, each tab its own five photos in the
  * same mosaic. The scroll moment plays on Campus, the first; the other tabs' photos fade in as chosen.
  */
-function CampusTabs({ labels, active, onSelect }: { labels: string[]; active: number; onSelect: (i: number) => void }) {
+function CampusTabs({
+  labels,
+  active,
+  onSelect,
+}: {
+  labels: string[];
+  active: number;
+  onSelect: (i: number) => void;
+}) {
   const tabs = React.useRef<(HTMLButtonElement | null)[]>([]);
   const [pill, setPill] = React.useState<{ x: number; w: number } | null>(null);
   React.useLayoutEffect(() => {
@@ -221,7 +246,8 @@ function CampusTabs({ labels, active, onSelect }: { labels: string[]; active: nu
     measure();
     const row = tabs.current[0]?.parentElement;
     const t = tabs.current[active];
-    if (row && t) row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    if (row && t)
+      row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
     if (!row) return undefined;
     const ro = new ResizeObserver(measure);
     ro.observe(row);
@@ -239,7 +265,13 @@ function CampusTabs({ labels, active, onSelect }: { labels: string[]; active: nu
     <div className="pt-tabs cm-tabs">
       <div className="pt-switch-wrap">
         <div className="pt-switch" role="tablist" aria-label="Life at SSB" onKeyDown={onKey}>
-          {pill ? <span className="pt-pill" style={{ transform: `translateX(${pill.x}px)`, width: pill.w }} aria-hidden="true" /> : null}
+          {pill ? (
+            <span
+              className="pt-pill"
+              style={{ transform: `translateX(${pill.x}px)`, width: pill.w }}
+              aria-hidden="true"
+            />
+          ) : null}
           {labels.map((l, i) => (
             <button
               key={l}
@@ -264,14 +296,20 @@ function CampusTabs({ labels, active, onSelect }: { labels: string[]; active: nu
   );
 }
 
-export function CampusLifeSection() {
+/** `clubs={false}` (the UG page, 2026-11-27): no student clubs row under the mosaic (its Clubs tab
+ *  shows them already). */
+/** `head` (/v2, 2026-11-27): another page's eyebrow, title and sub over the same campus. */
+export function CampusLifeSection({
+  clubs = true,
+  head,
+}: { clubs?: boolean; head?: { eyebrow: string; title: string; sub: string } } = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const [tab, setTab] = React.useState(0);
   // The Innovation Lab's moment (the team's ask, 2026-10-07): on desktop the cohort arrives
   // full-bleed and pulls back into the middle of a mosaic of the campus; elsewhere the tiles wipe
   // open. The follow buttons float on the cohort in glass, coming up with the heading.
   useLabMotion(ref);
-  const c = campusLife;
+  const c = head ? { ...campusLife, ...head } : campusLife;
   const labels = ['Campus', ...c.galleries.map((g) => g.label)];
   const gallery = tab === 0 ? null : c.galleries[tab - 1];
   return (
@@ -297,18 +335,37 @@ export function CampusLifeSection() {
 
               {/* the tiles stay put (the scroll moment holds them); only their photos change, keyed so a
                   new tab's fade in */}
-              <div data-lab-mosaic className="lab-mosaic" id="cm-panel" role="tabpanel" aria-labelledby={`cm-tab-${tab}`} data-gallery={gallery ? '' : undefined}>
+              <div
+                data-lab-mosaic
+                className="lab-mosaic"
+                id="cm-panel"
+                role="tabpanel"
+                aria-labelledby={`cm-tab-${tab}`}
+                data-gallery={gallery ? '' : undefined}
+              >
                 <div data-lab-slot className="lab-slot cm-slot">
                   <figure data-lab-hero className="lab-tile lab-hero">
                     <CampusTile key={tab} photo={gallery ? gallery.feature : c.feature} eager={!!gallery} />
                   </figure>
                   {/* follow campus life: the two accounts as glass buttons on the photo (Campus only) */}
-                  <div data-lab-overlay className="cm-social" role="group" aria-labelledby="campus-follow" hidden={!!gallery}>
+                  <div
+                    data-lab-overlay
+                    className="cm-social"
+                    role="group"
+                    aria-labelledby="campus-follow"
+                    hidden={!!gallery}
+                  >
                     <p id="campus-follow" className="cm-social__label">
                       Follow us on
                     </p>
                     {c.follow.map((f) => (
-                      <a key={f.handle} className="cm-glass" href={f.href} target="_blank" rel="noopener noreferrer">
+                      <a
+                        key={f.handle}
+                        className="cm-glass"
+                        href={f.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <InstagramGlyph />
                         <span>{f.handle}</span>
                         <span className="cm-glass__note">{f.note}</span>
@@ -329,30 +386,32 @@ export function CampusLifeSection() {
 
       {/* The student clubs, as the Innovation Lab's startups: a subheading, then the row (the lab's
           CSS runs it on from the section above, `section.lab + section`). */}
-      <RowSection
-        id="clubs"
-        title={c.clubsTurn.text}
-        heading={
-          // a subheading within campus life, as the lab's startups (h3, a step smaller)
-          <Heading
-            as="h3"
-            size="1"
-            id="clubs-title"
-            data-enter="headline"
-            className="lab-sub max-w-(--size-measure-max) [text-wrap:balance]"
-          >
-            <Accent text={c.clubsTurn.text} word={c.clubsTurn.accent} />
-          </Heading>
-        }
-        itemName="club"
-        cardWidth="38rem"
-        // no arrows or dots (2026-10-13, the team's ask): the two clubs fit side by side on desktop
-        nav={false}
-      >
-        {c.clubs.map((club) => (
-          <ClubCard key={club.name} club={club} />
-        ))}
-      </RowSection>
+      {clubs ? (
+        <RowSection
+          id="clubs"
+          title={c.clubsTurn.text}
+          heading={
+            // a subheading within campus life, as the lab's startups (h3, a step smaller)
+            <Heading
+              as="h3"
+              size="1"
+              id="clubs-title"
+              data-enter="headline"
+              className="lab-sub max-w-(--size-measure-max) [text-wrap:balance]"
+            >
+              <Accent text={c.clubsTurn.text} word={c.clubsTurn.accent} />
+            </Heading>
+          }
+          itemName="club"
+          cardWidth="38rem"
+          // no arrows or dots (2026-10-13, the team's ask): the two clubs fit side by side on desktop
+          nav={false}
+        >
+          {c.clubs.map((club) => (
+            <ClubCard key={club.name} club={club} />
+          ))}
+        </RowSection>
+      ) : null}
     </>
   );
 }

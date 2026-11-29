@@ -45,6 +45,8 @@ export function BuiltCards({
   heading,
   hideSector = false,
   phoneRows = 1,
+  statOnPhoto = true,
+  statInBody = false,
 }: {
   content?: BuiltContent;
   variant?: 'deck';
@@ -56,6 +58,12 @@ export function BuiltCards({
   hideSector?: boolean;
   /** Rows on a phone (2026-11-11, the user's ask: the student startups in two, smaller and wider). */
   phoneRows?: 1 | 2;
+  /** false (UG, 2026-11-27, the user's ask: no words on the photos): no figure over the photo's foot; the
+      card's copy carries the figure in its own words */
+  statOnPhoto?: boolean;
+  /** UG /v2 (2026-11-27): the deck card's figure in its copy, in mint over its label, between who built
+      it and the line (with `statOnPhoto={false}`, so the photo carries no words) */
+  statInBody?: boolean;
 } = {}) {
   const c = content;
   const sectionRef = React.useRef<HTMLElement>(null);
@@ -95,7 +103,7 @@ export function BuiltCards({
       <ul ref={rowRef} className="bc-row" aria-label={c.label}>
         {c.companies.map((co, i) => (
           <li key={co.company}>
-            <Card co={co} i={i} deck={variant === 'deck'} hideSector={hideSector} />
+            <Card co={co} i={i} deck={variant === 'deck'} hideSector={hideSector} statOnPhoto={statOnPhoto} statInBody={statInBody} />
           </li>
         ))}
       </ul>
@@ -106,7 +114,21 @@ export function BuiltCards({
   );
 }
 
-function Card({ co, i, deck, hideSector = false }: { co: BuiltCard; i: number; deck: boolean; hideSector?: boolean }) {
+function Card({
+  co,
+  i,
+  deck,
+  hideSector = false,
+  statOnPhoto = true,
+  statInBody = false,
+}: {
+  co: BuiltCard;
+  i: number;
+  deck: boolean;
+  hideSector?: boolean;
+  statOnPhoto?: boolean;
+  statInBody?: boolean;
+}) {
   // (2026-10-27, the user's ask) the companies' own photos for now, until the founders' portraits come
   const photo = co.banner ? (
     // eslint-disable-next-line @next/next/no-img-element -- its width set, its height from the file's ratio
@@ -156,8 +178,8 @@ function Card({ co, i, deck, hideSector = false }: { co: BuiltCard; i: number; d
           }
         >
           {photo}
-          {met ? <span className="bc-media-shade" aria-hidden="true" /> : null}
-          {met}
+          {met && statOnPhoto ? <span className="bc-media-shade" aria-hidden="true" /> : null}
+          {statOnPhoto ? met : null}
         </div>
       ) : (
         photo
@@ -177,6 +199,7 @@ function Card({ co, i, deck, hideSector = false }: { co: BuiltCard; i: number; d
           </h3>
           <p className="bc-by">{co.by}</p>
         </div>
+        {deck && statInBody ? met : null}
         <hr className="bc-rule" />
         <p className="bc-blurb" data-part="description">
           {co.blurb}

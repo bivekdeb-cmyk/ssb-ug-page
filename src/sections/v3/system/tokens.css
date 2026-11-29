@@ -1,0 +1,339 @@
+/* ── /v3 tokens: one dark ground, two forest panels ────────────────────────────────────────────────
+   Declared on .v3-root (the /v3 layout's wrapper, an ancestor of main[data-page='v3'] and the footer).
+   Two layers:
+     1. Palette (fixed): --v3-ground, --v3-forest ... Use them only to define a tone.
+     2. Tone (semantic, what sections use): --v3-bg, --v3-fg, --v3-fg-2 ... set by [data-v3-tone].
+   The page is one green-black ground; only Careers and Admissions sit on forest. Every text pair is
+   >= 4.5:1 (WCAG AA) on every ground, measured. */
+
+.v3-root {
+  /* ── palette ── */
+  --v3-ground: #08130d; /* the page: a green-black */
+  --v3-ground-2: #0d1b13; /* a lifted green-black (media placeholders) */
+  --v3-forest: #0a2416; /* the forest panel */
+  --v3-forest-2: #0e3320; /* one step up, for tiles on forest */
+  --v3-text: #edeae0; /* off-white: 15.7:1 on ground, 11.5:1 on forest-2 */
+  --v3-text-2: #b3b8ac; /* muted: 9.4:1 on ground, 6.9:1 on forest-2 */
+  --v3-text-3: #98a196; /* muted-2 (meta): 7.1:1 on ground, 5.2:1 on forest-2 */
+  --v3-mint: #8ee6b0; /* eyebrows, small accents, focus (12.7:1 on ground) */
+  --v3-brand: #1d925b; /* the logo green: marks only */
+
+  /* ── gradients (soft brand-green washes only) ── */
+  --v3-grad-forest:
+    radial-gradient(110% 90% at 85% 0%, rgb(14 51 32 / 0.9) 0%, transparent 60%),
+    linear-gradient(to bottom, var(--v3-forest) 0%, #08190f 100%);
+  --v3-grad-scrim: linear-gradient(
+    to top,
+    rgb(8 19 13 / 0.92) 0%,
+    rgb(8 19 13 / 0.6) 40%,
+    rgb(8 19 13 / 0) 72%
+  );
+
+  /* ── type families ── */
+  --v3-f-serif: var(--v3-serif, 'Source Serif 4'), Georgia, 'Times New Roman', serif;
+  --v3-f-sans:
+    var(--v3-sans, 'Schibsted Grotesk'), var(--ssx-font-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Arial, sans-serif;
+  --v3-f-mono: var(--ssx-font-mono), SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ── the six roles' sizes (phone 390 → desktop 1312, fluid between) ── */
+  --v3-t-display: clamp(2.125rem, 1.543rem + 2.386vw, 3.5rem); /* 34 → 56 */
+  --v3-t-title: clamp(1.75rem, 1.327rem + 1.735vw, 2.75rem); /* 28 → 44 */
+  --v3-t-subtitle: clamp(1.5rem, 1.289rem + 0.868vw, 2rem); /* 24 → 32 (chapter h3) */
+  --v3-t-lead: clamp(1rem, 0.947rem + 0.217vw, 1.125rem); /* 16 → 18 */
+  --v3-t-card: clamp(1.0625rem, 1.036rem + 0.108vw, 1.125rem); /* 17 → 18 */
+  --v3-t-body: 0.9375rem; /* 15 */
+  --v3-t-figure: clamp(2.25rem, 1.933rem + 1.302vw, 3rem); /* 36 → 48 */
+  --v3-t-meta: 0.8125rem; /* 13 */
+  --v3-t-eyebrow: 0.75rem; /* 12, the floor */
+  /* deprecated sizes (old sections' v3-t-* classes) */
+  --v3-t-hero: var(--v3-t-display);
+  --v3-t-h2: var(--v3-t-title);
+  --v3-t-h3: var(--v3-t-subtitle);
+  --v3-t-figure-sm: clamp(1.5rem, 1.3rem + 0.7vw, 2rem);
+  --v3-t-small: 0.875rem;
+  --v3-t-label: 0.75rem;
+
+  /* ── layout ── */
+  --v3-max: 1320px;
+  --v3-gutter: 24px;
+  --v3-gap: 24px; /* grid and carousel gap */
+  --v3-section-pad: clamp(4rem, 3.154rem + 3.471vw, 6rem); /* 64 → 96 */
+  --v3-section-pad-compact: clamp(3rem, 2.577rem + 1.735vw, 4rem); /* 48 → 64 */
+  --v3-head-gap: clamp(2rem, 1.788rem + 0.868vw, 2.5rem); /* header → content: 32 → 40 */
+  --v3-block-gap: clamp(3rem, 2.577rem + 1.735vw, 4rem); /* between blocks in a section: 48 → 64 */
+  --v3-head-max: 720px;
+  /* the window's width without the scrollbar (V3Boot writes it) and the container edge → window edge */
+  --v3-vw: 100vw;
+  --v3-bleed: max(var(--v3-gutter), calc((var(--v3-vw) - var(--v3-max)) / 2));
+  --v3-nav-h: 64px;
+  /* serif weights (Source Serif 4 is variable): the display and figures, then titles and subtitles. Raised
+     from 300 / 350, which read thin on the dark ground. */
+  --v3-w-serif-lg: 400;
+  --v3-w-serif: 440;
+
+  /* spacing steps (px) */
+  --v3-s-1: 4px;
+  --v3-s-2: 8px;
+  --v3-s-3: 12px;
+  --v3-s-4: 16px;
+  --v3-s-6: 24px;
+  --v3-s-8: 32px;
+  --v3-s-12: 48px;
+  --v3-s-16: 64px;
+  --v3-s-24: 96px;
+
+  /* ── shape ── */
+  --v3-r-photo: 8px; /* cards, media */
+  --v3-r-panel: 16px; /* the forest panel */
+  --v3-r-pill: 999px;
+
+  /* ── motion ── */
+  --v3-ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --v3-ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --v3-d-fast: 0.15s;
+  --v3-d-base: 0.5s;
+
+  /* ── layers ── */
+  --v3-z-nav: 50;
+
+  /* deprecated (old sections; remove when unused) */
+  --v3-ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --v3-d-slow: 1.1s;
+  --v3-grad-panel: linear-gradient(to bottom, rgb(237 234 224 / 0.04), rgb(237 234 224 / 0.01));
+  --v3-grad: none;
+}
+@media (width < 672px) {
+  .v3-root {
+    --v3-gutter: 16px;
+    --v3-gap: 16px;
+  }
+}
+@media (width >= 1056px) {
+  .v3-root {
+    --v3-nav-h: 72px;
+  }
+}
+
+/* ── tones ──────────────────────────────────────────────────────────────────────────────────────
+   ground (default; `paper` and `paper-2` are its old names) · forest. Any element may carry one. */
+.v3-root,
+.v3-root [data-v3-tone] {
+  --v3-bg: var(--v3-ground);
+  --v3-bg-2: var(--v3-ground-2);
+  --v3-fg: var(--v3-text);
+  --v3-fg-2: var(--v3-text-2);
+  --v3-fg-3: var(--v3-text-3);
+  --v3-line: rgb(237 234 224 / 0.12);
+  --v3-line-strong: rgb(237 234 224 / 0.28);
+  --v3-accent: var(--v3-mint);
+  --v3-mark: var(--v3-brand);
+  --v3-btn-bg: var(--v3-text);
+  --v3-btn-fg: var(--v3-ground);
+  --v3-btn-hover: var(--v3-mint);
+  --v3-btn-hover-fg: var(--v3-ground);
+  color: var(--v3-fg);
+}
+.v3-root {
+  background-color: var(--v3-ground);
+  overflow-x: clip; /* a safety net: nothing widens the page (clip, not hidden: sticky still works) */
+}
+.v3-root[data-v3-tone='forest'],
+.v3-root [data-v3-tone='forest'] {
+  --v3-bg: var(--v3-forest);
+  --v3-bg-2: var(--v3-forest-2);
+  --v3-line: rgb(237 234 224 / 0.14);
+  --v3-line-strong: rgb(237 234 224 / 0.32);
+  --v3-mark: var(--v3-mint);
+  --v3-btn-fg: var(--v3-forest);
+  --v3-btn-hover-fg: var(--v3-forest);
+  --v3-grad: var(--v3-grad-forest);
+  background-color: var(--v3-forest);
+  background-image: var(--v3-grad-forest);
+}
+
+/* the canvas behind the page (overscroll); the root layout pins html to the dark theme */
+html:has(.v3-root) {
+  background-color: #08130d;
+  color-scheme: dark;
+}
+body:has(.v3-root) {
+  background: transparent;
+  transition: none;
+}
+
+/* ── the six roles (+ Meta and the chapter subtitle). Use these, nothing else. ───────────────── */
+.v3-display,
+.v3-title,
+.v3-subtitle,
+.v3-figure {
+  font-family: var(--v3-f-serif);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-style: normal;
+  color: var(--v3-fg);
+  text-wrap: balance;
+}
+.v3-display {
+  font-size: var(--v3-t-display);
+  font-weight: var(--v3-w-serif-lg);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.v3-title {
+  font-size: var(--v3-t-title);
+  font-weight: var(--v3-w-serif);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+.v3-subtitle {
+  font-size: var(--v3-t-subtitle);
+  font-weight: var(--v3-w-serif);
+  line-height: 1.15;
+  letter-spacing: -0.008em;
+}
+.v3-figure {
+  font-size: var(--v3-t-figure);
+  font-weight: var(--v3-w-serif-lg);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums;
+  text-wrap: nowrap;
+}
+.v3-eyebrow {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-eyebrow);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v3-accent);
+}
+.v3-lead {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-lead);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v3-fg-2);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.v3-card-title {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-card);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
+  color: var(--v3-fg);
+  text-wrap: pretty;
+}
+.v3-body {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-body);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--v3-fg-2);
+  text-wrap: pretty;
+}
+.v3-meta {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-meta);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--v3-fg-3);
+}
+
+/* ── deprecated type classes (old sections; remove when unused) ─────────────────────────────── */
+.v3-t-hero,
+.v3-t-h2,
+.v3-t-h3,
+.v3-t-figure {
+  font-family: var(--v3-f-serif);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+}
+.v3-t-hero {
+  font-size: var(--v3-t-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: var(--v3-w-serif-lg);
+}
+.v3-t-h2 {
+  font-size: var(--v3-t-title);
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  font-weight: var(--v3-w-serif);
+}
+.v3-t-h3 {
+  font-size: var(--v3-t-subtitle);
+  line-height: 1.15;
+  font-weight: var(--v3-w-serif);
+}
+.v3-t-figure {
+  font-size: var(--v3-t-figure);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: var(--v3-w-serif-lg);
+}
+.v3-t-lead {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-lead);
+  line-height: 1.5;
+}
+.v3-t-body {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-body);
+  line-height: 1.55;
+}
+.v3-t-small {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-small);
+  line-height: 1.5;
+}
+.v3-t-label {
+  font-family: var(--v3-f-sans);
+  font-size: var(--v3-t-label);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.v3-italic {
+  font-family: var(--v3-f-serif);
+  font-style: normal;
+  font-weight: var(--v3-w-serif);
+}
+.v3-muted {
+  color: var(--v3-fg-2);
+}
+.v3-accent {
+  color: var(--v3-accent);
+}
+.v3-measure {
+  max-width: 34rem;
+}
+
+/* ── layout helpers ─────────────────────────────────────────────────────────────────────────── */
+.v3-container {
+  width: 100%;
+  max-width: calc(var(--v3-max) + 2 * var(--v3-gutter));
+  margin-inline: auto;
+  padding-inline: var(--v3-gutter);
+}
+.v3-rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--v3-line);
+}
+.v3-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}

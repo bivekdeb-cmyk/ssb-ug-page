@@ -1,0 +1,38 @@
+/* UG slice d: overrides for this slice's sections only. */
+
+/* the Innovation Lab with no photos: mweb.css gives .lab-head 24px under it (for the mosaic, !important);
+   none here, the startups' subheading takes the page's 48px step from its own section's top */
+html body main .lab[data-photos='none'] .lab-head { margin-bottom: 0 !important; }
+
+/* phones: the admissions lede on the page's subtext step (13px), as every section's sub */
+@media (width < 672px) {
+  html body main .ad4 .ad4-lede { font-size: 13px !important; line-height: 1.5 !important; }
+}
+
+/* admissions on the green band: the steps' 12px numbers sit on the lighter green card, where the brand
+   mint (#7bc99a) reads only ~3.7:1; the soft mint clears 4.5:1 */
+html body main .tn-green .ad4-steps > li > span { color: var(--pg-mint-soft) !important; }
+
+/* ── admissions on the green band, in the careers band's system (2026-11-27, the user's ask: "the colour
+   contrast isn't the same"): the cards one light glass on the green (white 6%, a white 14% hairline)
+   instead of a solid lighter green; titles white, lines a soft white, numbers and ticks a bright mint,
+   hairlines white 14%; the primary action white with the deep brand green, so it stands off the green
+   ground (the brand-green button on the green ground was under 3:1) ── */
+:root:root:root body main .tn-green .ad4 .ad4-card {
+  border: 1px solid rgb(255 255 255 / 0.14) !important;
+  background: rgb(255 255 255 / 0.06) !important;
+  box-shadow: none !important;
+}
+:root:root:root body main .tn-green .ad4 :is(.ad4-card h3, .ad4-card-h, .ad4-steps b, .ad4-item b, .ad4-elig b) { color: #fff !important; }
+:root:root:root body main .tn-green .ad4 :is(.ad4-steps small, .ad4-item small, .ad4-elig small, .ad4-lede, .ad4-fast) { color: rgb(236 246 240 / 0.8) !important; }
+:root:root:root body main .tn-green .ad4 .ad4-steps > li > span { color: #8ee6b0 !important; }
+:root:root:root body main .tn-green .ad4 :is(.ad4-steps > li, .ad4-dlg-list > li, .ad4-card-h) { border-color: rgb(255 255 255 / 0.14) !important; }
+:root:root:root body main .tn-green .ad4 :is(.ad4-dlg-list li::before, .ad4-elig-list li::before) { background: #8ee6b0 !important; }
+:root:root:root body main .tn-green .ad4 .ad4-ctas [data-slot='button'] {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: var(--pg-green-14) !important;
+}
+:root:root:root body main .tn-green .ad4 .ad4-ctas [data-slot='button']:hover { background: rgb(255 255 255 / 0.9) !important; }
+:root:root:root body main .tn-green .ad4 .ad4-ctas [data-slot='button'] svg { color: var(--pg-green-14) !important; }
+:root:root:root body main .tn-green .ad4 .ad4-link { color: #fff !important; text-decoration-color: rgb(255 255 255 / 0.5) !important; }

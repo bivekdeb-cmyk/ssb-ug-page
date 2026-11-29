@@ -1,0 +1,557 @@
+/* CareersBento (/v4's careers band, on the forest Tone): prefix v4cb-. Scoped to .v4-root so nothing
+   reaches / or /v3. V4's tokens (v4.css): cards --v4-forest-card on the forest band, hairlines --v4-line,
+   8px corners, the serif at 400 for the figures, Plus Jakarta at 600 at most. Flat colour
+   only: no gradients, no shadows, nothing behind hover. */
+
+html body .v4-root main .v4cb {
+  --v4cb-gap: 16px;
+  --v4cb-pad: 32px;
+  --v4cb-head-gap: 40px;
+}
+
+/* ── the header: as V4's other headers (v4-a.css: eyebrow 16px over the title, content 40px under) ── */
+html body .v4-root main .v4cb .v4cb-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+}
+html body .v4-root main .v4cb .v4cb-head > p:first-child {
+  margin: 0 0 16px !important;
+  color: var(--v4-mint) !important;
+}
+html body .v4-root main .v4cb .v4cb-head > h2 {
+  margin: 0 !important;
+}
+
+/* ── the grid: 12 columns at desktop ────────────────────────────────────────────────────────────── */
+html body .v4-root main .v4cb .v4cb-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--v4cb-gap);
+  margin-top: var(--v4cb-head-gap);
+}
+html body .v4-root main .v4cb .v4cb-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--v4-line);
+  border-radius: 8px;
+  background: var(--v4-forest-card);
+  box-shadow: none;
+  color: var(--v4-ink-1);
+}
+html body .v4-root main .v4cb .v4cb-wide {
+  grid-column: 1 / span 8;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 360px;
+}
+html body .v4-root main .v4cb .v4cb-fig[data-i='0'] {
+  grid-column: 1 / span 4;
+  grid-row: 2;
+}
+html body .v4-root main .v4cb .v4cb-fig[data-i='1'] {
+  grid-column: 5 / span 4;
+  grid-row: 2;
+}
+/* the tall card takes the grid's rows (subgrid): its photo is as tall as the wide card, its copy starts on
+   the figure cards' line, so the tags and figures of row 2 share one line across all three */
+html body .v4-root main .v4cb .v4cb-tall {
+  grid-column: 9 / span 4;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ── photos: they fill their box, bleeding to the card's edge ───────────────────────────────────────── */
+html body .v4-root main .v4cb .v4cb-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--v4-forest-card-in);
+}
+html body .v4-root main .v4cb .v4cb-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 0;
+}
+html body .v4-root main .v4cb .v4cb-tall-photo {
+  min-height: 240px;
+}
+
+/* ── the wide card: text at the left, the photo at the right ────────────────────────────────────────── */
+html body .v4-root main .v4cb .v4cb-wide-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: var(--v4cb-pad);
+}
+html body .v4-root main .v4cb .v4cb-src {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0;
+}
+html body .v4-root main .v4cb .v4cb-src-t {
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-meta);
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--v4-ink-2);
+}
+/* the founding cohort's three outcomes (2026-11-29, the user's ask: SSB's stats, not a news headline): a
+   stacked list, each a serif figure beside its line, hairlines between, filling the copy column's height */
+html body .v4-root main .v4cb .v4cb-stats {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: flex-end;
+  width: 100%;
+  margin: 24px 0 0;
+}
+html body .v4-root main .v4cb .v4cb-stat {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(237 234 224 / 0.14);
+}
+html body .v4-root main .v4cb .v4cb-stat:last-child {
+  padding-bottom: 0;
+}
+html body .v4-root main .v4cb .v4cb-stat-v {
+  margin: 0;
+  font-family: var(--v4-serif);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-size: min(var(--v4-t-figure), 2.5rem);
+  line-height: 1;
+  font-weight: var(--v4-w-display);
+  letter-spacing: -0.015em;
+  color: var(--v4-ink-1);
+  white-space: nowrap;
+}
+html body .v4-root main .v4cb .v4cb-stat-l {
+  margin: 0;
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-body);
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--v4-ink-2);
+}
+
+/* ── tags, figures and their lines ─────────────────────────────────────────────────────────────────── */
+html body .v4-root main .v4cb .v4cb-tag {
+  margin: 0;
+  font-family: var(--v4-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v4-mint);
+}
+/* the wide card's padding all round, so every tag in the grid sits the same distance from its card's top */
+html body .v4-root main .v4cb :is(.v4cb-fig, .v4cb-tall-copy) {
+  padding: var(--v4cb-pad);
+}
+html body .v4-root main .v4cb .v4cb-figure {
+  margin: 36px 0 0;
+  font-family: var(--v4-serif);
+  font-optical-sizing: auto;
+  font-synthesis: none;
+  font-size: var(--v4-t-figure);
+  line-height: 1.05;
+  font-weight: var(--v4-w-display);
+  letter-spacing: -0.015em;
+  color: var(--v4-ink-1);
+  white-space: nowrap;
+}
+html body .v4-root main .v4cb .v4cb-label {
+  margin: 12px 0 0;
+  max-width: 34ch;
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-body);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--v4-ink-2);
+}
+
+/* ── tablets: two columns, the wide card across both; the figures stacked beside the tall card ──── */
+@media (672px <= width < 1056px) {
+  html body .v4-root main .v4cb .v4cb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body .v4-root main .v4cb .v4cb-wide {
+    grid-column: 1 / -1;
+    min-height: 340px;
+  }
+  html body .v4-root main .v4cb .v4cb-fig[data-i='0'] {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  html body .v4-root main .v4cb .v4cb-fig[data-i='1'] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  html body .v4-root main .v4cb .v4cb-tall {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+}
+
+/* phones: a bento of their own, at the end of this sheet */
+
+/* ── the reference's dissolve (2026-11-29, the user's asks: "the same blur fade", then "it doesn't feel like
+   dissolving"): each photo melts into its card along one long, eased fade (eight steps, not a straight ramp,
+   so there is no visible band), the photo reaching well under the card's text so the melt has room. One
+   layer: the blurred copy under it read as a dark band, so it stands down. Wide card: the photo fills the
+   right 62% of the card, dissolving leftward over its first half; tall card: the photo dissolves into the
+   card at its foot; phones: see the phone bento at the end. The user asked for this fade by
+   name: the page's one exception to "no gradients". */
+html body .v4-root main .v4cb .v4cb-photo {
+  background: transparent;
+}
+html body .v4-root main .v4cb .v4cb-photo img.v4cb-blur {
+  display: none;
+}
+html body .v4-root main .v4cb {
+  --v4cb-fade-x: linear-gradient(
+    to right,
+    transparent 0%,
+    rgb(0 0 0 / 0.04) 8%,
+    rgb(0 0 0 / 0.14) 16%,
+    rgb(0 0 0 / 0.3) 24%,
+    rgb(0 0 0 / 0.52) 32%,
+    rgb(0 0 0 / 0.74) 40%,
+    rgb(0 0 0 / 0.9) 48%,
+    #000 58%
+  );
+  --v4cb-fade-y: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 52%,
+    rgb(0 0 0 / 0.9) 60%,
+    rgb(0 0 0 / 0.72) 68%,
+    rgb(0 0 0 / 0.5) 76%,
+    rgb(0 0 0 / 0.28) 84%,
+    rgb(0 0 0 / 0.1) 92%,
+    transparent 100%
+  );
+}
+@media (width >= 672px) {
+  /* the wide card: the copy column on top, the photo filling the card's right 62% behind it */
+  html body .v4-root main .v4cb .v4cb-wide {
+    display: block;
+    min-height: 0;
+  }
+  html body .v4-root main .v4cb .v4cb-wide-copy {
+    position: relative;
+    z-index: 1;
+    width: 54%;
+  }
+  html body .v4-root main .v4cb .v4cb-wide-photo {
+    position: absolute;
+    inset: 0 0 0 38%;
+    margin: 0;
+  }
+  html body .v4-root main .v4cb .v4cb-wide-photo img.v4cb-sharp {
+    -webkit-mask-image: var(--v4cb-fade-x);
+    mask-image: var(--v4cb-fade-x);
+  }
+}
+html body .v4-root main .v4cb .v4cb-tall-photo img.v4cb-sharp {
+  -webkit-mask-image: var(--v4cb-fade-y);
+  mask-image: var(--v4cb-fade-y);
+}
+
+/* ── the cards sized to what they hold (2026-11-29, the user's ask: "no unwanted space, smaller type, proper
+   gaps"): figures 36px (the stats 32), 20px from tag to figure, 8px to the line, 28px inside every card;
+   the wide card as tall as its stats, the tall card's photo matching it. The padding is the page's card rule
+   (2026-11-29): the words 20px in from 672px up, 16 on phones (the phone bento below); the photos keep their
+   dissolve to the card's edge */
+html body .v4-root main .v4cb {
+  --v4cb-pad: 20px;
+}
+html body .v4-root main .v4cb .v4cb-figure {
+  margin-top: 20px;
+  font-size: 2.25rem;
+}
+html body .v4-root main .v4cb .v4cb-label {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+html body .v4-root main .v4cb .v4cb-stats {
+  margin-top: 16px;
+}
+html body .v4-root main .v4cb .v4cb-stat {
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  padding: 14px 0;
+}
+html body .v4-root main .v4cb .v4cb-stat-v {
+  font-size: 2rem;
+}
+html body .v4-root main .v4cb .v4cb-stat-l {
+  font-size: 0.875rem;
+}
+html body .v4-root main .v4cb .v4cb-src-t {
+  font-size: 0.8125rem;
+}
+html body .v4-root main .v4cb .v4cb-actions {
+  padding-top: 20px;
+}
+html body .v4-root main .v4cb .v4cb-tall-photo {
+  min-height: 0;
+}
+
+/* the placement report's button under the stats (2026-11-29, the user's ask): V1's ssx Button as the hero's
+   Download brochure on /v4, an off-white outline; full width on phones */
+html body .v4-root main .v4cb .v4cb-actions {
+  position: relative;
+  z-index: 1;
+  padding-top: 24px;
+}
+/* the hero's secondary button exactly (v4-fold.css, .v4-cta-2; 2026-11-29, the user's ask): 48px, 16px text,
+   24px sides; phones take globals.css's 40px / 14px, as the hero's do */
+html body .v4-root main .v4cb .v4cb-cta {
+  min-height: 48px;
+  padding: 10px 24px;
+  border-radius: 4px;
+  border-color: rgb(237 234 224 / 0.4);
+  background: transparent;
+  color: var(--v4-ink-1);
+  font-family: var(--v4-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+html body .v4-root main .v4cb .v4cb-cta svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+/* ── the header, shorter (2026-11-29): the serif title alone, the deck's tail as the line under it (V4's lead
+   role, ink 2, a readable measure) ── */
+html body .v4-root main .v4cb .v4cb-lead {
+  margin: 6px 0 0; /* 16px under the title with the header's own 10px gap, as V4's other headers */
+  max-width: 40rem;
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-lead);
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--v4-ink-2);
+}
+
+/* ── every card's line: two even lines (the component sets each measure), a two-line slot so the cards match ── */
+html body .v4-root main .v4cb .v4cb-label {
+  min-height: 3em;
+  text-wrap: balance;
+}
+
+/* ── the tall card: the photo runs down to its copy and has dissolved by the time the copy starts (its row
+   begins at about 67% of the card), so no empty band sits between them and the words sit on the card's own
+   green; the copy keeps its row (the figure cards' line) ── */
+@media (width >= 672px) {
+  html body .v4-root main .v4cb .v4cb-tall-photo {
+    grid-row: 1 / span 2;
+    grid-column: 1;
+  }
+  html body .v4-root main .v4cb .v4cb-tall-copy {
+    position: relative;
+    z-index: 1;
+    grid-row: 2;
+    grid-column: 1;
+  }
+  html body .v4-root main .v4cb .v4cb-tall-photo img.v4cb-sharp {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 36%,
+      rgb(0 0 0 / 0.88) 42%,
+      rgb(0 0 0 / 0.66) 47%,
+      rgb(0 0 0 / 0.42) 52%,
+      rgb(0 0 0 / 0.2) 57%,
+      rgb(0 0 0 / 0.06) 61%,
+      transparent 65%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 36%,
+      rgb(0 0 0 / 0.88) 42%,
+      rgb(0 0 0 / 0.66) 47%,
+      rgb(0 0 0 / 0.42) 52%,
+      rgb(0 0 0 / 0.2) 57%,
+      rgb(0 0 0 / 0.06) 61%,
+      transparent 65%
+    );
+  }
+}
+
+/* ── phones: a bento, not a stack (2026-11-29, the user's ask: "make it like a bento grid, I don't want so much
+   scroll for one section"). Two columns: the wide card across both (the tag and source at the left, the photo
+   at the top right dissolving leftward and down into the card, the three stats as three columns, figure over
+   its line, the button under them); the ₹44 LPA and ₹30.7L cards side by side; the 100% card across both as a
+   landscape card, the convocation at the left dissolving rightward into its copy. Body 12, tags 11, figures 24
+   (v4.css's phone scale); every line whole. ── */
+@media (width < 672px) {
+  html body .v4-root main .v4cb {
+    --v4cb-gap: 10px;
+    --v4cb-pad: 16px;
+    --v4cb-head-gap: 24px;
+    --v4cb-top: 112px; /* the wide card's photo, top right */
+  }
+  /* the page's 20px side margin on phones (the user's rule; v4.css sets the page gutter, this holds it here) */
+  html body .v4-root main .v4cb > [data-slot='container'] {
+    padding-inline: 20px;
+  }
+  html body .v4-root main .v4cb .v4cb-head > p:first-child {
+    margin-bottom: 12px !important;
+  }
+  html body .v4-root main .v4cb .v4cb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html body .v4-root main .v4cb :is(.v4cb-wide, .v4cb-tall) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  html body .v4-root main .v4cb .v4cb-fig[data-i] {
+    grid-row: auto;
+  }
+  html body .v4-root main .v4cb .v4cb-fig[data-i='0'] {
+    grid-column: 1;
+  }
+  html body .v4-root main .v4cb .v4cb-fig[data-i='1'] {
+    grid-column: 2;
+  }
+
+  /* the wide card */
+  html body .v4-root main .v4cb .v4cb-wide {
+    display: block;
+    min-height: 0;
+  }
+  html body .v4-root main .v4cb .v4cb-wide-copy {
+    position: relative;
+    z-index: 1;
+    padding: var(--v4cb-pad);
+  }
+  html body .v4-root main .v4cb .v4cb-wide-photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 66%;
+    height: var(--v4cb-top);
+    margin: 0;
+  }
+  html body .v4-root main .v4cb .v4cb-wide-photo img.v4cb-sharp {
+    -webkit-mask-image: var(--v4cb-fade-x), var(--v4cb-fade-foot);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--v4cb-fade-x), var(--v4cb-fade-foot);
+    mask-composite: intersect;
+  }
+  html body .v4-root main .v4cb {
+    --v4cb-fade-foot: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 40%,
+      rgb(0 0 0 / 0.86) 52%,
+      rgb(0 0 0 / 0.62) 64%,
+      rgb(0 0 0 / 0.36) 76%,
+      rgb(0 0 0 / 0.14) 88%,
+      transparent 100%
+    );
+  }
+  html body .v4-root main .v4cb .v4cb-src {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    width: 50%;
+    min-height: calc(var(--v4cb-top) - var(--v4cb-pad) - 8px);
+  }
+  html body .v4-root main .v4cb .v4cb-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+    margin: 8px 0 0;
+  }
+  :root:root:root:root body .v4-root main .v4cb .v4cb-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 0 0;
+  }
+  :root:root:root:root body .v4-root main .v4cb .v4cb-stat-v {
+    font-size: 1.5rem !important;
+    line-height: 1.1;
+  }
+  html body .v4-root main .v4cb .v4cb-actions {
+    align-self: stretch;
+    padding-top: 16px;
+  }
+  html body .v4-root main .v4cb .v4cb-cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* the two figure cards, side by side */
+  html body .v4-root main .v4cb :is(.v4cb-fig, .v4cb-tall-copy) {
+    padding: var(--v4cb-pad);
+  }
+  html body .v4-root main .v4cb .v4cb-figure {
+    margin-top: 10px;
+  }
+  html body .v4-root main .v4cb .v4cb-label {
+    margin-top: 6px;
+    max-width: none;
+    min-height: 0;
+  }
+
+  /* the 100% card, landscape: the photo at the left dissolving rightward into the copy */
+  html body .v4-root main .v4cb .v4cb-tall {
+    display: block;
+  }
+  html body .v4-root main .v4cb .v4cb-tall-photo {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 56%;
+    min-height: 0;
+  }
+  html body .v4-root main .v4cb .v4cb-tall-photo img.v4cb-sharp {
+    -webkit-mask-image: var(--v4cb-fade-side);
+    mask-image: var(--v4cb-fade-side);
+  }
+  html body .v4-root main .v4cb {
+    --v4cb-fade-side: linear-gradient(
+      to left,
+      transparent 0%,
+      rgb(0 0 0 / 0.04) 8%,
+      rgb(0 0 0 / 0.14) 16%,
+      rgb(0 0 0 / 0.3) 24%,
+      rgb(0 0 0 / 0.52) 32%,
+      rgb(0 0 0 / 0.74) 40%,
+      rgb(0 0 0 / 0.9) 48%,
+      #000 58%
+    );
+  }
+  html body .v4-root main .v4cb .v4cb-tall-copy {
+    position: relative;
+    z-index: 1;
+    margin-left: 48%;
+    padding-left: 0;
+    min-height: 140px;
+  }
+}

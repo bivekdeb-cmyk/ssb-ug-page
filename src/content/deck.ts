@@ -28,17 +28,21 @@ export const deckHero: HeroFrameContent = {
   // content/ug.ts (?hero=2, ?hero=3). No deadline: the deck has none.
   deadline: undefined,
   eyebrow: 'UG Programme',
-  title: 'A UG Program built for the next generation of founders & business leaders',
+  // no-break spaces in "the next" and "founders & business leaders", so a phone breaks it in three
+  // ("A UG Program built for / the next generation of / founders & business leaders")
+  title: 'A UG Program built for the\u00a0next generation of founders\u00a0&\u00a0business\u00a0leaders',
   line: ['Learn by building businesses', 'Taught by CXOs & Founders', 'AI proof curriculum'],
   // PLACEHOLDER hrefs, until the waitlist form and the brochure have links
   primaryCta: { label: 'Join the early waitlist', href: '#waitlist' },
   secondaryCta: { label: 'Download Brochure', href: '#brochure' },
   logosLabel: 'Built by 100+ Industry leaders',
   backedBy: 'Backed by Sequoia, Tiger Global, Lightrock',
+  // the deck's three boxes, each under a small label (ours: the deck gives the facts only). The proof
+  // bar's figures are in the careers figures (deckOutcomes), not here: the first fold keeps three (2026-11-27)
   facts: [
-    { value: '4 years', caption: 'incl Internship & study abroad' },
-    { value: 'Bangalore', caption: 'New-age campus at India’s Silicon Valley' },
-    { value: 'Only 100 seats', caption: 'highly talented peers' },
+    { label: 'Duration', value: '4 years', caption: 'incl Internship & study abroad' },
+    { label: 'Campus', value: 'Bangalore', caption: 'New-age campus at India’s Silicon Valley' },
+    { label: 'Cohort', value: 'Only 100 seats', caption: 'highly talented peers' },
   ],
 };
 
@@ -192,25 +196,25 @@ const ugStory = (company: string, by: string, value: string, label: string, blur
   focus,
 });
 const ugStories: BuiltCard[] = [
-  ugStory('Internship in San Francisco · SST', 'Naga Chaitanya', 'San Francisco', 'Founder’s office in Y Combinator backed startup', 'Naga Chaitanya got selected for an internship in Pocket, based out of US', { src: '/media/san-francisco-golden-gate-1280.webp', alt: 'The Golden Gate Bridge, San Francisco', width: 1280, height: 853 }),
-  ugStory('NeoSapiens · Scaler Innovation Lab', 'Scaler Innovation Lab startup', 'Shark Tank India', 'AI startup funded on Shark Tank India', 'A Scaler Innovation Lab startup won funding on Shark Tank India for its AI-native wearable pendant.', { src: '/ug/sst/neosapiens.webp', alt: 'NeoSapiens, a Scaler Innovation Lab startup', width: 561, height: 316 }, [0.65, 0.3]),
-  ugStory('Dream Kit · SSB', 'Aashish US', '₹2 Cr', 'Toy brand · 12,000+ paying customers', 'Aashish US built a STEAM toy brand used across schools while working full-time at The Whole Truth.', built('dream-kit', 'Dream Kit’s founders showing Anupam Mittal their Boombox Speaker kit at SSB')),
-  ugStory('Percevia · SST', 'Tushar', '₹25 Lakh', 'Samsung grant, in 2nd year', 'Chosen from 20,000+ entries, Tushar is building AI glasses for the visually impaired.', { src: '/ug/sst/percevia.webp', alt: 'Tushar with Percevia’s AI glasses', width: 1920, height: 1080 }, [0.78, 0.3]),
-  ugStory('First Student at Apple · SST', 'Krishna', 'Apple', 'First student at Apple, in 2nd year', 'Krishna cracked Apple’s prestigious Apple Academy while still at SST.', { src: '/ug/sst/krishna.webp', alt: 'Krishna at Apple', width: 715, height: 403 }, [0.73, 0.3]),
-  ugStory('₹2L/month Internship in Singapore · SST', 'Sourashish Sarkar', '₹2L/month', 'Global internship in Singapore', 'Sourashish Sarkar landed a global internship in Singapore paying ₹2 lakh a month, in his 2nd year at SST.', { src: '/ug/sst/sourashish.webp', alt: 'Sourashish Sarkar', width: 339, height: 369 }, [0.5, 0.35]),
-  ugStory('Gredo · SSB', 'Sanskriti Deshmukh', '₹1 Cr+ ARR', 'Vending machines across Bengaluru', 'Sanskriti Deshmukh built a protein-food brand live on Swiggy and Zomato', built('gredo', 'Gredo’s founders beside their protein vending machine')),
-  ugStory('Antimattr · Scaler Innovation Lab', 'Built at Scaler Innovation Lab', 'Y Combinator', 'Selected for YC · Backed by Nikhil Kamath’s WTFund', 'Built at Scaler Innovation Lab, Antimattr is building voice-first AI hardware', { src: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1200&q=75', alt: 'Wireless earbuds (stand-in photo)', width: 1200, height: 800 }),
-  ugStory('Trackaroo · SST', 'Pratyush', '₹25 Lakh', 'Revenue · Clients like Tata & Ather', 'Pratyush built a dealership management platform trusted by leading auto brands.', { src: '/ug/sst/trackaroo.webp', alt: 'Pratyush, Trackaroo', width: 1012, height: 604 }, [0.42, 0.3]),
+  ugStory('Internship in San Francisco · SST', 'Naga Chaitanya', 'San Francisco', 'Founder’s office, YC-backed startup', 'Founder’s office at Pocket, a YC-backed startup in San Francisco', { src: '/media/san-francisco-golden-gate-1280.webp', alt: 'The Golden Gate Bridge, San Francisco', width: 1280, height: 853 }),
+  ugStory('NeoSapiens · Scaler Innovation Lab', 'Scaler Innovation Lab startup', 'Shark Tank India', 'Funded by the Sharks', 'An AI-native wearable pendant, funded on Shark Tank India', { src: '/ug/sst/neosapiens.webp', alt: 'NeoSapiens, a Scaler Innovation Lab startup', width: 561, height: 316 }, [0.65, 0.3]),
+  ugStory('Dream Kit · SSB', 'Aashish US', '₹2 Cr', 'Toy brand · 12,000+ customers', 'A ₹2 Cr STEAM toy brand with 12,000+ customers, built alongside a full-time job', built('dream-kit', 'Dream Kit’s founders showing Anupam Mittal their Boombox Speaker kit at SSB')),
+  ugStory('Percevia · SST', 'Tushar', '₹25 Lakh', 'Samsung grant, in 2nd year', 'A ₹25L Samsung grant in 2nd year, for AI glasses for the visually impaired', { src: '/ug/sst/percevia.webp', alt: 'Tushar with Percevia’s AI glasses', width: 1920, height: 1080 }, [0.92, 0.3]),
+  ugStory('First Student at Apple · SST', 'Krishna', 'Apple', 'First student at Apple, in 2nd year', 'The first student at Apple, through the Apple Academy in 2nd year', { src: '/ug/sst/krishna.webp', alt: 'Krishna at Apple', width: 715, height: 403 }, [0.9, 0.3]),
+  ugStory('₹2L/month Internship in Singapore · SST', 'Sourashish Sarkar', '₹2L/month', 'Global internship in Singapore', 'A ₹2L/month global internship in Singapore, in 2nd year', { src: '/ug/sst/sourashish.webp', alt: 'Sourashish Sarkar', width: 339, height: 369 }, [0.5, 0.35]),
+  ugStory('Gredo · SSB', 'Sanskriti Deshmukh', '₹1 Cr+ ARR', 'Vending machines across Bengaluru', 'A ₹1 Cr+ ARR protein-food brand, on Swiggy, Zomato and vending machines', built('gredo', 'Gredo’s founders beside their protein vending machine')),
+  ugStory('Antimattr · Scaler Innovation Lab', 'Built at Scaler Innovation Lab', 'Y Combinator', 'Selected for YC · Backed by WTFund', 'Voice-first AI hardware, selected for YC and backed by WTFund', { src: 'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1200&q=75', alt: 'Wireless earbuds (stand-in photo)', width: 1200, height: 800 }),
+  ugStory('Trackaroo · SST', 'Pratyush', '₹25 Lakh', 'Revenue · Clients like Tata & Ather', '₹25L revenue from a dealership platform used by Tata and Ather', { src: '/ug/sst/trackaroo.webp', alt: 'Pratyush, Trackaroo', width: 1012, height: 604 }, [0.42, 0.3]),
   // PLACEHOLDER: the deck has "[Name]"
-  ugStory('Product Intern at Fam · SST', '[Name], from Uttar Pradesh', '2 Crore+ users', 'PM intern at YC-backed Fam', '[Name] from Uttar Pradesh builds products used by millions.', { src: 'https://images.unsplash.com/photo-1509017174183-0b7e0278f1ec?auto=format&fit=crop&w=1200&q=75', alt: 'A phone in hand (stand-in photo)', width: 1200, height: 800 }),
-  ugStory('Investing at Avendus · SSB', 'Pranav Bagla', 'Avendus', 'Fresher → Investment Advisor', 'Pranav Bagla stepped up to an investment advisory role after SSB.', { src: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=75', alt: 'A market chart on a screen (stand-in photo)', width: 1200, height: 800 }),
-  ugStory('Chaubaraa · SSB', 'Three SSB students', '₹30L+ ARR', 'Perfume brand', 'Three SSB students built a perfume brand inspired by familiar memories and emotions.', built('chaubaraa', 'Chaubaraa’s founders behind their perfume stall at SSB')),
+  ugStory('Product Intern at Fam · SST', '[Name], from Uttar Pradesh', '2 Crore+ users', 'PM intern at YC-backed Fam', 'PM intern at YC-backed Fam, building for 2 Cr+ users', { src: 'https://images.unsplash.com/photo-1509017174183-0b7e0278f1ec?auto=format&fit=crop&w=1200&q=75', alt: 'A phone in hand (stand-in photo)', width: 1200, height: 800 }),
+  ugStory('Investing at Avendus · SSB', 'Pranav Bagla', 'Avendus', 'Fresher → Investment Advisor', 'From fresher to investment advisor at Avendus', { src: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=75', alt: 'A market chart on a screen (stand-in photo)', width: 1200, height: 800 }),
+  ugStory('Chaubaraa · SSB', 'Three SSB students', '₹30L+ ARR', 'Perfume brand', 'A ₹30L+ ARR perfume brand, built by three SSB students', built('chaubaraa', 'Chaubaraa’s founders behind their perfume stall at SSB')),
   // PLACEHOLDER: the deck has "[Name]"
-  ugStory('Voice AI at 20 · SST', '[Name], from Telangana', 'Voice AI', 'Backed by a former JioHotstar Director', '[Name] from Telangana is building a voice AI social concierge, two years after writing her first line of code.', { src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=75', alt: 'A studio microphone (stand-in photo)', width: 1200, height: 800 }),
-  ugStory('Onlyfeet · SSB', 'Mahnoor Z Mistry', '₹28L+ ARR', 'Premium socks brand', 'Mahnoor Z Mistry built a premium socks brand packaged in collectible cans for Gen Z.', { ...built('onlyfeet', 'Onlyfeet’s novelty socks at SSB’s D2C Bazaar'), width: 720, height: 900 }),
+  ugStory('Voice AI at 20 · SST', '[Name], from Telangana', 'Voice AI', 'Backed by an ex-JioHotstar Director', 'A voice AI concierge, backed by an ex-JioHotstar Director', { src: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=75', alt: 'A studio microphone (stand-in photo)', width: 1200, height: 800 }),
+  ugStory('Onlyfeet · SSB', 'Mahnoor Z Mistry', '₹28L+ ARR', 'Premium socks brand', 'A ₹28L+ ARR socks brand, in collectible cans for Gen Z', { ...built('onlyfeet', 'Onlyfeet’s novelty socks at SSB’s D2C Bazaar'), width: 720, height: 900 }),
 ];
 export const deckStartups: BuiltContent = {
-  eyebrow: 'Our proven outcomes · Scaler’s legacy of 11+ years in education',
+  eyebrow: 'Our proven outcomes',
   title: 'Scaler students didn’t settle for theory.',
   titleTail: 'Here’s what they did instead, before 20.',
   label: 'What Scaler students did before 20',
@@ -237,7 +241,7 @@ export const deckUsps = {
   // UG, section 7: the curriculum's five pillars
   eyebrow: 'Curriculum',
   title: 'Five pillars, four years.|All of them by doing.',
-  sub: 'Build businesses, ship AI products, go on immersions, solve live projects and intern from Year 1.',
+  sub: 'Go on immersions, build businesses, ship AI products, solve live projects and intern from Year 1.',
   items: [
     { id: 'usp-business', num: '01', label: 'Build 4 real businesses', line: 'Learn business by running four of them.', icon: 'learn' },
     { id: 'usp-ai', num: '02', label: 'Ship 4+ AI products', line: 'No coding background needed.', icon: 'ai' },
@@ -354,7 +358,7 @@ export const deckAiProducts = {
 export const deckImmersions = {
   // UG, pillar 3
   eyebrow: 'Learn beyond the classroom',
-  title: 'The best business lessons aren’t taught in a classroom.',
+  title: 'The best business lessons aren’t taught in a classroom.|Learn on the ground.',
   sub: 'Step onto factory floors, into dark stores and inside global HQs, and see how real companies make, sell and scale.',
   chips: ['6+ industry immersions', '2 global immersions', '1 every term'],
   trips: {
@@ -449,6 +453,20 @@ export const deckLab = {
       banner: { src: '/startups/neosapiens.svg', top: '#4F2AC4', bottom: '#7E5BE3' },
     },
   ] satisfies Venture[],
+  /** UG, section 6 ("same as SSB PGP; add the Neosapiens screenshot from Shark Tank too", slice D,
+   *  2026-11-27): the main page's six lab startups, then NeoSapiens on its Shark Tank frame. */
+  ugVentures: [
+    ...labVentures,
+    {
+      company: 'NeoSapiens',
+      founders: ['Dhananjay Yadav', 'Aryan'],
+      role: 'Co-founders',
+      sector: 'AI wearables',
+      description: 'An AI-native wearable pendant that won funding on Shark Tank India.',
+      image: '/ug/sst/neosapiens.webp',
+      imageAlt: 'NeoSapiens pitching on Shark Tank India',
+    },
+  ] satisfies Venture[],
 };
 
 /** Slide 15: the students' own stories (the internship section's shorts, moved to their own section). */
@@ -509,6 +527,9 @@ export const deckOutcomes = {
     { value: '₹2L/month', label: 'Highest internship stipend, earned in 2nd year', note: 'SST', short: 'Highest stipend' },
     { value: '₹30.7L', label: 'Top 10% average CTC, SSB cohorts 1 & 2', note: 'SSB PGP', short: 'Top 10% CTC' },
     { value: '12+', label: 'Global internships: Bali, Singapore, New York and Germany', note: 'SST', short: 'Global internships' },
+    // the proof bar's hiring partners, moved here from the hero (2026-11-27: one set of figures, said
+    // once; its "₹X Cr+" student-startup revenue taken off the same day, the user's call)
+    { value: '1,200+', label: 'Scaler hiring partners, from startups to MNCs', note: 'Scaler', short: 'Hiring partners' },
   ],
   // the deck's wide tile. TO CONFIRM: "featured in The Times of India" (the PGP page took the paper's
   // wordmark off on 2026-11-16 as unverified, so it is words here, not the logo)

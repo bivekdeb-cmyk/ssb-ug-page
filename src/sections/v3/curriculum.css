@@ -1,0 +1,318 @@
+/* Curriculum (Curriculum.tsx, curriculum/*). Prefix: v3-cur-. Layout only: the section's name, the sticky
+   chapter nav, the chapters' rhythm (128px between chapters, 40px head → row, 64px between a chapter's
+   rows; phones 80 / 24 / 48), and the parts the system has no component for: the text tiles (the four
+   businesses, the AI journey), the stat row, the tool strip, a brand's mark on the forest tile and in a
+   card's title spot. */
+
+.v3-cur {
+  --v3-cur-nav-h: 52px;
+  --v3-cur-ch-gap: 128px; /* between chapters: the space does the work, no rules */
+  --v3-cur-head-gap: 40px; /* a chapter's head → its first row */
+  --v3-cur-row-gap: var(--v3-block-gap); /* between a chapter's rows: 64 → 48 */
+}
+@media (width < 1056px) {
+  .v3-cur {
+    --v3-cur-nav-h: 60px;
+  }
+}
+@media (width < 672px) {
+  .v3-cur {
+    --v3-cur-ch-gap: 80px;
+    --v3-cur-head-gap: 24px;
+  }
+}
+
+/* the section's name (an Eyebrow-only head, the h2), then the chapter nav */
+.v3-cur-head.v3-cur-head {
+  margin-bottom: var(--v3-s-6);
+}
+
+/* ── the chapter nav: sticks under the site nav; slides up with it when the site nav hides ───────── */
+.v3-cur-nav {
+  position: sticky;
+  top: var(--v3-nav-h);
+  z-index: calc(var(--v3-z-nav) - 1);
+  height: var(--v3-cur-nav-h);
+  margin-bottom: var(--v3-s-12);
+  transition: transform 0.3s var(--v3-ease-out);
+}
+/* a solid bar from window edge to window edge, a hairline under it */
+.v3-cur-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 calc(-1 * var(--v3-bleed));
+  z-index: -1;
+  background: var(--v3-bg);
+  border-bottom: 1px solid var(--v3-line);
+}
+.v3-root:has(.v3-nav[data-hidden]) .v3-cur-nav[data-stuck] {
+  transform: translateY(calc(-1 * var(--v3-nav-h)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .v3-cur-nav {
+    transition: none;
+  }
+}
+.v3-cur-nav-row {
+  position: relative; /* the links' offsetParent (CurriculumNav scrolls the row to the lit one) */
+  display: flex;
+  align-items: center;
+  gap: var(--v3-s-8);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.v3-cur-nav-row::-webkit-scrollbar {
+  display: none;
+}
+.v3-cur-nav-row > li {
+  flex: none;
+}
+.v3-cur-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem; /* the site nav's link size */
+  font-weight: 500;
+  color: var(--v3-fg-2);
+  white-space: nowrap;
+  transition: color var(--v3-d-fast) linear;
+}
+.v3-cur-nav-link:hover,
+.v3-cur-nav-link[aria-current] {
+  color: var(--v3-fg);
+}
+/* the lit chapter: a mint rule on the bar's hairline */
+.v3-cur-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc((44px - var(--v3-cur-nav-h)) / 2);
+  height: 2px;
+  background: var(--v3-accent);
+  opacity: 0;
+}
+.v3-cur-nav-link[aria-current]::after {
+  opacity: 1;
+}
+.v3-cur-nav-link:focus-visible {
+  outline: 2px solid var(--v3-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* below 1056px: a scrollable pill row, window edge to window edge */
+@media (width < 1056px) {
+  .v3-cur-nav-row {
+    gap: var(--v3-s-2);
+    margin-inline: calc(-1 * var(--v3-gutter));
+    padding-inline: var(--v3-gutter);
+    scroll-padding-inline: var(--v3-gutter);
+  }
+  .v3-cur-nav-link {
+    font-size: var(--v3-t-meta);
+  }
+  .v3-cur-nav-link > span {
+    display: inline-flex;
+    align-items: center;
+    height: 34px;
+    padding-inline: var(--v3-s-4);
+    border: 1px solid var(--v3-line-strong);
+    border-radius: var(--v3-r-pill);
+    transition:
+      background-color var(--v3-d-fast) linear,
+      color var(--v3-d-fast) linear,
+      border-color var(--v3-d-fast) linear;
+  }
+  .v3-cur-nav-link[aria-current] > span {
+    border-color: var(--v3-fg);
+    background: var(--v3-fg);
+    color: var(--v3-bg);
+  }
+  .v3-cur-nav-link::after {
+    content: none;
+  }
+  .v3-cur-nav-link:focus-visible {
+    outline: none;
+  }
+  .v3-cur-nav-link:focus-visible > span {
+    outline: 2px solid var(--v3-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* ── the chapters ──────────────────────────────────────────────────────────────────────────────── */
+.v3-cur-ch {
+  /* land under the site nav and the chapter nav */
+  scroll-margin-top: calc(var(--v3-nav-h) + var(--v3-cur-nav-h) + var(--v3-s-6));
+}
+.v3-cur-ch:focus {
+  outline: none;
+}
+.v3-cur-ch + .v3-cur-ch {
+  margin-top: var(--v3-cur-ch-gap);
+}
+/* the head: Eyebrow → h3 → subhead → chips at the left, the first row's arrows at the right, bottom-aligned */
+.v3-cur-ch-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--v3-s-6);
+  margin-bottom: var(--v3-cur-head-gap);
+}
+.v3-cur-ch-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v3-s-3);
+  min-width: 0; /* the head keeps its own 720px measure; the chips line may run wider */
+}
+.v3-cur-ctl {
+  flex: none;
+}
+@media (width < 672px) {
+  .v3-cur-ctl {
+    display: none;
+  }
+}
+
+/* the rows: each a block of its own (an Eyebrow label + arrows where the PDF titles it) */
+.v3-cur-row + .v3-cur-row {
+  margin-top: var(--v3-cur-row-gap);
+}
+
+/* text tiles (the four businesses, the AI journey): a hairline over each; the journey's carries a dot */
+.v3-cur-tile.v3-cur-tile {
+  padding-top: var(--v3-s-4);
+  border-top: 1px solid var(--v3-line);
+}
+.v3-cur-step::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--v3-accent);
+}
+
+/* a brand's mark in a card's title spot: the card logo's look, on the title's line */
+.v3-cur-title-logo.v3-cur-title-logo {
+  margin-block: 1px;
+}
+
+/* a card with no photo: the brand's mark centred on the forest tile */
+.v3-cur-logotile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--v3-grad-forest);
+  background-color: var(--v3-forest);
+}
+.v3-card-media .v3-cur-logotile img {
+  position: static;
+  width: auto;
+  height: calc(40px * var(--v3-logo-f, 1));
+  max-width: 60%;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.82;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+@media (width < 672px) {
+  .v3-card-media .v3-cur-logotile img {
+    height: calc(32px * var(--v3-logo-f, 1));
+  }
+}
+
+/* the AI tool strip, under the products: each mark in one colour beside its name, wrapping */
+.v3-cur-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--v3-s-3) var(--v3-s-8);
+  margin: var(--v3-s-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.v3-cur-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v3-s-2);
+  white-space: nowrap;
+}
+.v3-cur-tool svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: var(--v3-fg);
+  opacity: 0.85;
+}
+.v3-cur-tool svg * {
+  fill: var(--v3-fg); /* full-colour marks too: one colour on the dark ground */
+}
+@media (width < 672px) {
+  .v3-cur-tools {
+    gap: var(--v3-s-3) var(--v3-s-6);
+    margin-top: var(--v3-s-6);
+  }
+}
+
+/* the stat cards: one row of figure tiles on hairlines; all five fit at 1056+, a swipe row below */
+.v3-cur-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--v3-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v3-cur-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--v3-s-2);
+  min-width: 0;
+  padding-top: var(--v3-s-4);
+  border-top: 1px solid var(--v3-line);
+}
+.v3-cur-stat > p {
+  margin: 0;
+}
+@media (width < 1056px) {
+  .v3-cur-stats {
+    grid-auto-columns: 220px;
+    margin-right: calc(-1 * var(--v3-bleed));
+    padding-right: var(--v3-bleed);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .v3-cur-stats::-webkit-scrollbar {
+    display: none;
+  }
+  .v3-cur-stat {
+    scroll-snap-align: start;
+  }
+}
+@media (width < 672px) {
+  .v3-cur-stats {
+    grid-auto-columns: 160px;
+  }
+  .v3-cur-stat .v3-figure {
+    font-size: 1.875rem; /* 30, as the system's figures on a phone */
+  }
+}
+@media (width < 672px) {
+  .v3-cur-nav {
+    margin-bottom: var(--v3-s-8);
+  }
+}

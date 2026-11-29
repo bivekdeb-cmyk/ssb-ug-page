@@ -32,10 +32,14 @@ import './admissions-v4.css';
  */
 /** What the section shows; the home page's is `admissionsV4`. `steps` and `fastTrack` are optional (no
  *  process card without them); `eligibility` may be a list, under `eligibilityTitle`. */
-export type AdmissionsContent = Omit<typeof defaultContent, 'steps' | 'fastTrack' | 'eligibility'> & {
-  steps?: string[];
+/** A step or eligibility point: a line, or (the UG page, 2026-11-27) a name over its line. */
+export type AdmissionsItem = string | { title: string; text: string };
+export type AdmissionsContent = Omit<typeof defaultContent, 'steps' | 'fastTrack' | 'eligibility' | 'intakes'> & {
+  steps?: AdmissionsItem[];
   fastTrack?: string;
-  eligibility: string | string[];
+  eligibility: string | AdmissionsItem[];
+  /** empty (the UG page, whose fees live on another page): no fee table */
+  intakes: typeof defaultContent.intakes;
   eligibilityTitle?: string;
   /** a section header over the scholarships panel (the admission page); its title as "Lead.|Tail." */
   /** a section header over the scholarships panel (the admission page); its title as "Lead.|Tail."; beside
@@ -49,12 +53,14 @@ export type AdmissionsContent = Omit<typeof defaultContent, 'steps' | 'fastTrack
  *  as its own section, `id="scholarships"`), so a page can set other sections between them. */
 /** `withFees` (the admission page, 2026-11-11): the programme fee table at the right of the scholarships'
  *  header, the scholarships panel under both. */
+/** `ctasId` (the UG page, 2026-11-27): an id on the apply row, the target of the page's waitlist links. */
 export function AdmissionsV4({
   backers = true,
   content: c = defaultContent,
   parts = 'all',
   withFees = false,
-}: { backers?: boolean; content?: AdmissionsContent; parts?: 'all' | 'top' | 'scholarships'; withFees?: boolean } = {}) {
+  ctasId,
+}: { backers?: boolean; content?: AdmissionsContent; parts?: 'all' | 'top' | 'scholarships'; withFees?: boolean; ctasId?: string } = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const [open, setOpen] = React.useState<number | null>(null);
   useSectionEntrance(ref, { decks: ['.ad4-card', '.ad4-sc'] });
@@ -76,7 +82,9 @@ export function AdmissionsV4({
       {Array.isArray(c.eligibility) ? (
         <ul className="ad4-dlg-list ad4-elig-list">
           {c.eligibility.map((x) => (
-            <li key={x}>{x}</li>
+            <li key={typeof x === 'string' ? x : x.title}>
+              <Item item={x} />
+            </li>
           ))}
         </ul>
       ) : (
@@ -188,7 +196,7 @@ export function AdmissionsV4({
               {c.lede}
             </p>
             {noteRight ? null : note}
-            <div className="ad4-ctas" data-enter="controls">
+            <div className="ad4-ctas" id={ctasId} data-enter="controls">
               <Button asChild size="lg">
                 <a href={c.apply.href}>
                   {c.apply.label}
@@ -208,9 +216,9 @@ export function AdmissionsV4({
               <h3 data-part="title">Admissions process</h3>
               <ol className="ad4-steps" data-part="description">
                 {c.steps.map((s, i) => (
-                  <li key={s}>
+                  <li key={typeof s === 'string' ? s : s.title}>
                     <span>{String(i + 1).padStart(2, '0')}</span>
-                    {s}
+                    <Item item={s} />
                   </li>
                 ))}
               </ol>
@@ -223,7 +231,7 @@ export function AdmissionsV4({
             </div>
             ) : null}
 
-            {feeCard}
+            {c.intakes.length ? feeCard : null}
             {noteRight ? note : null}
           </div>
         </div>
@@ -319,5 +327,16 @@ export function AdmissionsV4({
         ) : null}
       </Dialog>
     </Section>
+  );
+}
+
+/** A line, or its name over it (`ad4-item`). */
+function Item({ item }: { item: AdmissionsItem }) {
+  if (typeof item === 'string') return <>{item}</>;
+  return (
+    <div className="ad4-item">
+      <b>{item.title}</b>
+      <small>{item.text}</small>
+    </div>
   );
 }
