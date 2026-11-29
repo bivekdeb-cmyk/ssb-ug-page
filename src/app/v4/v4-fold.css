@@ -414,8 +414,15 @@ html body .v4-root .v4-hero .v3-gl-row[data-count='4'] > .v3-gl-fact.v3-gl-fact 
     grid-template-columns: repeat(4, minmax(min-content, 1fr));
   }
   html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-value {
-    font-size: clamp(1.125rem, 0.7rem + 0.9vw, 1.375rem); /* 18 → 22 (the user's ask: smaller) */
+    font-size: clamp(1.125rem, 0.7rem + 0.9vw, 1.375rem); /* 18 → 22 on tablets: four across leave no more room */
     white-space: nowrap;
+  }
+}
+/* desktop: back on the page's figure scale (2026-11-29, the user's ask: "the header size became too small"),
+   24 at 1056 → 28 from about 1400, beside the careers figures' 32–36 */
+@media (width >= 1056px) {
+  html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-value {
+    font-size: clamp(1.5rem, 0.6rem + 1.4vw, 1.75rem);
   }
 }
 @media (672px <= width < 1056px) {
@@ -438,7 +445,7 @@ html body .v4-root .v4-hero .v3-gl-row[data-count='4'] > .v3-gl-fact.v3-gl-fact 
     padding: var(--v3-s-4);
   }
   html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-value {
-    font-size: 1.125rem; /* 18 */
+    font-size: 1.25rem; /* 20 (was 18; the user's ask: bigger) */
     white-space: normal;
     text-wrap: balance;
   }

@@ -222,15 +222,6 @@ export default function UgV4Page() {
           <Tone>
             <PeopleTabsSection groups={['faculty']} drift head={v4_heads.faculty} />
           </Tone>
-          <Tone>
-            <PeopleTabsSection
-              groups={['investors', 'mentors']}
-              id="mentors"
-              label="Investors, founders and mentors"
-              stack
-              head={v4_heads.mentors}
-            />
-          </Tone>
         </ExtraMarksProvider>
         {/* 6 */}
         {/* no photo mosaic: campus life plays the same moment below; the startups carry the proof */}
@@ -242,6 +233,19 @@ export default function UgV4Page() {
             builtCards
           />
         </Tone>
+        {/* the investors and mentors under the Innovation Lab (2026-11-29, the user's ask), with the same
+            extra company marks as the faculty */}
+        <ExtraMarksProvider marks={v4_marks} courses={false}>
+          <Tone>
+            <PeopleTabsSection
+              groups={['investors', 'mentors']}
+              id="mentors"
+              label="Investors, founders and mentors"
+              stack
+              head={v4_heads.mentors}
+            />
+          </Tone>
+        </ExtraMarksProvider>
         {/* 7 the five pillars, each on the main page's own USP sections as the main page renders them
             (2026-11-27, the user's correction: image-led, not text cards): the UG businesses, backing,
             AI builds and interns as the main page's photo cards; the global immersion its own section */}
