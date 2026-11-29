@@ -10,10 +10,11 @@
   html body .v4-root main section.cm .lab-frame {
     padding-bottom: 82px;
   }
-  /* ...which leaves the photos 82px over the section's end; the clubs' sub-head comes up to the page's
-     sub-head step under them, 64px (it sat 89 under the photos, 64 on tablets and without motion) */
+  /* ...which leaves the photos 82px over the section's end; the clubs' section starts at the photos' foot,
+     so its sub-head sits the page's sub-head step under them, 64px (it sat 88 under them; 64 on tablets
+     and without motion). Its top padding overlaps only the stage's empty foot. */
   html body .v4-root main section[aria-labelledby='clubs-title'] {
-    margin-top: -18px;
+    margin-top: -82px;
   }
 }
 
@@ -66,39 +67,40 @@
    actions: the left column's pieces join the steps' column (display: contents) and the actions go last. */
 @media (width < 1056px) {
   :root:root:root:root body .v4-root #admissions .ad4-top {
+    /* the header's own rhythm, as every other section header on tablets (eyebrow 8, title to lead 10; the
+       left column ran 10 and 12) */
+    --ad4-gap: 10px;
     display: flex !important;
     flex-direction: column;
-    row-gap: var(--space-3);
+    row-gap: var(--ad4-gap);
   }
   :root:root:root:root body .v4-root #admissions .ad4-left {
     display: contents !important;
   }
-  /* header to the first card: a header's step (48 on tablets) */
+  /* header to the first card: a header's step (48 on tablets, as the other headers; it was 20) */
   :root:root:root:root body .v4-root #admissions .ad4-elig {
-    margin-top: calc(var(--space-12) - var(--space-3)) !important;
+    margin-top: calc(var(--space-12) - var(--ad4-gap)) !important;
   }
   /* the two cards 16 apart */
   :root:root:root:root body .v4-root #admissions .ad4-right {
-    margin-top: calc(var(--space-4) - var(--space-3)) !important;
+    margin-top: calc(var(--space-4) - var(--ad4-gap)) !important;
   }
   /* the actions 32 under the steps */
   :root:root:root:root body .v4-root #admissions .ad4-ctas {
     order: 1;
-    margin-top: calc(var(--space-8) - var(--space-3)) !important;
+    margin-top: calc(var(--space-8) - var(--ad4-gap)) !important;
   }
 }
 @media (width < 672px) {
+  /* phones: the header 8 apart (the phone rule), 24 from the header (it was 22), the cards 16 apart, the
+     actions 24 under the steps */
   :root:root:root:root body .v4-root #admissions .ad4-top {
-    row-gap: var(--space-2);
+    --ad4-gap: 8px;
   }
-  /* phones: 24 from the header (it was 22), the cards 16 apart, the actions 24 under the steps */
   :root:root:root:root body .v4-root #admissions .ad4-elig {
-    margin-top: var(--space-4) !important;
-  }
-  :root:root:root:root body .v4-root #admissions .ad4-right {
-    margin-top: var(--space-2) !important;
+    margin-top: calc(var(--space-6) - var(--ad4-gap)) !important;
   }
   :root:root:root:root body .v4-root #admissions .ad4-ctas {
-    margin-top: var(--space-4) !important;
+    margin-top: calc(var(--space-6) - var(--ad4-gap)) !important;
   }
 }

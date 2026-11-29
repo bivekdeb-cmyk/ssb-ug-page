@@ -919,3 +919,17 @@ html body .v4-root [aria-labelledby='faq-title'] .dkf-a-inner > p:last-child {
     padding: 24px 0 16px !important;
   }
 }
+
+/* Super Mentor Sessions: the companies' logos in white (2026-11-29, the user's ask: the brand colours, and
+   OpenAI's black, didn't read on the dark cards). Every logo is a transparent PNG, so the filter turns each
+   mark's ink white and leaves the ground clear. Slightly under full white, as the page's other marks. */
+:root:root:root:root body .v4-root :is(#v4-w, main) [aria-labelledby='sessions-title'] .tk-logo {
+  filter: brightness(0) invert(1) !important;
+  opacity: 0.92;
+}
+/* PhonePe's mark is a purple disc with a white glyph, so the filter filled it solid: a white cut of the logo
+   with the glyph knocked out (public/sessions/rahul-chari-logo-white.png) in its place, unfiltered */
+:root:root:root:root body .v4-root :is(#v4-w, main) [aria-labelledby='sessions-title'] .tk-logo[src*='rahul-chari-logo'] {
+  content: url('/sessions/rahul-chari-logo-white.png');
+  filter: none !important;
+}

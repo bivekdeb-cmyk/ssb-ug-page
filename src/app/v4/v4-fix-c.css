@@ -16,6 +16,15 @@
   }
 }
 
+@media (width >= 1056px) {
+  /* live projects' and the internships' rows still stopped at the column's edge beside the rail: their
+     sections clip sideways (`overflow-x-clip`), cutting the bleed the rows were given. The page's root
+     clips at the window instead */
+  :root:root:root:root body .v4-root main .cr-main :is(#live-projects, #internship) {
+    overflow-x: visible !important;
+  }
+}
+
 /* ── tablet pill (672–1055px) ───────────────────────────────────────────────────────────────────────── */
 @media (672px <= width < 1056px) {
   /* the labels wrapped (the pillar items' `white-space: normal`), so the pill was a 93px block of
@@ -76,7 +85,13 @@
 @media (width >= 672px) {
   /* the AI journey (8px of the track's grid gap left after the frame's -15px), live projects and the
      reels (their rows' 8px bottom padding) sat 40px under the cards: 32 */
-  :root:root:root:root body .v4-root main .cr-main :is(.sj-ai > .cn-frame, .h-scroller + div .cn-frame, .in-reels-row + .cn-frame) > .cn {
+  :root:root:root:root
+    body
+    .v4-root
+    main
+    .cr-main
+    :is(.sj-ai > .cn-frame, .h-scroller + div .cn-frame, .in-reels-row + .cn-frame)
+    > .cn {
     margin-top: 24px !important;
   }
 }

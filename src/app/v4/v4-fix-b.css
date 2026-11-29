@@ -4,8 +4,8 @@
 
 /* ── the pillars ─────────────────────────────────────────────────────────────────────────────────────── */
 /* the wrapper: /v3's reset gives every .v3-root a screen's height (min-height: 100vh), so wherever the
-   section ran shorter than the window the rest was an empty band over the faculty: 100px at 390 × 844, 124
-   at 768 × 1024, more on any tall window (the user's screenshot). The hero's root already drops it. */
+   section ran shorter than the window the rest was an empty band over the faculty: 100px at 390 × 844, 105
+   at 768 × 1024, more on any taller window (the user's screenshot). The hero's root already drops it. */
 :root:root:root:root body .v4-root .v4-pillars {
   min-height: 0;
 }
@@ -33,4 +33,23 @@
 /* a card's title to its line: 4px, tighter than every other card's 8 (the founders', the lab startups') */
 :root:root:root:root body .v4-root .v4-pillars .v3-pil-card .v3-card-title + .v3-body {
   margin-top: 8px;
+}
+
+/* ── the Innovation Lab's band ───────────────────────────────────────────────────────────────────────── */
+/* V1's extra 64px over the band (innovation-lab.css: "a breath after the curriculum") sat on top of its own
+   64px padding wherever the photo moment doesn't run (672-1055, short windows, reduced motion): 192px from
+   the mentors' row to the band's eyebrow. Here it follows the mentors, so the page's 64 + 64. In the moment
+   (padding 0, the photo flush at the band's top) the margin stays: it is the band's edge there. Phones
+   already drop it (mweb.css). Its first content "750px down" on desktop is the moment, not a gap: the stage
+   is a screen tall and sticky in a track 0.75 of a screen taller, so at the track's foot the head sits 75px
+   under the stage's top (the head and mosaic centred in the screen). */
+@media (width >= 672px) {
+  :root:root:root:root body .v4-root main section.lab[aria-labelledby='sil-band-title'] {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1056px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  :root:root:root:root body .v4-root main section.lab[aria-labelledby='sil-band-title'] {
+    margin-top: 64px;
+  }
 }
