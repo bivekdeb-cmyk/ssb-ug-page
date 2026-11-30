@@ -487,3 +487,220 @@ html body .v4-root .v4-hero .v3-gl-row[data-count='4'] .v3-gl-label {
     --v3-gutter: 20px;
   }
 }
+
+/* ── the leaders' logos as the SSB page's hero has them (2026-11-30, the user's ask): "Built by 100+ industry
+   leaders from" over five white tiles that turn over through the ten brands in their own colours
+   (HeroFrameFlipLogos, the SSB hero's component, its wave), and "Backed by" with the three backers under
+   them. Desktop: the two sit at the right of the headline, level with its foot, as on the SSB page; the
+   forest strip and its divider go. Tablets: under the actions. Phones keep their order (headline, pills,
+   tiles, actions, backers). ── */
+html body .v4-root .v4-hero .hf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html body .v4-root .v4-hero .hf-flip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  perspective: 600px;
+}
+html body .v4-root .v4-hero .hf-flip > li {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  padding: 12px 10px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+html body .v4-root .v4-hero .hf-flip-logo {
+  display: block;
+  width: 100%;
+  height: 28px; /* the tile's 52 less its 12 + 12 */
+  object-fit: contain;
+  animation: v4-flip-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transform-origin: 50% 50%;
+}
+@keyframes v4-flip-in {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0.3;
+  }
+  to {
+    transform: rotateX(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .v4-root .v4-hero .hf-flip-logo {
+    animation: none;
+  }
+}
+/* the band: the two groups stacked, no strip, no divider */
+@media (width >= 672px) {
+  html body .v4-root .v4-hero .v3-hero-band {
+    display: flex !important;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 0;
+    padding: 0;
+    isolation: auto;
+  }
+  html body .v4-root .v4-hero .v3-hero-band::after,
+  html body .v4-root .v4-hero .v3-hero-band-group:not(.v3-hero-band-leaders)::before {
+    content: none !important;
+  }
+  html body .v4-root .v4-hero .v3-hero-band-group {
+    gap: 12px;
+  }
+  html body .v4-root .v4-hero .hf-flip {
+    grid-template-columns: repeat(5, 88px);
+  }
+}
+/* desktop: the headline at the left, the logos at the right, both on the frame's foot */
+@media (width >= 1056px) {
+  html body .v4-root .v4-hero .v3-hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 48px;
+    padding-bottom: 56px;
+  }
+  html body .v4-root .v4-hero .v3-hero-row {
+    grid-column: 1;
+  }
+  html body .v4-root .v4-hero .v3-hero-band {
+    grid-column: 2;
+  }
+}
+/* tablets: under the actions, at the left */
+@media (672px <= width < 1056px) {
+  html body .v4-root .v4-hero .v3-hero-band {
+    margin-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+/* phones: the five tiles across the column */
+@media (width < 672px) {
+  html body .v4-root .v4-hero .hf-flip {
+    gap: 6px;
+  }
+  html body .v4-root .v4-hero .hf-flip > li {
+    height: 48px;
+    padding: 12px 6px;
+  }
+  html body .v4-root .v4-hero .hf-flip-logo {
+    height: 24px;
+  }
+}
+/* edge to edge (2026-11-30, the user's ask): the backers spread across the tiles' width, so both rows start
+   and end on the same lines (desktop: the column's 472px, flush with the page's right edge; tablets: the
+   full content width, the tiles stretched to it too) */
+/* the backers at their natural spacing with a hairline between each (2026-11-30, the user's ask; they
+   were spread edge to edge) */
+html body .v4-root .v4-hero .v3-hero-backers {
+  justify-content: flex-start;
+  gap: 0;
+}
+html body .v4-root .v4-hero .v3-hero-backers > li {
+  display: flex;
+  align-items: center;
+  padding-inline: 24px;
+}
+html body .v4-root .v4-hero .v3-hero-backers > li:first-child {
+  padding-left: 0;
+}
+html body .v4-root .v4-hero .v3-hero-backers > li + li {
+  border-left: 1px solid rgb(237 234 224 / 0.2);
+}
+@media (width < 672px) {
+  html body .v4-root .v4-hero .v3-hero-backers > li {
+    padding-inline: 16px;
+  }
+}
+@media (672px <= width < 1056px) {
+  html body .v4-root .v4-hero .hf-flip {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* the hero's margins as the SSB page's hero has them (2026-11-30, the user's ask: "reduce the margin, as on
+   the SSB page"): its words and logos 80px from the window's edges on desktop (the SSB hero's 16px inset
+   plus 64 inside it) and 40 on tablets, 64 under them; the film stays full-bleed, phones keep the 20 gutter */
+@media (width >= 1056px) {
+  html body .v4-root .v4-hero .v3-container.v3-hero-in {
+    max-width: none;
+    padding-inline: 80px;
+    padding-bottom: 64px;
+  }
+}
+@media (672px <= width < 1056px) {
+  html body .v4-root .v4-hero .v3-container.v3-hero-in {
+    max-width: none;
+    padding-inline: 40px;
+  }
+}
+
+/* the tiles in the dark theme (2026-11-30, the user's ask): the page's card green with its hairline in place
+   of white, and each brand's mark in white (public/logos/fold-white/: the SSB hero's files, their colour
+   turned to white and any white in a mark cleared, so Bain's box and IIMA's crest keep their detail) */
+html body .v4-root .v4-hero .hf-flip > li {
+  background: var(--v4-card);
+  box-shadow: inset 0 0 0 1px var(--v4-line);
+}
+html body .v4-root .v4-hero .hf-flip-logo {
+  opacity: 0.92;
+}
+@media (width >= 672px) {
+  /* the marks fill their files' width: 8px sides give each 72 of the tile's 88 */
+  html body .v4-root .v4-hero .hf-flip > li {
+    padding-inline: 8px;
+  }
+}
+
+/* the early bird's deadline under the actions (2026-11-30, the user's ask), as the SSB hero has its intake
+   line: a calendar icon and one quiet line, 16px under the buttons */
+html body .v4-root .v4-hero .v3-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-family: var(--v4-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--v4-ink-2);
+}
+html body .v4-root .v4-hero .v3-hero-note svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--v4-mint);
+}
+@media (width < 672px) {
+  /* phones: right under the actions, before "Backed by" (the copy's parts are ordered there) */
+  html body .v4-root .v4-hero .v3-hero-note {
+    order: 4;
+    margin-top: 12px;
+    font-size: 0.75rem;
+  }
+  html body .v4-root .v4-hero .v3-hero-note svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* the announcement bar (2026-11-30): the first fold still ends on the window's foot, the bar's measured
+   height (--hf-bar, HeroFrameBarHeight) taken out with the navbar's */
+@media (width >= 672px) {
+  html body .v4-root .v4-hero .v3-hero-stage {
+    min-height: max(480px, calc(100svh - var(--v4-nav-h) - var(--hf-bar, 0px)));
+  }
+}

@@ -142,7 +142,7 @@ export type DeckBizCard = {
   points: string[];
   image?: string;
   position?: string;
-  video?: { id: string; title: string };
+  video?: { id: string; title: string; start?: number };
   /** the panel at the foot: a kicker over one line, or several (UG: the ventures built in it) */
   proof?: { tag: string; text: string | string[] };
 };
@@ -171,7 +171,7 @@ export function DeckBusinessSection({
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLDivElement>(null);
   useSectionEntrance(ref, { decks: ['.dk-biz-grid > article'] });
-  const [open, setOpen] = React.useState<{ id: string; title: string } | null>(null);
+  const [open, setOpen] = React.useState<{ id: string; title: string; start?: number } | null>(null);
   const c = content;
   return (
     <Section ref={ref} density="roomy" aria-labelledby="dk-biz-title">
@@ -250,7 +250,7 @@ export function DeckBusinessSection({
           <ScrollDots scroller={rowRef} count={c.cards.length} itemName="business" fill="solid" autoplay={false} />
         </div>
       ) : null}
-      {open ? <Lightbox id={open.id} title={open.title} onClose={() => setOpen(null)} /> : null}
+      {open ? <Lightbox id={open.id} title={open.title} start={open.start} onClose={() => setOpen(null)} /> : null}
     </Section>
   );
 }

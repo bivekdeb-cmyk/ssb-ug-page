@@ -30,12 +30,20 @@ import {
   deckInternshipStats,
   deckLab,
   deckLiveLogos,
-  deckStartups,
   deckUsps,
 } from '@/content/deck';
 import { v3Hero } from '@/content/v3/hero';
 import { ugA_vision, ugC_aiBuilt, ugC_backing, ugC_global, ugC_intern, ugD_admissions } from '@/content/ug';
-import { v4_business, v4_glanceFacts, v4_heads, v4_marks } from '@/content/v4';
+import {
+  v4_built,
+  v4_business,
+  v4_deadline,
+  v4_founderAvatars,
+  v4_founderFeature,
+  v4_glanceFacts,
+  v4_heads,
+  v4_marks,
+} from '@/content/v4';
 import { AdmissionVideo } from '@/sections/admission/AdmissionVideo';
 import { AdmissionsV4 } from '@/sections/admissions/AdmissionsV4';
 import { BuiltCards } from '@/sections/built/BuiltCards';
@@ -55,6 +63,9 @@ import {
   DeckUspHead,
 } from '@/sections/deck/DeckSections';
 import { Curriculum, HomeNav, ScrollRefresh } from '@/sections/home/client';
+import { heroFrame } from '@/content/home';
+import { HeroFrameDeadline } from '@/sections/hero/frame/HeroFrame';
+import { HeroFrameFlipLogos } from '@/sections/hero/frame/HeroFrameFlipLogos';
 import { InnovationLabSection } from '@/sections/innovation-lab/InnovationLabSection';
 import { InternshipSection } from '@/sections/internship/InternshipSection';
 import { LiveProjectsSection } from '@/sections/live-projects/LiveProjectsSection';
@@ -113,6 +124,9 @@ export default function UgV4Page() {
       >
         <ScrollRefresh />
         <CalmEntrance />
+        {/* the announcement bar over the navbar, as the SSB page has it (2026-11-30, the user's ask): the early
+            bird's deadline with a live countdown; it sticks at the top and the navbar sits under it */}
+        <HeroFrameDeadline deadline={v4_deadline} />
         <HomeNav followTone pinned />
         <BottomNav
           instant
@@ -138,6 +152,22 @@ export default function UgV4Page() {
           {/* V1's actions (ssx-ui buttons, V1's arrow and download icons) on /v3's copy and hrefs; the
               glance keeps its three facts only (the proof figures are in the careers band) */}
           <Hero
+            note={
+              <>
+                <CalendarBlank aria-hidden="true" />
+                Early bird intake closes 31 Dec 2026
+              </>
+            }
+            leaders={
+              <HeroFrameFlipLogos
+                logos={heroFrame.flipLogos.map((l) => ({
+                  ...l,
+                  src: l.src.replace('/fold/', '/fold-white/'),
+                }))}
+                tiles={5}
+                wave
+              />
+            }
             ctas={
               <>
                 <Button asChild size="lg" variant="primary" className="v4-cta">
@@ -172,12 +202,12 @@ export default function UgV4Page() {
         </Tone>
         {/* 2 */}
         <Tone>
-          <DeckFounders head={v4_heads.founders} />
+          <DeckFounders head={v4_heads.founders} feature={v4_founderFeature} avatars={v4_founderAvatars} />
         </Tone>
         {/* 3 */}
         <Tone>
           <BuiltCards
-            content={{ ...deckStartups, ...v4_heads.built }}
+            content={{ ...v4_built, ...v4_heads.built }}
             variant="deck"
             hideSector
             phoneRows={2}

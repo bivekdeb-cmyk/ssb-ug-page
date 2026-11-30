@@ -127,6 +127,13 @@ export function CareersBento({
               <p className="v4cb-tag">{c.tall.tag}</p>
               <p className="v4cb-figure">{c.tall.value}</p>
               <p className="v4cb-label">{c.tall.label}</p>
+              {c.tall.cta ? (
+                <a className="v4cb-link" href={c.tall.cta.href}>
+                  <DownloadSimple weight="bold" aria-hidden="true" />
+                  {c.tall.cta.label}
+                </a>
+              ) : null}
+              {c.tall.note ? <p className="v4cb-note">{c.tall.note}</p> : null}
             </div>
           </article>
         </div>

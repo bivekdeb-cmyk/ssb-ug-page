@@ -19,8 +19,14 @@ import './hero.css';
 export function Hero({
   ctas,
   titles,
+  leaders,
+  note,
 }: {
+  /** A line under the actions (/v4, 2026-11-30: the early bird's deadline, as the SSB hero has its own). */
+  note?: ReactNode;
   ctas?: ReactNode;
+  /** In place of the leaders' scrolling logos (/v4, 2026-11-30: the SSB page's white tiles); /v3 keeps its own. */
+  leaders?: ReactNode;
   /** Another page's headline (/v4, 2026-11-29), in the content's `titles` shape; /v3 keeps its own. */
   titles?: readonly string[];
 } = {}) {
@@ -29,7 +35,7 @@ export function Hero({
     <V3Reveal className="v3-hero-band" delay={0.1}>
       <div className="v3-hero-band-group v3-hero-band-leaders">
         <p className="v3-eyebrow v3-hero-band-label">{c.leaders.label}</p>
-        <V3Logos logos={c.leaders.logos} label="Industry leaders’ companies" duration={45} />
+        {leaders ?? <V3Logos logos={c.leaders.logos} label="Industry leaders’ companies" duration={45} />}
       </div>
       <div className="v3-hero-band-group">
         <p className="v3-eyebrow v3-hero-band-label" id="top-backers">
@@ -81,6 +87,7 @@ export function Hero({
               </>
             )}
           </div>
+          {note ? <p className="v3-hero-note">{note}</p> : null}
         </V3Reveal>
       </HeroFilm>
     </section>

@@ -10,7 +10,7 @@ import { YouTubePlay } from './DeckKamath';
 import './deck-kamath.css';
 import './deck-founders.css';
 
-type Founder = {
+export type Founder = {
   name: string;
   credential: string;
   /** What they did with our students: the card's title, then one line. */
@@ -38,7 +38,11 @@ const FOUNDERS: Founder[] = [
     title: 'Offered ₹50 lakh to a student startup',
     line: 'In July 2026 he heard four startups our students built, and offered to back one of them, Hummusapiens.',
     avatar: '/media/mittal-avatar.jpg',
-    clip: { src: '/media/mittal-band.mp4', poster: '/media/mittal-band.webp', label: 'Student pitches at SSB' },
+    clip: {
+      src: '/media/mittal-band.mp4',
+      poster: '/media/mittal-band.webp',
+      label: 'Student pitches at SSB',
+    },
   },
   // (2026-11-16, the team's review: "add Shantanu Deshpande and Kiran Shah") the two in the first fold.
   // Shantanu's from his SSB masterclass on SSB's YouTube channel (31 Oct 2026, "The ₹100 Crore D2C
@@ -107,7 +111,12 @@ function FounderMedia({ f }: { f: Founder }) {
         allowFullScreen
       />
     ) : (
-      <button type="button" className="dkk-poster" onClick={() => setPlaying(true)} aria-label={`Play: ${f.name}, ${y.label}`}>
+      <button
+        type="button"
+        className="dkk-poster"
+        onClick={() => setPlaying(true)}
+        aria-label={`Play: ${f.name}, ${y.label}`}
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={y.poster} alt="" loading="lazy" decoding="async" />
         <YouTubePlay />
@@ -140,7 +149,12 @@ function FounderMedia({ f }: { f: Founder }) {
   return playing ? (
     <video src={f.clip.src} poster={f.clip.poster} autoPlay controls playsInline muted loop />
   ) : (
-    <button type="button" className="dkk-poster" onClick={() => setPlaying(true)} aria-label={`Play: ${f.name}, ${f.clip.label}`}>
+    <button
+      type="button"
+      className="dkk-poster"
+      onClick={() => setPlaying(true)}
+      aria-label={`Play: ${f.name}, ${f.clip.label}`}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={f.clip.poster} alt="" loading="lazy" decoding="async" />
       <YouTubePlay />
@@ -158,7 +172,32 @@ const HEAD = {
   sub: 'India’s best-known founders, in Scaler’s classrooms.',
 };
 
-export function DeckFounders({ head = HEAD }: { head?: { eyebrow: string; title: string; sub?: string } } = {}) {
+export function DeckFounders({
+  head = HEAD,
+  feature,
+  avatars,
+}: {
+  head?: { eyebrow: string; title: string; sub?: string };
+  /** /v4 (2026-11-30, the user's ask): one founder moved to the front, with this page's copy and media in
+   *  place of the default card's (any field left out keeps the default's); left out, the list as it is. */
+  feature?: { name: string } & Partial<Omit<Founder, 'name'>>;
+  /** /v4 (2026-11-30): this page's portraits by name, in place of the default avatars. */
+  avatars?: Readonly<Record<string, string>>;
+} = {}) {
+  const founders = React.useMemo(() => {
+    const list = avatars
+      ? FOUNDERS.map((f) => (avatars[f.name] ? { ...f, avatar: avatars[f.name] } : f))
+      : FOUNDERS;
+    if (!feature) return list;
+    const base = list.find((f) => f.name === feature.name);
+    if (!base) return list;
+    // the feature's media replaces the default's outright (a YouTube session, not the old still)
+    const media =
+      feature.youtube || feature.clip || feature.photo
+        ? { youtube: undefined, clip: undefined, photo: undefined }
+        : {};
+    return [{ ...base, ...media, ...feature }, ...list.filter((f) => f !== base)];
+  }, [feature, avatars]);
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dkf-card'] });
@@ -183,7 +222,7 @@ export function DeckFounders({ head = HEAD }: { head?: { eyebrow: string; title:
       {/* five cards now (2026-11-16): a row scrolled sideways at every width, three to a screen on the
           web, the page's arrows and dots under it */}
       <ul ref={rowRef} className="dkf-row" aria-label="Founders on campus">
-        {FOUNDERS.map((f) => (
+        {founders.map((f) => (
           <li key={f.name} className="dkf-card">
             <div className="dkk-video dkf-media">
               <FounderMedia f={f} />
@@ -212,7 +251,13 @@ export function DeckFounders({ head = HEAD }: { head?: { eyebrow: string; title:
         ))}
       </ul>
       <div className="dkf-dots">
-        <ScrollDots scroller={rowRef} count={FOUNDERS.length} itemName="founder" fill="solid" autoplay={false} />
+        <ScrollDots
+          scroller={rowRef}
+          count={founders.length}
+          itemName="founder"
+          fill="solid"
+          autoplay={false}
+        />
       </div>
     </Section>
   );

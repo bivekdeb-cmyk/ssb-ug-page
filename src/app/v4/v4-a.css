@@ -458,3 +458,26 @@ html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
 :root:root:root:root body .v4-root .v4-pillars .v3-head-text > .v3-eyebrow + .v3-title {
   margin-top: 8px !important;
 }
+
+/* #built, Pranav Bagla's portrait: his face centred in the phones' narrower card too (2026-11-30, the
+   user's ask); desktop's 0% is set by the card's focus (content/v4.ts) */
+@media (width < 672px) {
+  :root:root:root:root body .v4-root :is(#v4-w, main) #built img[src*='pranav-bagla'] {
+    object-position: 12% 40% !important;
+  }
+}
+
+/* the vision's words at the top of their column, level with the film's top edge (2026-11-30, the user's
+   ask; they sat at its foot), on desktop where the two sit side by side */
+@media (width >= 1056px) {
+  :root:root:root:root body .v4-root :is(#v4-w, main) #vision .adm-video-copy {
+    justify-content: flex-start !important;
+    align-self: start !important;
+  }
+}
+@media (width < 672px) {
+  /* the vision's new line at the phones' subtext size, 12px */
+  :root:root:root:root body .v4-root :is(#v4-w, main) #vision .adm-video-copy > p:not(.adm-video-k) {
+    font-size: 0.75rem !important;
+  }
+}

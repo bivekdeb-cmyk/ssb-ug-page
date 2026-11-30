@@ -933,3 +933,20 @@ html body .v4-root [aria-labelledby='faq-title'] .dkf-a-inner > p:last-child {
   content: url('/sessions/rahul-chari-logo-white.png');
   filter: none !important;
 }
+
+/* the SSB logo the team supplied (2026-11-30, the user's file: public/logos/ssb-logo-v4.svg, the white
+   wordmark beside the shield with its green mark) in place of the design system's SSB logo, in the navbar
+   and the footer, on /v4 only. Same proportions (203 × 79 vs 103 × 40), so it takes the old one's box: the
+   old drawing is hidden and the file is the box's background. The link keeps its own accessible name. */
+:root:root:root body .v4-root [data-slot='logo'][data-logo-brand='ssb'] {
+  aspect-ratio: 203 / 79;
+  background: url('/logos/ssb-logo-v4.svg') left center / contain no-repeat;
+}
+:root:root:root body .v4-root [data-slot='logo'][data-logo-brand='ssb'] > svg {
+  visibility: hidden;
+}
+/* the footer whitened its old one-colour logo with a filter (deck-footer.css, `.dkft-brand > :first-child`),
+   which turned this logo's green mark white too and filled the shield: no filter for the new logo */
+:root:root:root body .v4-root .dkft-brand > [data-slot='logo'][data-logo-brand='ssb'] {
+  filter: none;
+}

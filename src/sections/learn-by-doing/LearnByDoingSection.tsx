@@ -84,7 +84,18 @@ function ChallengeCard({ item, onPlay }: { item: Item; onPlay: () => void }) {
 }
 
 /** The video, large, over the page; Esc, the close button or a click outside closes it. */
-export function Lightbox({ id, title, onClose }: { id: string; title: string; onClose: () => void }) {
+export function Lightbox({
+  id,
+  title,
+  onClose,
+  start,
+}: {
+  id: string;
+  title: string;
+  onClose: () => void;
+  /** Seconds into the video to start at (/v4's NeoSapiens card, 2026-11-30); left out, from the start. */
+  start?: number;
+}) {
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -94,7 +105,7 @@ export function Lightbox({ id, title, onClose }: { id: string; title: string; on
     <div className="lb-box" role="dialog" aria-modal="true" aria-label={title} onClick={onClose}>
       <div className="lb-box-frame" onClick={(e) => e.stopPropagation()}>
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1${start ? `&start=${start}` : ''}`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
