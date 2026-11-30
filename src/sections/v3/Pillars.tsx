@@ -20,22 +20,12 @@ import './pillars.css';
 export type PillarDetail = {
   /** the card's subtext, in place of the pillar's own line */
   line?: string;
-  text: string;
+  /** a paragraph in place of the bullets (left out, the bullets stay) */
+  text?: string;
   /** white marks, each at its own height (px) so they read as one size */
   logos?: readonly { src: string; alt: string; h: number }[];
   pills?: readonly string[];
 };
-
-/** Under a pillar's line (/v4): the paragraph, then its row of logos or pills (inline elements, as the card's
- *  meta row is a <p>). */
-function PillarFoot({ d }: { d: PillarDetail }) {
-  return (
-    <>
-      <span className="v3-pil-text">{d.text}</span>
-      <PillarRow d={d} />
-    </>
-  );
-}
 
 function PillarRow({ d }: { d: PillarDetail }) {
   if (d.logos?.length) {
@@ -87,9 +77,9 @@ export function Pillars({
   highlight,
   details,
 }: {
-  /** In place of a pillar's bullets (/v4, 2026-11-30): a short paragraph under its line, then a row of logos
-   *  or pills that carries the pillar's names and figures. By pillar, in order; a pillar left out keeps its
-   *  bullets. */
+  /** Per pillar, in order (/v4, 2026-11-30): another subtext, and a row of logos or pills under the bullets
+   *  that carries the pillar's names and figures (a `text` would replace the bullets with a paragraph). A
+   *  pillar left out keeps its own. */
   details?: readonly (PillarDetail | undefined)[];
   /** Phrases to pick out in the bullets (/v4, 2026-11-30: the key facts, so the eye lands on them); /v3 has
    *  none. Each is matched as written. */
@@ -127,22 +117,28 @@ export function Pillars({
             body={details?.[i]?.line ?? p.line}
             sizes="(min-width: 1056px) 44vw, (min-width: 672px) 55vw, 90vw"
             meta={
-              details?.[i] ? (
-                <PillarFoot d={details[i]!} />
-              ) : (
-                <span role="list" className="v3-pil-points">
-                  {p.points.map((pt, j) => (
-                    <span key={pt} role="listitem" className="v3-pil-point">
-                      {pointIcons?.[i]?.[j] ? (
-                        <span className="v3-pil-point-icon" aria-hidden="true">
-                          {pointIcons[i][j]}
-                        </span>
-                      ) : null}
-                      {highlight ? <span>{mark(pt, highlight)}</span> : pt}
-                    </span>
-                  ))}
-                </span>
-              )
+              <>
+                {details?.[i]?.text ? (
+                  <span className="v3-pil-text">{details[i]!.text}</span>
+                ) : (
+                  <span role="list" className="v3-pil-points">
+                    {p.points.map((pt, j) => (
+                      <span key={pt} role="listitem" className="v3-pil-point">
+                        {pointIcons?.[i]?.[j] ? (
+                          <span className="v3-pil-point-icon" aria-hidden="true">
+                            {pointIcons[i][j]}
+                          </span>
+                        ) : null}
+                        {highlight ? <span>{mark(pt, highlight)}</span> : pt}
+                      </span>
+                    ))}
+                  </span>
+                )}
+                {/* /v4: a row of logos or pills under the bullets (inline elements: the meta row is a <p>) */}
+                {details?.[i]?.logos?.length || details?.[i]?.pills?.length ? (
+                  <PillarRow d={details[i]!} />
+                ) : null}
+              </>
             }
           />
         ))}

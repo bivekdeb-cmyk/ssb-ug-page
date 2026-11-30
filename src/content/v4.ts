@@ -598,11 +598,10 @@ export const v4_pillarHighlights = [
  *  from Wikimedia Commons, public domain), each at a height that reads as one size. */
 const L = (name: string, alt: string, h: number) => ({ src: `/logos/pillars/${name}.png`, alt, h });
 export const v4_pillarDetails = [
-  // every subtext two lines and every paragraph three on desktop (2026-11-30, the user's ask: the same length
-  // on every card), from the card's own line and bullets and the page's own facts
+  // every subtext 15 words, two lines (2026-11-30, the user's ask: the same length on every card); the bullets
+  // stay as they were (the user's call), with this row of logos or pills added under them
   {
     line: '250+ hours with the founders, CXOs and investors who build, run and fund real companies.',
-    text: 'Learn from founders, CXOs, industry leaders and professors from the world’s top schools, beside a selective cohort and talented SST & PGP peers.',
     logos: [
       L('stanford', 'Stanford', 19),
       L('oxford', 'Oxford', 22),
@@ -612,27 +611,22 @@ export const v4_pillarDetails = [
   },
   {
     line: 'A MicroSaaS tool, D2C brand, content channel and your own startup, all with real customers.',
-    text: 'Build each one with Scaler Innovation Lab and SST tech co-founders behind you, plus a Content Creator Lab for your own creator-preneur journey.',
     pills: ['₹5 Cr venture fund', 'VC Demo Days', '50+ investors'],
   },
   {
     line: 'Work inside companies from your first summer, from startups to MNCs, in India and abroad.',
-    text: 'Take founder’s office and EIR roles at top Indian startups, or intern abroad, with hiring partners across MNCs and AI companies, from Year 1.',
     pills: ['12+ global internships', '1,200+ hiring partners'],
   },
   {
     line: 'Build AI agents and products that real businesses use, and no coding background is needed.',
-    text: '500+ hours of applied AI across 30+ tools and 3 hackathons alongside SST, then ship 4+ real products with 1:1 mentorship from practitioners at',
     logos: [L('openai', 'OpenAI', 17), L('meta', 'Meta', 15), L('google', 'Google', 18)],
   },
   {
     line: 'Study business on factory floors and in global hubs, from Singapore to India’s textile mills.',
-    text: 'Join immersions at top schools abroad, visit India’s factories and company headquarters, and go on winter treks and cultural trips across India.',
     pills: ['2+ global immersions', '6+ industry visits', '4+ winter treks'],
   },
   {
     line: 'Solve real problems for real businesses, from leading brands to the one your family runs.',
-    text: 'Work on live briefs from brands like these, study Harvard Business School cases, and take an optional Family Business track from Year 3.',
     logos: [
       L('ajio', 'AJIO', 17),
       L('mokobara', 'Mokobara', 13),

@@ -620,3 +620,15 @@ html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
     font-size: 0.75rem;
   }
 }
+
+/* the row's divider edge to edge at every window size (2026-11-30): the card's meta row stretched (it shrank to
+   its content in narrower windows); the bullets' own separators stay inside the text margin (the user's call) */
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-meta {
+  align-self: stretch !important;
+  width: auto !important;
+  max-width: none !important;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-points {
+  width: 100% !important;
+  max-width: none !important;
+}
