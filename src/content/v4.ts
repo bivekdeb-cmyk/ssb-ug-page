@@ -566,31 +566,6 @@ export const v4_built = {
   ),
 };
 
-/** The pillars' key facts, picked out in their bullets (2026-11-30, the user's ask: names and figures the eye
- *  should land on), one or two per bullet, as the bullets write them. */
-export const v4_pillarHighlights = [
-  'Founders, CXOs & Industry leaders',
-  'Stanford, Oxford, IIM & ISB',
-  'SST & PGP peers',
-  '₹5 Cr venture fund',
-  'VC Demo Days',
-  'Scaler Innovation Lab',
-  'Content Creator Lab',
-  'Founder’s office & EIR roles',
-  '12+ global internships',
-  '1,200+ hiring partners',
-  '500+ hours',
-  '4+ shipped products',
-  'OpenAI, Meta, Google',
-  '30+ tools',
-  '3 hackathons',
-  '2+ Global immersions',
-  '6+ Visits',
-  '4+ Winter Treks',
-  'Mokobara, Ajio, Practo & Quenzy',
-  'Family Business track',
-  'Harvard Business School',
-] as const;
 
 /** The pillars as a paragraph and a foot (2026-11-30, the user's idea: logos or pills at the bottom of each
  *  card give it weight and catch the eye; the copy rewritten around them). Each paragraph is the card's own
@@ -611,7 +586,7 @@ export const v4_pillarDetails = [
   },
   {
     line: 'A MicroSaaS tool, D2C brand, content channel and your own startup, all with real customers.',
-    pills: ['₹5 Cr venture fund', 'VC Demo Days', '50+ investors'],
+    pills: ['₹5 Cr venture fund', 'VC Demo Days'],
   },
   {
     line: 'Work inside companies from your first summer, from startups to MNCs, in India and abroad.',
@@ -623,7 +598,7 @@ export const v4_pillarDetails = [
   },
   {
     line: 'Study business on factory floors and in global hubs, from Singapore to India’s textile mills.',
-    pills: ['2+ global immersions', '6+ industry visits', '4+ winter treks'],
+    pills: ['2+ global immersions', '6+ industry visits'],
   },
   {
     line: 'Solve real problems for real businesses, from leading brands to the one your family runs.',
