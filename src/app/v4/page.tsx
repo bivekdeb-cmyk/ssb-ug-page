@@ -43,6 +43,8 @@ import {
   v4_glanceFacts,
   v4_heads,
   v4_marks,
+  v4_pillarDetails,
+  v4_pillarHighlights,
 } from '@/content/v4';
 import { AdmissionVideo } from '@/sections/admission/AdmissionVideo';
 import { AdmissionsV4 } from '@/sections/admissions/AdmissionsV4';
@@ -232,6 +234,8 @@ export default function UgV4Page() {
           <V3Boot />
           <Pillars
             eyebrow="Programme"
+            highlight={v4_pillarHighlights}
+            details={v4_pillarDetails}
             title={v4_heads.pillars.title}
             lead={v4_heads.pillars.lead}
             nav="dots"

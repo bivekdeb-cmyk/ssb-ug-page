@@ -481,3 +481,142 @@ html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
     font-size: 0.75rem !important;
   }
 }
+
+/* the pillars' key facts (2026-11-30, the user's ask: "make them stand out so the eye goes there"): medium
+   weight in the page's mint, the rest of each bullet as it was */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-hl {
+  font-weight: 500 !important;
+  color: var(--v4-mint) !important;
+}
+
+/* phones: each pillar card sizes its own text (2026-11-30, the user's ask). The carousel shares its rows
+   across the cards (subgrid), so where one card's title or line wraps to two lines every card kept room for
+   two, leaving gaps under the one-line ones. Below 672px the cards drop the shared rows and stack their parts
+   in order; the cards stay one height, any spare room at their feet. Desktop keeps the shared rows. */
+/* (2026-11-30, then the user's follow-up: "every card should follow the same rule, no gap at the bottom")
+   At every width each card stacks its own parts and ends where they end: 8px title → line, 20px line →
+   bullets, then the card's padding, so no card carries another card's line heights or spare room. */
+:root:root:root body .v4-root .v4-pillars .v3-car-list > .v3-car-item {
+  display: block !important;
+  align-self: stretch !important;
+}
+:root:root:root body .v4-root .v4-pillars .v3-car-list > .v3-car-item > .v3-card {
+  display: flex !important;
+  flex-direction: column;
+  height: 100% !important;
+}
+/* then (the user's next call): every card one height, the tallest's; the bullets sit at each card's foot, so
+   a card's spare room falls between its line and its bullets (at least 20px), never under the bullets */
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-body {
+  margin-bottom: 20px;
+}
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-meta {
+  margin-top: auto !important;
+}
+/* the card's foot matches its sides: 16px under the last bullet on phones, 20 from 672px (the bullets' own
+   8 / 12 plus this) */
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-meta {
+  margin-bottom: 8px;
+}
+/* the vision's line in the sections' subtext role (2026-11-30, the user's ask: fix the hierarchy): the warm
+   grey, 16px under the title on desktop (8 on phones), as the founders' and every other header's */
+:root:root:root:root body .v4-root :is(#v4-w, main) #vision .adm-video-sub {
+  color: var(--v4-ink-2) !important;
+  margin-top: 16px !important;
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root :is(#v4-w, main) #vision .adm-video-sub {
+    margin-top: 8px !important;
+  }
+}
+
+/* ── the pillars' foot (2026-11-30, the user's idea): under each card's paragraph, on a hairline, a row of
+   white logos (each at its own height in the markup, so they read as one size) or of pills in the hero's
+   style (mint on deep-green glass, a mint edge, round). It sits at the card's foot; the paragraph's spare
+   room falls above it. ── */
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--v4-line);
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot--logos {
+  gap: 12px 28px;
+  min-height: 44px;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-logo {
+  display: inline-flex;
+  align-items: center;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-logo img {
+  display: block;
+  width: auto;
+  max-width: none;
+  opacity: 0.9;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot--pills {
+  gap: 8px;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgb(118 196 150 / 0.45);
+  border-radius: 999px;
+  background: rgb(10 36 22 / 0.72);
+  font-family: var(--v4-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--v4-mint);
+  white-space: nowrap;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+    padding-top: 12px;
+  }
+  :root:root:root body .v4-root .v4-pillars .v3-pil-foot--logos {
+    gap: 10px 18px;
+    min-height: 36px;
+  }
+  /* phones: every mark at 80% of its height, in the layout (zoom, not a transform) so four fit on a row */
+  :root:root:root body .v4-root .v4-pillars .v3-pil-logo {
+    zoom: 0.8;
+  }
+  :root:root:root body .v4-root .v4-pillars .v3-pil-pill {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* (the user's follow-up) the pillar's line stays as its subtext; the paragraph sits under it as its own block,
+   then the row. The divider over the row runs edge to edge across the card: the row reaches out past the
+   card's text margin (20px, 16 on phones) and pads back in, so the logos and pills stay on the text's line. */
+:root:root:root body .v4-root .v4-pillars .v3-pil-text {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-body);
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--v4-ink-2);
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+  --pil-in: 20px;
+  width: calc(100% + 2 * var(--pil-in));
+  margin-inline: calc(-1 * var(--pil-in));
+  padding-inline: var(--pil-in);
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+    --pil-in: 16px;
+  }
+  :root:root:root body .v4-root .v4-pillars .v3-pil-text {
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+  }
+}

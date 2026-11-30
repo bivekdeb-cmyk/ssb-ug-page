@@ -17,6 +17,66 @@ import './pillars.css';
  * on their own black; `cut` (/v4), the same art cut out of its black (public/pillars/cut/, transparent) for
  * the page to set on its own colour. `pointIcons` sets an icon before each bullet.
  */
+export type PillarDetail = {
+  /** the card's subtext, in place of the pillar's own line */
+  line?: string;
+  text: string;
+  /** white marks, each at its own height (px) so they read as one size */
+  logos?: readonly { src: string; alt: string; h: number }[];
+  pills?: readonly string[];
+};
+
+/** Under a pillar's line (/v4): the paragraph, then its row of logos or pills (inline elements, as the card's
+ *  meta row is a <p>). */
+function PillarFoot({ d }: { d: PillarDetail }) {
+  return (
+    <>
+      <span className="v3-pil-text">{d.text}</span>
+      <PillarRow d={d} />
+    </>
+  );
+}
+
+function PillarRow({ d }: { d: PillarDetail }) {
+  if (d.logos?.length) {
+    return (
+      <span className="v3-pil-foot v3-pil-foot--logos" role="list">
+        {d.logos.map((l) => (
+          <span key={l.src} role="listitem" className="v3-pil-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small static marks */}
+            <img src={l.src} alt={l.alt} style={{ height: l.h }} loading="lazy" decoding="async" />
+          </span>
+        ))}
+      </span>
+    );
+  }
+  return (
+    <span className="v3-pil-foot v3-pil-foot--pills" role="list">
+      {d.pills?.map((p) => (
+        <span key={p} role="listitem" className="v3-pil-pill">
+          {p}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** The bullet with each of `phrases` it contains wrapped in a <strong>. */
+function mark(text: string, phrases?: readonly string[]): ReactNode {
+  const hits = phrases?.filter((ph) => text.includes(ph));
+  if (!hits?.length) return text;
+  const esc = hits.map((h) => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  return text.split(new RegExp(`(${esc.join('|')})`)).map((part, k) =>
+    hits.includes(part) ? (
+      <strong key={k} className="v3-pil-hl">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function Pillars({
   nav = 'arrows',
   art = 'black',
@@ -24,7 +84,16 @@ export function Pillars({
   eyebrow,
   title,
   lead,
+  highlight,
+  details,
 }: {
+  /** In place of a pillar's bullets (/v4, 2026-11-30): a short paragraph under its line, then a row of logos
+   *  or pills that carries the pillar's names and figures. By pillar, in order; a pillar left out keeps its
+   *  bullets. */
+  details?: readonly (PillarDetail | undefined)[];
+  /** Phrases to pick out in the bullets (/v4, 2026-11-30: the key facts, so the eye lands on them); /v3 has
+   *  none. Each is matched as written. */
+  highlight?: readonly string[];
   /** Another page's title and lead (/v4, 2026-11-29: shorter header copy); /v3 keeps its own. */
   title?: string;
   lead?: string;
@@ -55,21 +124,25 @@ export function Pillars({
             ratio="16/9"
             eyebrow={String(i + 1).padStart(2, '0')}
             title={p.title}
-            body={p.line}
+            body={details?.[i]?.line ?? p.line}
             sizes="(min-width: 1056px) 44vw, (min-width: 672px) 55vw, 90vw"
             meta={
-              <span role="list" className="v3-pil-points">
-                {p.points.map((pt, j) => (
-                  <span key={pt} role="listitem" className="v3-pil-point">
-                    {pointIcons?.[i]?.[j] ? (
-                      <span className="v3-pil-point-icon" aria-hidden="true">
-                        {pointIcons[i][j]}
-                      </span>
-                    ) : null}
-                    {pt}
-                  </span>
-                ))}
-              </span>
+              details?.[i] ? (
+                <PillarFoot d={details[i]!} />
+              ) : (
+                <span role="list" className="v3-pil-points">
+                  {p.points.map((pt, j) => (
+                    <span key={pt} role="listitem" className="v3-pil-point">
+                      {pointIcons?.[i]?.[j] ? (
+                        <span className="v3-pil-point-icon" aria-hidden="true">
+                          {pointIcons[i][j]}
+                        </span>
+                      ) : null}
+                      {highlight ? <span>{mark(pt, highlight)}</span> : pt}
+                    </span>
+                  ))}
+                </span>
+              )
             }
           />
         ))}
