@@ -709,3 +709,21 @@ html body .v4-root .v4-hero .v3-hero-note svg {
     min-height: max(480px, calc(100svh - var(--v4-nav-h) - var(--hf-bar, 0px)));
   }
 }
+/* phones: "Backed by" on one line down to 320 (2026-11-30, the user's ask; at 375 Lightrock dropped to a
+   second line): the marks and the Tiger Global wordmark about 20% smaller, 12px either side of each divider */
+@media (width < 672px) {
+  html body .v4-root .v4-hero .v3-hero-backers {
+    --v3-logo-h: 16px;
+    flex-wrap: nowrap;
+  }
+  :root:root:root body .v4-root .v4-hero .v3-hero-backers > li {
+    padding-inline: 12px;
+  }
+  :root:root:root body .v4-root .v4-hero .v3-hero-backers > li:first-child {
+    padding-left: 0;
+  }
+  :root:root:root body .v4-root .v4-hero .v3-hero-backer-name {
+    font-size: 0.8125rem !important;
+    white-space: nowrap;
+  }
+}
