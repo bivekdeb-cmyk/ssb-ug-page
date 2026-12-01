@@ -56,6 +56,8 @@ export const v4_business = {
   ...ugC_business,
   cards: ugC_business.cards.map((c, i) => ({
     ...c,
+    // the fourth card's header (2026-12-01, the user's ask)
+    ...(i === 3 ? { label: 'Hustle Venture' } : {}),
     image: PHOTOS[i]?.image ?? ART[i] ?? c.image,
     position: '50% 50%',
     ...(PHOTOS[i]?.video ? { video: PHOTOS[i].video } : {}),
