@@ -4,8 +4,9 @@
  * (V1 reads them).
  */
 import { deckOutcomes, deckStartups } from './deck';
+import { domesticImmersions } from './immersions';
 import { placements } from './placements';
-import { ugC_business } from './ug';
+import { ugC_aiBuilt, ugC_business, ugC_intern } from './ug';
 import { v3Glance } from './v3/glance';
 import { v3Careers } from './v3/careers';
 import { img, V3_HREF } from './v3/types';
@@ -44,12 +45,9 @@ const PHOTOS: Record<number, { image: string; video?: { id: string; title: strin
   },
   2: { image: '/media/biz-content.webp?v=2' }, // closer, less headroom (2026-11-30)
   3: {
-    image: '/media/biz-neosapiens.webp',
-    video: {
-      id: 'gJtS3b5gCuk',
-      title: 'NeoSapien got backed on Shark Tank, built at SST’s Innovation Lab',
-      start: 112,
-    },
+    // the students' VC pitch (2026-12-02, the user's link), its thumbnail as the picture
+    image: '/media/biz-hustle.webp',
+    video: { id: '6V9RgMnFFaU', title: 'Next $Billion Dollar Idea? Business School Students Pitch to VCs' },
   },
 };
 export const v4_business = {
@@ -530,8 +528,9 @@ const v4Photos: Record<
   // Antimattr's own wordmark (2026-11-30, the user's file) in place of the earbuds stand-in, on its black,
   // extended top and bottom so the whole word shows in the cards' tall crops
   'https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1200&q=75': {
-    image: { src: '/media/antimattr-wordmark.webp', alt: 'Antimattr', width: 900, height: 1736 },
-    focus: [0.5, 0.5],
+    // the team's photo (2026-12-02, the user's photo), in place of the wordmark
+    image: { src: '/media/antimattr-team.webp', alt: 'Antimattr’s team', width: 1100, height: 1083 },
+    focus: [0.5, 0.35],
   },
   // Pranav Bagla's portrait (2026-11-30, the user's photo) in place of the market-chart stand-in; his face
   // sits left of centre, so the tall crops are anchored on it
@@ -540,6 +539,16 @@ const v4Photos: Record<
     // his face is 27.6% across the photo: at 0% the desktop card (181 × 222) shows it at its middle; phones'
     // narrower card needs 12% (v4-a.css)
     focus: [0, 0.4],
+  },
+  // Shruti Verma with a peer at an SST meet (2026-12-02, the user's photo), the tall crop on her face
+  'https://images.unsplash.com/photo-1509017174183-0b7e0278f1ec?auto=format&fit=crop&w=1200&q=75': {
+    image: { src: '/ug/sst/shruti-fam.webp', alt: 'Shruti Verma', width: 1000, height: 1125 },
+    focus: [0.66, 0.45],
+  },
+  // Varsha Devaraj on campus (2026-12-02, the user's photo) in place of the microphone stand-in
+  'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=75': {
+    image: { src: '/ug/sst/varsha.webp', alt: 'Varsha Devaraj', width: 1000, height: 1064 },
+    focus: [0.54, 0.2],
   },
   // Krishna's portrait (2026-11-30, the user's photo), his face at the middle of the frame
   '/ug/sst/krishna.webp': {
@@ -561,11 +570,68 @@ const v4Photos: Record<
     focus: [0.5, 0.3],
   },
 };
+/** The immersions (2026-12-02, the user's ask): Britannia and Instamart first, the rest in their order;
+ *  Instamart's white wordmark (cut from its App Store icon) and Akshayakalpa's with its black words white,
+ *  both readable on the dark card. */
+const v4TripLogos: Record<string, { src: string; alt: string }> = {
+  'Swiggy Instamart': { src: '/logos/instamart-white.webp', alt: 'Instamart' },
+  Akshayakalpa: { src: '/logos/akshayakalpa-white.webp', alt: 'Akshayakalpa' },
+};
+const v4TripFirst = ['Britannia', 'Swiggy Instamart', 'Akshayakalpa']; // Akshayakalpa third (the user's ask)
+export const v4_trips = [
+  ...v4TripFirst.map((n) => domesticImmersions.find((t) => t.name === n)!),
+  ...domesticImmersions.filter((t) => !v4TripFirst.includes(t.name)),
+].map((t) => (v4TripLogos[t.name] ? { ...t, logo: v4TripLogos[t.name] } : t));
+
+/** "Where Scaler students intern" (2026-12-02, the user's ask: real photos from the live SSB page in place of
+ *  stand-ins): Aashish US's own portrait (the live page's, already in public/alumni/). The others' stand-ins
+ *  stay: the live page has no clean photo of them (Akarsh's and Yukthi's are reel covers with a play
+ *  button and a banner over the face). */
+const v4InternPhotos: Record<string, { title?: string; photo: string; position: string }> = {
+  'Aashish US': { photo: '/alumni/aashish-us.webp', position: '28% 35%' },
+  // Akarsh Sharma's portrait (2026-12-02, the user's photo), the crop on his face
+  'Akarsh Sharma': { photo: '/alumni/akarsh-sharma.webp', position: '50% 22%' },
+  // Shruti (her Fam name tag) with a peer at an SST meet (2026-12-02, the user's photo)
+  Shruti: { title: 'Shruti Verma', photo: '/ug/sst/shruti-fam.webp', position: '50% 24%' },
+};
+const v4InternItems = ugC_intern.people.items.map((p) =>
+  v4InternPhotos[p.title] ? { ...p, ...v4InternPhotos[p.title] } : p,
+);
+// Sarosha Pais's card (a stand-in photo) fifth rather than second (2026-12-02, the user's ask)
+const v4Sarosha = v4InternItems.filter((p) => p.title === 'Sarosha Pais');
+const v4InternRest = v4InternItems.filter((p) => p.title !== 'Sarosha Pais');
+export const v4_internPeople = {
+  ...ugC_intern.people,
+  items: [...v4InternRest.slice(0, 4), ...v4Sarosha, ...v4InternRest.slice(4)],
+};
+
+/** "Built with AI at Scaler" (2026-12-02, the user's photos): Gradesense's founder Ayush Poojary at the
+ *  lectern, cropped in on his face and sharpened. */
+const v4AiPhotos: Record<string, { image: string; position: string }> = {
+  Gradesense: { image: '/media/built/gradesense-ayush.webp', position: '50% 50%' },
+};
+/** the voice AI card under its student's name (2026-12-02, the user's word: Varsha Devaraj) */
+const v4AiNames: Record<string, { title: string; text: string; image?: string; position?: string }> = {
+  'Voice AI concierge': {
+    title: 'Varsha Devaraj',
+    text: 'Built a voice AI concierge at 20',
+    image: '/ug/sst/varsha.webp', // her photo (2026-12-02), the crop on her face
+    position: '54% 18%',
+  },
+};
+export const v4_aiBuilt = {
+  ...ugC_aiBuilt,
+  items: ugC_aiBuilt.items.map((v) => ({ ...v, ...v4AiPhotos[v.title], ...v4AiNames[v.title] })),
+};
+
 export const v4_built = {
   ...deckStartups,
-  companies: deckStartups.companies.map((c) =>
-    c.image && v4Photos[c.image.src] ? { ...c, ...v4Photos[c.image.src] } : c,
-  ),
+  companies: deckStartups.companies
+    .map((c) => (c.image && v4Photos[c.image.src] ? { ...c, ...v4Photos[c.image.src] } : c))
+    // the voice AI student's name (2026-12-02, the user's word): Varsha Devaraj
+    .map((c) => (c.by === '[Name], from Telangana' ? { ...c, by: 'Varsha Devaraj, from Telangana' } : c))
+    // and the Fam intern's (2026-12-02): Shruti Verma
+    .map((c) => (c.by === '[Name], from Uttar Pradesh' ? { ...c, by: 'Shruti Verma, from Uttar Pradesh' } : c)),
 };
 
 

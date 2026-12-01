@@ -33,9 +33,12 @@ import {
   deckUsps,
 } from '@/content/deck';
 import { v3Hero } from '@/content/v3/hero';
-import { ugA_vision, ugC_aiBuilt, ugC_backing, ugC_global, ugC_intern, ugD_admissions } from '@/content/ug';
+import { ugA_vision, ugC_backing, ugC_global, ugC_intern, ugD_admissions } from '@/content/ug';
 import {
   v4_built,
+  v4_trips,
+  v4_aiBuilt,
+  v4_internPeople,
   v4_business,
   v4_deadline,
   v4_founderAvatars,
@@ -260,7 +263,8 @@ export default function UgV4Page() {
         <Tone>
           <InnovationLabSection
             band={{ ...deckLab.band, ...v4_heads.lab }}
-            ventures={deckLab.ugVentures}
+            // without NeoSapiens's card (2026-12-02, the user's ask); the business cards still carry it
+            ventures={deckLab.ugVentures.filter((v) => v.company !== 'NeoSapiens')}
             variant="deck"
             builtCards
           />
@@ -293,7 +297,7 @@ export default function UgV4Page() {
                   <DeckUsp num="01" usp="03" label={deckUsps.items[2].label}>
                     {/* as the main page: the domestic immersions, then the global immersion's own section
                         (its photo stage and the destinations' rail) */}
-                    <DeckImmersionsSection track={false} head={v4_heads.immersions} />
+                    <DeckImmersionsSection track={false} head={v4_heads.immersions} trips={v4_trips} />
                     <DeckGlobalImmersion content={{ ...ugC_global, ...v4_heads.global }} />
                   </DeckUsp>
                 ),
@@ -316,7 +320,7 @@ export default function UgV4Page() {
                 node: (
                   <DeckUsp num="03" usp="02" label={deckUsps.items[1].label}>
                     <DeckAiProductsSection
-                      built={ugC_aiBuilt}
+                      built={v4_aiBuilt}
                       content={{ ...deckAiProducts, ...v4_heads.ai }}
                     />
                     <Curriculum part="ai" aiCarousel deck aiHead={v4_heads.aiTerms} />
@@ -343,7 +347,7 @@ export default function UgV4Page() {
                       stats={deckInternshipStats}
                       reels="framed"
                       head={{ ...ugC_intern.head, ...v4_heads.internship }}
-                      people={ugC_intern.people}
+                      people={v4_internPeople}
                     />
                   </DeckUsp>
                 ),

@@ -211,6 +211,18 @@
 :root:root:root body .v4-root main .dk-usp .dk-trips .dk-card-text {
   margin-top: 6px;
 }
+/* the logos at one weight (2026-12-02): Instamart's wide wordmark a little lower, Akshayakalpa's badge and
+   two-line words taller, the row 28px so the titles stay level */
+:root:root:root body .v4-root main .dk-usp .dk-trips .dk-trip-logo-box {
+  height: 28px;
+}
+:root:root:root body .v4-root main .dk-usp .dk-trips .dk-trip-logo[alt='Instamart'] {
+  max-height: 18px;
+}
+:root:root:root body .v4-root main .dk-usp .dk-trips .dk-trip-logo[alt='Akshayakalpa'] {
+  max-height: 28px;
+  max-width: 9rem;
+}
 /* the global immersions' list: serif numbers, the place medium, its line ink 2 */
 :root:root:root body .v4-root main .dk-usp .dkg .dkg-day-n {
   font-family: var(--v4-serif);

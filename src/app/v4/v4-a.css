@@ -367,6 +367,23 @@ html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media img {
   height: 96% !important;
   object-fit: contain !important;
 }
+/* the plate shorter, so every card is (2026-12-02, the user's ask: "the whole image, even the bg height"):
+   wider than 16:9, the art held whole inside it by its height, with a little room above and below */
+:root:root:root body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+  --v3-card-ratio: 2.4 / 1;
+  aspect-ratio: 2.4 / 1 !important;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media img {
+  inset: 5% 4% !important;
+  width: 92% !important;
+  height: 90% !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+    --v3-card-ratio: 2.2 / 1;
+    aspect-ratio: 2.2 / 1 !important;
+  }
+}
 
 /* an icon before each pillar point (2026-11-29, the user's ask): mint Phosphor marks, 16px, 10px before the
    words, held to the first line */
@@ -631,4 +648,14 @@ html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
 :root:root:root body .v4-root .v4-pillars .v3-pil-points {
   width: 100% !important;
   max-width: none !important;
+}
+
+/* no line over the first bullet, and the bullets a little closer to the subtext (2026-12-02, the user's
+   ask, every card) */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-point:first-child {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-card .v3-body {
+  margin-bottom: 16px !important;
 }

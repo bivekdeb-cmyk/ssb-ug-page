@@ -19,7 +19,7 @@ import {
 } from '@/content/deck';
 import { why } from '@/content/why';
 import { DeckKamath } from './DeckKamath';
-import { creators, domesticImmersions } from '@/content/immersions';
+import { creators, domesticImmersions, type DomesticImmersion } from '@/content/immersions';
 import { CreatorCard } from '@/sections/immersions/ImmersionsSection';
 import { useSectionEntrance } from '@/sections/faculty/useSectionEntrance';
 import { REELS } from '@/sections/internship/InternshipSection';
@@ -584,7 +584,10 @@ export function DeckImmersionsSection({
   feature = true,
   tripPhotos = true,
   head,
+  trips = domesticImmersions,
 }: {
+  /** another page's immersions, in its own order and logos (/v4, 2026-12-02); the page's own by default */
+  trips?: readonly DomesticImmersion[];
   /** another page's header (/v4, 2026-11-29); the chips and cards stay */
   head?: { eyebrow?: string; title: string; sub?: string };
   /** false (UG): no creator-preneur track, no creators */
@@ -633,7 +636,7 @@ export function DeckImmersionsSection({
         </Container>
         <Container>
         <ul ref={tripRef} className={tripPhotos ? 'dk-facts dk-trips' : 'dk-facts dk-facts--text dk-trips'} aria-label={c.trips.title}>
-          {domesticImmersions.map((t) => (
+          {trips.map((t) => (
             <li key={t.name} className="dk-photo-card">
               {tripPhotos ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -668,7 +671,7 @@ export function DeckImmersionsSection({
         </ul>
       </Container>
       <div className={tripPhotos ? 'dk-facts-dots' : 'dk-facts-dots dk-facts-dots--text'}>
-        <ScrollDots scroller={tripRef} count={domesticImmersions.length} itemName="immersion" fill="solid" autoplay={false} />
+        <ScrollDots scroller={tripRef} count={trips.length} itemName="immersion" fill="solid" autoplay={false} />
       </div>
       {track ? (<>
       <Container>
