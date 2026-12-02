@@ -1,5 +1,5 @@
 /**
- * /v7's people (2026-12-02, the team's review of /v6, built as /v7): the founders band's order and the Innovation Lab's
+ * /reviewed's people (2026-12-02, the team's review of /v6, built as /reviewed): the founders band's order and the Innovation Lab's
  * startups. Everything spreads /v4's or the deck's, so /v4 and /v5 keep theirs.
  */
 import { deckLab } from './deck';

@@ -186,10 +186,10 @@ export function DeckFounders({
   feature?: { name: string } & Partial<Omit<Founder, 'name'>>;
   /** /v4 (2026-11-30): this page's portraits by name, in place of the default avatars. */
   avatars?: Readonly<Record<string, string>>;
-  /** UG /v7 (2026-12-02, the review's order): the founders by name in the order the row shows them, after
+  /** UG /reviewed (2026-12-02, the review's order): the founders by name in the order the row shows them, after
    *  `feature` has given its card; anyone not named follows in today's order. Left out, today's order. */
   order?: readonly string[];
-  /** UG /v7 (2026-12-02, the review: "add video thumbnail"): load the cards' stills with the page rather than
+  /** UG /reviewed (2026-12-02, the review: "add video thumbnail"): load the cards' stills with the page rather than
    *  lazily, so a card is never the media box's black ground with only the play button while its still waits
    *  (a background tab, a slow phone). Default false (lazy, as before). */
   eagerPosters?: boolean;

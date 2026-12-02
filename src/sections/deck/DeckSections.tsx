@@ -338,7 +338,7 @@ function ToolMark({ name }: { name: string }) {
  * products as a sideways row of cards, each an icon on a pale green panel (as the live site's
  * "products like" tiles) over its name and line, the dots and arrows under them.
  */
-/** One AI product card (/v7, 2026-12-02: the type its `content` takes). */
+/** One AI product card (/reviewed, 2026-12-02: the type its `content` takes). */
 export type DeckAiProduct = { title: string; text: string; image: string };
 
 export function DeckAiProductsSection({
@@ -351,7 +351,7 @@ export function DeckAiProductsSection({
   built?: { title: string; items: { tag: string; title: string; text: string; image?: string; position?: string }[] };
   /** another page's copy (/v2: the header with the Innovation Lab folded into the sub, the products' names) */
   content?: Omit<typeof deckAiProducts, 'products'> & { products: DeckAiProduct[] };
-  /** which half to render (/v7, 2026-12-02: the curriculum's "Term by term" between them): 'intro' the
+  /** which half to render (/reviewed, 2026-12-02: the curriculum's "Term by term" between them): 'intro' the
    *  header and the steps, 'products' the products and `built` (labelled by the products' heading);
    *  'all' (the default) both, as one section */
   parts?: 'all' | 'intro' | 'products';

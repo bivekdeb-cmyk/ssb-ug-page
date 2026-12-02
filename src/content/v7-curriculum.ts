@@ -1,5 +1,5 @@
 /**
- * /v7's curriculum block (2026-12-02, the team's review of /v6, built as /v7): the chapters' copy and media, each spreading
+ * /reviewed's curriculum block (2026-12-02, the team's review of /v6, built as /reviewed): the chapters' copy and media, each spreading
  * /v4's (content/v4.ts) or the deck's (content/deck.ts) and changing only what the review asked. /v4 and /v5
  * keep theirs. Content only: the sections render as they do on the main page.
  */

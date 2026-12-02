@@ -53,7 +53,7 @@ export function ScrollRefresh() {
 
 /** The SSB navbar as the home page's nav: dark over the hero, turned light by the hero's motion.
  *  `light`: a light navbar from the start, over a light first fold (the framed fold's light tone). */
-/** `nav` (UG /v7, 2026-12-02): the bar's own links and actions in place of SSB_NAV's. */
+/** `nav` (UG /reviewed, 2026-12-02): the bar's own links and actions in place of SSB_NAV's. */
 export function HomeNav({
   light = false,
   followTone = false,

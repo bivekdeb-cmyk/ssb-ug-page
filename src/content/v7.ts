@@ -1,5 +1,5 @@
 /**
- * /v7's own copy (2026-12-02, the team's review of /v6, built as /v7: the new section order and two lists of comments).
+ * /reviewed's own copy (2026-12-02, the team's review of /v6, built as /reviewed: the new section order and two lists of comments).
  * Everything here spreads /v4's or the UG deck's and changes only what the review asked, so /v4 and /v5 keep
  * theirs. DRAFT marks wording the review asked to be rephrased, for the team to confirm.
  */
@@ -76,6 +76,8 @@ export const v7_heads = {
     sub: 'Real businesses, live projects, AI products and immersions.',
   },
   admissions: { ...v4_heads.admissions, title: 'Six steps to your offer.' },
+  // the campus's size (the review: "Call out the 20-acre campus"; the user's OK, 2026-12-02)
+  campus: { ...v4_heads.campus, title: 'A fully residential 20-acre campus.|In Bengaluru.' },
 };
 
 /** The careers: the placements first, as "Proven placement success". */
