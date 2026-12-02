@@ -737,43 +737,9 @@ html body .v4-root footer .dkft .dkft-statement.dkft-statement {
   }
 }
 
-/* ── the faculty, and the investors and mentors, as two tickers each on the web (2026-11-29, the user's
-   ask: "the top row a left ticker, the bottom a right one, web only"; then "same for this") ───────────────────────────────────────────────────────────────────────
-   V1 keeps the drifting lanes in the page but hides them for two still rows (faculty-card.css, "Faculty:
-   still"). From 672px up they come back here: the top lane slides left, the bottom one right (V1 had set
-   both to the same way), each card the still grid's width (about three and a half in view at 1440), one
-   loop about 9s a card; the still grid and its dots stand down. Hovering pauses both; reduced motion
-   holds them still (faculty-card.css). Phones keep the swipe grid. */
-@media (width >= 672px) {
-  html body .v4-root :is(#people, #mentors) .pt-panel .fc-drift:not([data-kind='meet']) {
-    display: grid !important;
-  }
-  html body .v4-root :is(#people, #mentors) .pt-panel :is(.fc-grid, .fc-grid-dots, .fc-drift-nav) {
-    display: none !important;
-  }
-  html body .v4-root :is(#people, #mentors) .fc-drift-row {
-    --card-w: 23.5rem;
-    --gap: var(--space-4);
-  }
-  html body .v4-root :is(#people, #mentors) .fc-drift .fc-drift-row[data-dir='back'] {
-    animation-direction: reverse !important;
-  }
-}
-/* tablets: the desktop's card width too (at 20rem the card drew at 0.667, its type grew in design units
-   to land on the roles, and the longest card, three lines of credentials under a two-line course, ran
-   7px past its foot); at 23.5rem every card holds its full text with its 24px foot */
-@media (672px <= width < 1056px) {
-  html body .v4-root :is(#people, #mentors) .fc-drift-row {
-    --card-w: 23.5rem;
-  }
-}
-/* the Mentors tab (five people, so both lanes carry the same five): one ticker row, sliding left (the user's
-   ask: "a single-line ticker") */
-@media (width >= 672px) {
-  html body .v4-root #mentors #people-panel-mentors .fc-drift-lane + .fc-drift-lane {
-    display: none;
-  }
-}
+/* the faculty, and the investors and mentors: V1's two still rows at every width, scrolled by hand with the
+   arrows and dots, as the proven outcomes' (2026-12-02, the user's ask: "not ticker, how it was earlier").
+   The web tickers added on 2026-11-29 are gone (faculty-card.css, "Faculty: still", rules). */
 
 /* ── one card (2026-11-29, the user's rule: "the image has the least padding, the content has more padding
    than the image"): a card's photo 8px in from its edges (top and sides; top, side and foot beside the
