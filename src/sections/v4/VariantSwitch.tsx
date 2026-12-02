@@ -13,6 +13,8 @@ const VARIANTS = [
   { href: '/v5', label: 'SSB dark' },
   // /v6 (2026-12-02): the same page on the SSB main page's own sections, in the system's dark theme
   { href: '/v6', label: 'SSB main' },
+  // /v7 (2026-12-02): /v6 with the team's review applied (content only)
+  { href: '/v7', label: 'Reviewed' },
 ] as const;
 
 export function VariantSwitch() {

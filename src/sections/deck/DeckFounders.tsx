@@ -99,8 +99,9 @@ const initials = (name: string) =>
     .map((w) => w[0])
     .join('');
 
-function FounderMedia({ f }: { f: Founder }) {
+function FounderMedia({ f, eager = false }: { f: Founder; eager?: boolean }) {
   const [playing, setPlaying] = React.useState(false);
+  const loading = eager ? 'eager' : 'lazy';
   if (f.youtube) {
     const y = f.youtube;
     return playing ? (
@@ -118,7 +119,7 @@ function FounderMedia({ f }: { f: Founder }) {
         aria-label={`Play: ${f.name}, ${y.label}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={y.poster} alt="" loading="lazy" decoding="async" />
+        <img src={y.poster} alt="" loading={loading} decoding="async" />
         <YouTubePlay />
         <span className="dkk-chip" aria-hidden="true">
           {y.label}
@@ -130,7 +131,7 @@ function FounderMedia({ f }: { f: Founder }) {
     return (
       <>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="dkf-photo" src={f.photo.src} alt={f.photo.alt} loading="lazy" decoding="async" />
+        <img className="dkf-photo" src={f.photo.src} alt={f.photo.alt} loading={loading} decoding="async" />
         {f.photo.credit ? (
           <a className="dkk-chip dkf-credit" href={f.photo.href} target="_blank" rel="noopener noreferrer">
             {f.photo.credit}
@@ -156,7 +157,7 @@ function FounderMedia({ f }: { f: Founder }) {
       aria-label={`Play: ${f.name}, ${f.clip.label}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={f.clip.poster} alt="" loading="lazy" decoding="async" />
+      <img src={f.clip.poster} alt="" loading={loading} decoding="async" />
       <YouTubePlay />
       <span className="dkk-chip" aria-hidden="true">
         {f.clip.label}
@@ -176,6 +177,8 @@ export function DeckFounders({
   head = HEAD,
   feature,
   avatars,
+  order,
+  eagerPosters = false,
 }: {
   head?: { eyebrow: string; title: string; sub?: string };
   /** /v4 (2026-11-30, the user's ask): one founder moved to the front, with this page's copy and media in
@@ -183,21 +186,29 @@ export function DeckFounders({
   feature?: { name: string } & Partial<Omit<Founder, 'name'>>;
   /** /v4 (2026-11-30): this page's portraits by name, in place of the default avatars. */
   avatars?: Readonly<Record<string, string>>;
+  /** UG /v7 (2026-12-02, the review's order): the founders by name in the order the row shows them, after
+   *  `feature` has given its card; anyone not named follows in today's order. Left out, today's order. */
+  order?: readonly string[];
+  /** UG /v7 (2026-12-02, the review: "add video thumbnail"): load the cards' stills with the page rather than
+   *  lazily, so a card is never the media box's black ground with only the play button while its still waits
+   *  (a background tab, a slow phone). Default false (lazy, as before). */
+  eagerPosters?: boolean;
 } = {}) {
   const founders = React.useMemo(() => {
     const list = avatars
       ? FOUNDERS.map((f) => (avatars[f.name] ? { ...f, avatar: avatars[f.name] } : f))
       : FOUNDERS;
-    if (!feature) return list;
-    const base = list.find((f) => f.name === feature.name);
-    if (!base) return list;
+    const base = feature ? list.find((f) => f.name === feature.name) : undefined;
     // the feature's media replaces the default's outright (a YouTube session, not the old still)
     const media =
-      feature.youtube || feature.clip || feature.photo
+      feature && (feature.youtube || feature.clip || feature.photo)
         ? { youtube: undefined, clip: undefined, photo: undefined }
         : {};
-    return [{ ...base, ...media, ...feature }, ...list.filter((f) => f !== base)];
-  }, [feature, avatars]);
+    const featured = feature && base ? [{ ...base, ...media, ...feature }, ...list.filter((f) => f !== base)] : list;
+    if (!order) return featured;
+    const rank = (f: Founder) => (order.includes(f.name) ? order.indexOf(f.name) : order.length);
+    return [...featured].sort((a, b) => rank(a) - rank(b));
+  }, [feature, avatars, order]);
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dkf-card'] });
@@ -225,7 +236,7 @@ export function DeckFounders({
         {founders.map((f) => (
           <li key={f.name} className="dkf-card">
             <div className="dkk-video dkf-media">
-              <FounderMedia f={f} />
+              <FounderMedia f={f} eager={eagerPosters} />
             </div>
             <div className="dkf-copy">
               <Heading as="h3" size="3" className="dkf-card-title">

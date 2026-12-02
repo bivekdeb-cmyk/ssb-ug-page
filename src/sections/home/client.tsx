@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SsbFooter } from '@/sections/site/Footer';
 import { SsbNavbar } from '@/sections/site/Navbar';
+import type { NavContent } from '@/sections/site/navdata';
 
 export const Curriculum = dynamic(() => import('@/sections/curriculum/SsbCurriculum'), { ssr: false });
 
@@ -52,10 +53,21 @@ export function ScrollRefresh() {
 
 /** The SSB navbar as the home page's nav: dark over the hero, turned light by the hero's motion.
  *  `light`: a light navbar from the start, over a light first fold (the framed fold's light tone). */
-export function HomeNav({ light = false, followTone = false, pinned = false }: { light?: boolean; followTone?: boolean; pinned?: boolean }) {
+/** `nav` (UG /v7, 2026-12-02): the bar's own links and actions in place of SSB_NAV's. */
+export function HomeNav({
+  light = false,
+  followTone = false,
+  pinned = false,
+  nav,
+}: {
+  light?: boolean;
+  followTone?: boolean;
+  pinned?: boolean;
+  nav?: NavContent;
+}) {
   return light ? (
-    <SsbNavbar theme="light" themeToggle={false} followTone={followTone} pinned={pinned} />
+    <SsbNavbar theme="light" themeToggle={false} followTone={followTone} pinned={pinned} content={nav} />
   ) : (
-    <SsbNavbar heroNav themeToggle={false} />
+    <SsbNavbar heroNav themeToggle={false} content={nav} />
   );
 }

@@ -338,15 +338,23 @@ function ToolMark({ name }: { name: string }) {
  * products as a sideways row of cards, each an icon on a pale green panel (as the live site's
  * "products like" tiles) over its name and line, the dots and arrows under them.
  */
+/** One AI product card (/v7, 2026-12-02: the type its `content` takes). */
+export type DeckAiProduct = { title: string; text: string; image: string };
+
 export function DeckAiProductsSection({
   built,
   content = deckAiProducts,
+  parts = 'all',
 }: {
   /** UG: what students and the Innovation Lab's startups have shipped with AI, under the products in
    *  the products' own row: photo cards (the photo, a tag, the name, a line); with no photos, text cards */
   built?: { title: string; items: { tag: string; title: string; text: string; image?: string; position?: string }[] };
   /** another page's copy (/v2: the header with the Innovation Lab folded into the sub, the products' names) */
-  content?: typeof deckAiProducts;
+  content?: Omit<typeof deckAiProducts, 'products'> & { products: DeckAiProduct[] };
+  /** which half to render (/v7, 2026-12-02: the curriculum's "Term by term" between them): 'intro' the
+   *  header and the steps, 'products' the products and `built` (labelled by the products' heading);
+   *  'all' (the default) both, as one section */
+  parts?: 'all' | 'intro' | 'products';
 } = {}) {
   const c = content;
   const ref = React.useRef<HTMLElement>(null);
@@ -354,9 +362,18 @@ export function DeckAiProductsSection({
   const builtRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dk-steps > li', '.dk-products > li', '.dk-built > li'] });
   const builtText = !built?.items.every((b) => b.image);
+  const intro = parts !== 'products';
+  const products = parts !== 'intro';
   return (
-    <Section ref={ref} density="roomy" aria-labelledby="dk-ai-title">
+    <Section
+      ref={ref}
+      density="roomy"
+      aria-labelledby={intro ? 'dk-ai-title' : 'dk-ai-products-title'}
+      data-ai-part={parts === 'all' ? undefined : parts}
+    >
       <Container>
+        {intro ? (
+        <>
         <div className="mb-8">
           <Header id="dk-ai" eyebrow={c.eyebrow} title={c.title} sub={c.sub} />
         </div>
@@ -427,7 +444,16 @@ export function DeckAiProductsSection({
             </li>
           ))}
         </ol>
-        <Heading as="h3" size="2" className="dk-facts-head dk-products-head">
+        </>
+        ) : null}
+        {products ? (
+        <>
+        <Heading
+          as="h3"
+          size="2"
+          className="dk-facts-head dk-products-head"
+          id={parts === 'products' ? 'dk-ai-products-title' : undefined}
+        >
           {c.productsTitle}
         </Heading>
         <ul ref={rowRef} className="dk-facts dk-products" aria-label={c.productsTitle}>
@@ -459,11 +485,15 @@ export function DeckAiProductsSection({
             );
           })}
         </ul>
+        </>
+        ) : null}
       </Container>
+      {products ? (
       <div className="dk-facts-dots">
         <ScrollDots scroller={rowRef} count={c.products.length} itemName="product" fill="solid" autoplay={false} />
       </div>
-      {built ? (
+      ) : null}
+      {products && built ? (
         <>
           <Container>
             <Heading as="h3" size="2" className="dk-facts-head dk-products-head">
