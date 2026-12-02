@@ -80,12 +80,34 @@ export const v7_heads = {
   campus: { ...v4_heads.campus, title: 'A fully residential 20-acre campus.|In Bengaluru.' },
 };
 
-/** The careers: the placements first, as "Proven placement success". */
+/** The careers: the placements first, as "Proven placement success" (the review's eyebrow), on the careers
+ *  card the user sent (2026-12-02): the deck's title in full, the recruiter line under it, a "Scaler schools
+ *  stats" strip over six figures (3 × 2) and the placement report card. Every figure is already in the repo
+ *  (placements.stats, v4_careers, deckOutcomes). */
 export const v7_outcomes = {
   ...deckOutcomes,
   eyebrow: 'Proven placement success',
-  // the internships have their own block right under it now
-  title: 'Stellar career prospects.|Offers before you graduate.',
+  title: 'Stellar Career Prospects. Internships from your first year. Offers before you graduate.',
+  sub: deckOutcomes.recruitersTitle,
+  figures: [
+    { value: '3.2x', label: 'Average salary hike', short: 'Average salary hike', note: 'Cohort 1' },
+    { value: '₹26L', label: 'Top 25% avg. CTC', short: 'Top 25% avg. CTC', note: 'Cohorts 1 & 2' },
+    { value: '₹30.7L', label: 'Top 10% average CTC', short: 'Top 10% average CTC', note: 'Cohorts 1 & 2' },
+    { value: '₹44LPA', label: 'Highest pre-placement offer', short: 'Highest PPO', note: 'SST UG' },
+    { value: '500+', label: 'Hiring partners', short: 'Hiring partners', note: 'SSB PGP · Cohorts 1 & 2' },
+    { value: '12', label: 'Global internships', short: 'Global internships', note: 'SST UG' },
+  ],
+  press: {
+    kicker: 'Placement report',
+    date: 'SSB PGP',
+    title: 'Strong career outcomes. Exceptional growth.',
+    byline: 'A 3.2x average salary hike for the founding cohort',
+    sub: 'A 3.2x average hike for the founding cohort, and 500+ hiring partners across two cohorts.',
+    cta: 'Download the placement report',
+    // PLACEHOLDER href: the report isn't online yet (v4's careers card uses the same anchor)
+    href: '#placement-report',
+    icon: 'download' as const,
+  },
 };
 
 /** Then the internships' Year 1 figures under them (the review), with SST's global internships named as SST's

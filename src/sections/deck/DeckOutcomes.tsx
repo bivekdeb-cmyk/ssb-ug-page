@@ -31,7 +31,10 @@ export function DeckOutcomes({
   label = 'Placement highlights',
   id = 'placements-showcase',
   recruitersTitle,
+  sub,
 }: {
+  /** UG /reviewed (2026-12-02, the user's reference): a line under the title */
+  sub?: string;
   glass?: boolean;
   strip?: boolean;
   ticker?: boolean;
@@ -113,6 +116,7 @@ export function DeckOutcomes({
           <Heading as="h2" size="display" id={`${id}-title`}>
             <Title text={c.title} />
           </Heading>
+          {sub ? <p className="dko-sub">{sub}</p> : null}
         </div>
 
         {strip ? (

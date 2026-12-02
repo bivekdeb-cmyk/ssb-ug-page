@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { placements } from '@/content/placements';
 import { deckClose, deckHero, deckLab, deckLiveLogos, deckUsps } from '@/content/deck';
 import { ugC_global, ugC_intern } from '@/content/ug';
 import { v3Hero } from '@/content/v3/hero';
@@ -51,6 +52,7 @@ import '../v6/v6-a.css';
 import '../v6/v6-b.css';
 import '../v6/v6-c.css';
 import '../v6/v6-d.css';
+import './reviewed.css';
 
 export const metadata: Metadata = { title: 'UG Programme · Scaler School of Business (reviewed)' };
 
@@ -200,8 +202,18 @@ export default function UgReviewedPage() {
           </Tone>
         </ExtraMarksProvider>
         {/* 9: the placements, then the internships' figures and where students intern (no testimonials) */}
-        <Tone green>
-          <DeckOutcomes content={v7_outcomes} />
+        {/* the careers card the user sent (2026-12-02): the dark ground, the "Scaler schools stats" strip over
+            the six figures and the placement report (./reviewed.css) */}
+        <Tone>
+          <div className="rv-careers">
+            <DeckOutcomes
+              content={v7_outcomes}
+              sub={v7_outcomes.sub}
+              ticker
+              label="Scaler schools stats"
+              recruitersTitle={placements.recruitersTitle}
+            />
+          </div>
         </Tone>
         <Tone>
           <InternshipSection
