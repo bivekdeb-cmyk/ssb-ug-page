@@ -1,0 +1,104 @@
+/* ── V5: /v4 in the SSB design system's own dark mode ──────────────────────────────────────────────────
+   (2026-12-02, the user's ask.) /v4's layout, cards and spacing stay; its own palette (forest grounds,
+   cream inks, mint) and its serif give way to the design system's SSB dark tokens
+   (@kishanscaler/ssx-ui, tokens.generated.css, [data-brand='ssb'][data-theme='dark']) and its one face,
+   Plus Jakarta Sans. Everything hangs off .v4-root.v5-root (the /v5 layout's wrapper), a class above
+   /v4's own .v4-root rules, so /v4 is untouched.
+
+   The mapping (/v4 → the system):
+     ground #08130D → surface-page #000 · ground-2 → surface-subtle #0A0A0A
+     cards → surface-default #121212, their insets surface-raised #212121
+     forest bands → surface-brand-subtle #001905, their cards ssb-dark-4 / -5
+     inks #EDEAE0 / #B3B8AC / #98A196 → content-primary #D4D4D4 / content-secondary #A3A3A3 / #8A8A89
+     mint #76C496 → content-brand #7BC99A
+     hairlines → border-subtle #242424, strong → border-inert #3A3A3A
+     serif (titles, hero, figures) → the sans at 500 (the page's cap; the system's display weight is 600) */
+
+/* ── palette and type ──────────────────────────────────────────────────────────────────────────────── */
+/* The values are the tokens' own (ssx-ui 0.7.0), written out: /v4 re-points the same token names at its
+   --v4-* variables (v4.css), so naming the tokens here would loop. Keep them in step with the package. */
+.v4-root.v5-root {
+  --v4-ground: #000000; /* surface-page */
+  --v4-ground-2: #0a0a0a; /* surface-subtle */
+  --v4-card: #121212; /* surface-default */
+  --v4-card-in: #212121; /* surface-raised */
+  --v4-forest: #001905; /* surface-brand-subtle (ssb-dark-3) */
+  --v4-forest-card: #00230a; /* ssb-dark-4 */
+  --v4-forest-card-in: #002e11; /* ssb-dark-5 */
+  --v4-ink-1: #d4d4d4; /* content-primary */
+  --v4-ink-2: #a3a3a3; /* content-secondary */
+  --v4-ink-3: #8a8a89; /* field-placeholder */
+  --v4-mint: #7bc99a; /* content-brand */
+  --v4-line: #242424; /* border-subtle */
+  --v4-line-strong: #3a3a3a; /* border-inert */
+  --v4-card-edge: #242424; /* border-subtle */
+  --v4-forest-card-edge: #00391a; /* ssb-dark-6 */
+
+  /* one face: the serif roles take the sans */
+  --v3-serif: var(--v4-jakarta);
+  --v4-serif: var(--v4-sans);
+  --v4-w-display: 500;
+  --v4-w-title: 500;
+  --v3-w-serif: 500;
+  --v3-w-serif-lg: 500;
+  --v3-w-serif-md: 500;
+}
+.v4-root.v5-root .v3-root {
+  --v3-f-serif: var(--v4-sans);
+  --v3-w-serif: 500;
+  --v3-w-serif-lg: 500;
+}
+html:has(.v4-root.v5-root) {
+  background-color: #000;
+}
+/* the sans set tighter than the serif was: the system's display tracking on the big type */
+html body .v4-root.v5-root :is(h1, h2, .v3-title, .dk-h, .hf-title) {
+  letter-spacing: -0.02em;
+  font-variation-settings: normal;
+}
+
+/* ── actions: the system's dark primary (brand solid #00844E, white ink; hover #22955E, pressed #006C38)
+   in place of /v4's off-white pill; the selected bottom-nav item and solid badges follow ──────────────── */
+html:has(.v4-root.v5-root) body,
+html body .v4-root.v5-root,
+html body .v4-root.v5-root main .tn-dark,
+html body .v4-root.v5-root .tn-dark[data-theme='dark'],
+html body .v4-root.v5-root .tn-dark [data-theme='dark'],
+html body .v4-root.v5-root [data-theme='dark'] {
+  --action-primary-bg: #00844e;
+  --action-primary-bg-hover: #22955e;
+  --action-primary-bg-active: #006c38;
+  --action-primary-fg: #ffffff;
+  --surface-brand-solid: #00844e;
+  --content-on-brand-solid: #ffffff;
+  --on-image-ink-secondary: rgb(255 255 255 / 0.8) !important;
+}
+html body .v4-root.v5-root .v4-hero .v4-cta:not(.v4-cta-2) {
+  color: #fff;
+}
+:root:root:root:root body .v4-root.v5-root main .tn-green .ad4 .ad4-ctas [data-slot='button'][data-variant='primary'] {
+  background: #00844e !important;
+  border-color: #00844e !important;
+  color: #fff !important;
+}
+/* the secondary over the film: a white outline, the system's on-image wash on hover */
+html body .v4-root.v5-root .v4-hero .v4-cta-2 {
+  border-color: rgb(255 255 255 / 0.4);
+}
+html body .v4-root.v5-root .v4-hero .v4-cta-2:hover {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+/* the bottom nav's lit item: the system's own (brand solid, white ink), not /v4's off-white */
+html body .v4-root.v5-root .bn .bn-item[aria-current='true'] {
+  color: #fff !important;
+  background: #00844e !important;
+}
+/* the call-back in the bar: an action, so the system's brand solid (the plates keep ssb-dark-8) */
+html body .v4-root.v5-root .bn .bn-cta {
+  background: #00844e !important;
+}
+html body .v4-root.v5-root .bn .bn-cta:hover {
+  background: #22955e !important;
+}
