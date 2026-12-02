@@ -1,0 +1,19 @@
+/* /v6 stretch b: dark-theme fixes only, every rule under .v6-page (see ./v6.css). */
+
+/* the global immersions' itinerary (DeckGlobalImmersion, #global-immersion): the chosen day sat on the light
+   page's grey tile (--pg-tile, a fixed light value) under the dark theme's white text, and on phones the chosen
+   chip on the brand's pale green (--color-ssb-light-2 / -11, light-only). The same states in the dark theme's
+   tokens: one surface step up, the number and label in the brand ink, the chip's edge in the brand border. */
+.v6-page #global-immersion .dkg-day[aria-selected='true'] { background: var(--surface-active); }
+@media (width < 672px) {
+  .v6-page #global-immersion .dkg-day[aria-selected='true'] { border-color: var(--border-brand); background: var(--surface-active); }
+  .v6-page #global-immersion .dkg-day[aria-selected='true'] :is(.dkg-day-n, .dkg-day-text b) { color: var(--content-brand); }
+}
+
+/* the Innovation Lab's five figures on phones: ug-dark.css sets them two across (2 + 2 + 1), but the hairlines
+   between them are still deck.css's three-across ones, so the 3rd and 5th carried a rule at the panel's left
+   edge and the 4th none. The rule only between the two columns. */
+@media (width < 672px) {
+  .v6-page .lab[data-variant='deck'] .lab-stat.lab-stat:nth-child(odd) { border-left: 0; }
+  .v6-page .lab[data-variant='deck'] .lab-stat.lab-stat:nth-child(even) { border-left: 1px solid var(--border-subtle); }
+}

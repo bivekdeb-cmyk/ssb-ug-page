@@ -1,0 +1,3 @@
+/* ── V6: dark-theme fixes for the SSB main page's sections on /v6 (see ./page.tsx) ───────────────────────────
+   Only what the dark ground breaks (contrast, a light-only fill); no restyle. Every rule starts with
+   .v6-page (the /v6 layout's wrapper), so V1, /v4 and /v5 never see them. */

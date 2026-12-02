@@ -11,6 +11,8 @@ import './variant-switch.css';
 const VARIANTS = [
   { href: '/v4', label: 'Forest' },
   { href: '/v5', label: 'SSB dark' },
+  // /v6 (2026-12-02): the same page on the SSB main page's own sections, in the system's dark theme
+  { href: '/v6', label: 'SSB main' },
 ] as const;
 
 export function VariantSwitch() {

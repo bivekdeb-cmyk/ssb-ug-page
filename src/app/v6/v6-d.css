@@ -1,0 +1,14 @@
+/* /v6 stretch d: dark-theme fixes only, every rule under .v6-page (see ./v6.css). */
+
+/* Super mentor sessions: the companies' logos sit in their own colours on the dark cards. Google's and
+   Blinkit's read; OpenAI's black mark vanished, and PhonePe's purple (disc and wordmark) sat at about
+   2:1. Those two only: OpenAI's ink turned white (a transparent PNG, so the ground stays clear) and
+   PhonePe's white cut with the glyph knocked out (public/sessions/rahul-chari-logo-white.png), which a
+   filter can't make (it fills the disc solid). */
+.v6-page .tk-logo[src*='yash-kumar-logo'] {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}
+.v6-page .tk-logo[src*='rahul-chari-logo'] {
+  content: url('/sessions/rahul-chari-logo-white.png');
+}

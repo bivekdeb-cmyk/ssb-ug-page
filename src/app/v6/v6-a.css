@@ -1,0 +1,27 @@
+/* /v6 stretch a: dark-theme fixes only, every rule under .v6-page (see ./v6.css). */
+
+/* the pillars' list (#pillars, DeckGlobalImmersion): the chosen row sat on --pg-tile, a light grey made
+   for the white card, under the dark theme's white text (1.1:1). The dark theme's own states, as the global
+   immersion's itinerary (v6-b.css): one surface step up; on phones the brand border, its ink the mint. */
+html body .v6-page #pillars .dkg-day[aria-selected='true'] { background: var(--surface-active); }
+@media (width < 672px) {
+  html body .v6-page #pillars .dkg-day[aria-selected='true'] {
+    border-color: var(--border-brand);
+    background: var(--surface-active);
+  }
+  html body .v6-page #pillars .dkg-day[aria-selected='true'] :is(.dkg-day-n, .dkg-day-text b) { color: var(--content-brand); }
+}
+
+/* the recruiter network (DeckOutcomes): ug-dark.css turns each logo to white ink, but the Landmark
+   Group file is a PNG on an opaque white ground, so it became a white bar. Inverted instead (the ground
+   goes black, the ink light) and screened onto the tile, so only the ink shows. */
+html body .v6-page .tn-dark .dko .peers-flip-logo[src*='landmark-group'] {
+  filter: grayscale(1) invert(1) brightness(2.4);
+  mix-blend-mode: screen;
+}
+
+/* the placement figures (DeckOutcomes): the dark sheets keep each figure on one line at 22px, and below 360px
+   "₹2L/month" ran 22px past its tile. A step smaller there only. */
+@media (width < 360px) {
+  html body .v6-page .tn-dark .dko-fig dd { font-size: 1.0625rem !important; }
+}
