@@ -407,7 +407,10 @@ export function PeopleTabsSection({
   borrow,
   still = false,
   head,
+  edits,
 }: {
+  /** a page's own card copy per person, by name (the forest variant: Storyblok's roles, one course) */
+  edits?: Readonly<Record<string, Record<string, unknown>>>;
   groups?: PeopleGroupId[];
   /** one fixed header (eyebrow, title, sub) over every tab, in place of each tab's own (/v2, 2026-11-27:
    *  faculty, investors and mentors in one section); the tabs keep their labels */
@@ -431,9 +434,10 @@ export function PeopleTabsSection({
   const GROUPS = React.useMemo(() => {
     // in the order asked for (UG: investors and founders before mentors), not the list's own
     const picked = ids.map((want) => ALL_GROUPS.find((g) => g.id === want)).filter((g): g is (typeof ALL_GROUPS)[number] => !!g);
-    if (!borrow) return picked;
+    const edited = edits ? picked.map((g) => ({ ...g, people: g.people.map((p) => (edits[p.name] ? ({ ...p, ...edits[p.name] } as typeof p) : p)) })) : picked;
+    if (!borrow) return edited;
     const source = ALL_GROUPS.find((g) => g.id === borrow.from)?.people ?? [];
-    return picked.map((g) => {
+    return edited.map((g) => {
       const have = new Set(g.people.map((p) => p.name));
       const spread = [...source.filter((_, i) => i % 2 === 0), ...source.filter((_, i) => i % 2 === 1)];
       const extra = spread.filter((p) => !have.has(p.name)).slice(0, borrow.count);
