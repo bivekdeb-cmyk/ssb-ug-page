@@ -1,0 +1,297 @@
+/* Storyblok parity: the Career Journey heading sits inside the careers section as a sub-heading. */
+.sb-page .sb-journey [data-slot='section'] { padding-top: 0; }
+.sb-page .sb-journey h2 { font-size: var(--type-h2-size, 1.5rem); }
+/* no eyebrow over the first fold's title on Storyblok */
+.sb-page .hf-eyebrow:empty { display: none; }
+/* 05 Internships: three figures as three cards in one row, no eyebrows (Storyblok) */
+.sb-page #internship .in-boxes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); border: 0; }
+.sb-page #internship .in-boxes > li { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+.sb-page #internship .in-boxes [data-size='eyebrow']:empty { display: none; }
+.sb-page #internship .in-boxes .type-h1 { color: var(--content-brand); margin-top: 0; }
+@media (width < 672px) { .sb-page #internship .in-boxes { grid-template-columns: 1fr; } }
+.sb-page #internship .in-boxes > li { grid-column: auto / span 1 !important; width: auto; }
+.sb-page #internship .dk-fact-tag:empty { display: none; }
+
+/* ── Forest colours, as /v4 (v4.css): ug-dark.css forces a neutral #000 ground and grey inks with
+   !important; /v4 re-points them to the forest palette. The same layer here, scoped to this page. ── */
+.sb-page {
+  --v4-ground: #08130d;
+  --v4-ground-2: #0d1b13;
+  --v4-card: #0c2116;
+  --v4-card-in: #112c1e;
+  --v4-forest: #0a2416;
+  --v4-forest-card: #0e3320;
+  --v4-forest-card-in: #123b26;
+  --v4-ink-1: #edeae0;
+  --v4-ink-2: #b3b8ac;
+  --v4-ink-3: #98a196;
+  --v4-mint: #76c496;
+  --v4-line: rgb(180 228 198 / 0.13);
+  --v4-forest-card-edge: rgb(180 228 198 / 0.17);
+  background-color: var(--v4-ground);
+  color: var(--v4-ink-1);
+}
+html:has(.sb-page) { background-color: #08130d; color-scheme: dark; }
+html:has(.sb-page) body,
+html body .sb-page,
+html body .sb-page main,
+html body .sb-page main .tn-dark,
+html body .sb-page .tn-dark[data-theme='dark'],
+html body .sb-page .dkft-wrap,
+html body .sb-page .ugh {
+  --surface-page: var(--v4-ground) !important;
+  background-color: var(--v4-ground) !important;
+}
+html:has(.sb-page) body,
+html body .sb-page,
+html body .sb-page main .tn-dark,
+html body .sb-page .tn-dark[data-theme='dark'],
+html body .sb-page .tn-dark [data-theme='dark'],
+html body .sb-page [data-theme='dark'] {
+  --ug-ink-1: var(--v4-ink-1);
+  --ug-ink-2: var(--v4-ink-2);
+  --ug-ink-3: var(--v4-ink-3);
+  --ug-brand: var(--v4-mint);
+  --pg-white: var(--v4-ink-1) !important;
+  --pg-mint: var(--v4-mint) !important;
+  --pg-mint-soft: var(--v4-mint);
+  --pg-logo-green: var(--v4-mint);
+  --pg-dark-0: #050d08;
+  --pg-dark-1: var(--v4-ground);
+  --pg-dark-2: var(--v4-ground-2);
+  --pg-dark-3: var(--v4-card);
+  --pg-dark-4: var(--v4-card);
+  --pg-dark-5: var(--v4-card-in);
+  --pg-dark-6: var(--v4-card-in);
+  --pg-dark-card: var(--v4-card);
+  --pg-dark-card-hover: var(--v4-card-in);
+  --pg-dark-ground: var(--v4-ground);
+  --content-primary: var(--v4-ink-1) !important;
+  --content-secondary: var(--v4-ink-2) !important;
+  --content-brand: var(--v4-mint) !important;
+  --color-ssb-light-9: var(--v4-mint) !important;
+  --on-image-ink: var(--v4-ink-1) !important;
+  --on-image-ink-secondary: rgb(237 234 224 / 0.8) !important;
+  --border-decorative: var(--v4-line) !important;
+  --border-subtle: var(--v4-line) !important;
+  --surface-default: var(--v4-card);
+  --surface-raised: var(--v4-card);
+  --surface-subtle: var(--v4-ground-2);
+  --surface-sunken: var(--v4-ground);
+  --action-primary-bg: var(--v4-ink-1);
+  --action-primary-bg-hover: var(--v4-mint);
+  --action-primary-bg-active: var(--v4-mint);
+  --action-primary-fg: var(--v4-ground);
+  --surface-brand-solid: var(--v4-ink-1);
+  --content-on-brand-solid: var(--v4-ground);
+}
+html body .sb-page main {
+  --ug-card: var(--v4-card) !important;
+  --ug-card-in: var(--v4-card-in) !important;
+  --ug-card-edge: var(--v4-line) !important;
+}
+
+/* ── the first fold's headline at /v4's size and cut: 34 → 56px, regular, 1.05, -0.02em ── */
+html body .sb-page .hf-title {
+  font-family: var(--font-family-serif) !important;
+  font-size: clamp(2.125rem, 1.543rem + 2.386vw, 3.5rem) !important;
+  line-height: 1.05 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+  font-variation-settings: 'opsz' 56;
+}
+html body .sb-page .hf-title { text-wrap: balance; max-width: 15.5em; }
+
+/* the film's wash in /v4's forest (v3-hero-scrim), in place of the neutral black fade */
+html body .sb-page .hf-fade {
+  background-image:
+    linear-gradient(rgba(8, 19, 13, 0.55) 0%, rgba(8, 19, 13, 0) 18%),
+    linear-gradient(to top, rgb(8, 19, 13) 0%, rgba(8, 19, 13, 0.94) 10%, rgba(8, 19, 13, 0.86) 20%, rgba(8, 19, 13, 0.74) 30%, rgba(8, 19, 13, 0.58) 40%, rgba(8, 19, 13, 0.4) 50%, rgba(8, 19, 13, 0.22) 60%, rgba(8, 19, 13, 0.09) 70%, rgba(8, 19, 13, 0) 80%),
+    linear-gradient(to right, rgba(8, 19, 13, 0.48) 0%, rgba(8, 19, 13, 0.48) 40%, rgba(8, 19, 13, 0.43) 46%, rgba(8, 19, 13, 0.34) 52%, rgba(8, 19, 13, 0.22) 59%, rgba(8, 19, 13, 0.1) 66%, rgba(8, 19, 13, 0.03) 72%, rgba(8, 19, 13, 0) 78%) !important;
+}
+
+
+/* ── Proven placement success: the "Scaler schools stats" card as Storyblok draws it: a 3px off-white frame,
+   8px corners, a 36px strip lit at both ends (white gloss over a green that deepens to the middle) ── */
+:root:root:root body .sb-page .rv-careers .dko-card {
+  border: 1px solid rgb(180 228 198 / 0.28) !important;
+  border-radius: 8px !important;
+  background-color: var(--v4-card) !important;
+  overflow: hidden;
+}
+:root:root:root body .sb-page .rv-careers .dko-ticker {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(90deg, rgb(47, 191, 122) 0%, rgb(21, 130, 79) 18%, rgb(11, 79, 49) 50%, rgb(21, 130, 79) 82%, rgb(47, 191, 122) 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.25) !important;
+  color: #fff !important;
+}
+/* the section's eyebrow in the brand mint, as every other */
+html body .sb-page .rv-careers [data-size='eyebrow'] { color: var(--v4-mint) !important; }
+
+/* ── logos as /v4: white marks on the forest, no white tiles ── */
+/* the first fold's "Built by" row: the white files (fold-white) on forest tiles, 4px corners */
+:root:root body .sb-page .hf-flip > li { background-color: var(--v4-card) !important; border-radius: var(--radius-md) !important; }
+/* the recruiter wall: each mark in white at 80%, on the forest card step (as /v4's recruiter logos) */
+:root:root body .sb-page .peers-flip-face { background-color: var(--v4-card) !important; border: 1px solid var(--v4-line) !important; }
+:root:root body .sb-page .peers-flip-logo { filter: brightness(0) invert(1) !important; opacity: 0.8 !important; }
+/* the figures and the report card one step up from the card, in the forest palette */
+:root:root:root body .sb-page .rv-careers :is(.dko-fig, .dko-press) { background-color: var(--v4-card-in) !important; }
+
+/* ── v4 parity, web + mweb (audited against /v4 at 1440px and 390px) ─────────────────────────────── */
+/* hero: 56px on desktop (above), 26px / 1.12 on phones, as /v4 */
+@media (width < 672px) {
+  html body .sb-page .hf-title { font-size: 1.625rem !important; line-height: 1.12 !important; max-width: none; }
+}
+/* figures on /v4's figure role: the title scale (44 → 24px), serif regular, line-height 1, ink 1 */
+:root:root:root body .sb-page :is(#internship .in-boxes .type-h1) {
+  font-family: var(--font-family-serif) !important;
+  font-size: clamp(1.5rem, 1.08rem + 1.73vw, 2.75rem) !important;
+  line-height: 1 !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.012em !important;
+  color: var(--v4-ink-1) !important;
+  font-variation-settings: 'opsz' 56;
+}
+/* navbar links at /v4's medium */
+html body .sb-page .sn-link { font-weight: 500 !important; }
+/* outcomes cards' names on phones at /v4's 14px */
+@media (width < 672px) {
+  html body .sb-page .bc-name { font-size: 0.875rem !important; line-height: 1.3 !important; }
+  html body .sb-page .bc-by { line-height: 1.45 !important; }
+}
+:root:root:root body .sb-page :is(#internship .in-boxes .type-h1) { font-size: clamp(1.75rem, 1.327rem + 1.735vw, 2.75rem) !important; }
+@media (width < 672px) {
+  :root:root:root body .sb-page .hf-title { font-size: 1.625rem !important; line-height: 1.12 !important; }
+  :root:root:root body .sb-page :is(#internship .in-boxes .type-h1) { font-size: 1.5rem !important; }
+}
+/* the first fold's frame on the forest ground (it was #000, seen under the film on phones) */
+:root:root body .sb-page .hf-frame { background-color: var(--v4-ground) !important; }
+/* /v4's fold tiles exactly: the card green with its hairline, marks at 92% */
+:root:root body .sb-page .hf-flip > li { box-shadow: inset 0 0 0 1px var(--v4-line) !important; }
+:root:root body .sb-page .hf-flip-logo { opacity: 0.92 !important; filter: none !important; }
+/* Landmark Group's file is a solid tile (its own light ground), which the white-mark filter turns into a block:
+   inverted in grey and screened onto the tile, the ground drops out and the mark reads white like the rest */
+:root:root body .sb-page .peers-flip-logo[src*='landmark-group'] { filter: grayscale(1) invert(1) contrast(1.3) !important; mix-blend-mode: screen; opacity: 0.85 !important; }
+/* "Career Journey:" a sub-heading inside the careers section, as "Our recruiters" above it (18px sans, 500) */
+:root:root:root body .sb-page .sb-journey h2 {
+  font-family: var(--font-family-sans) !important;
+  font-size: var(--v4-t-card, 1.125rem) !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+  font-variation-settings: normal;
+}
+
+/* ── the SSB logo: the team's own file from the repo (public/logos/ssb-logo-v4.svg: the white wordmark and shield
+   with its green mark, #20A164), exactly as /v4 shows it in the navbar and footer. The component's drawing is
+   hidden and the file fills its box (same 203 × 79 proportions); the link keeps its accessible name. ── */
+:root:root:root body .sb-page [data-slot='logo'][data-logo-brand='ssb'] {
+  aspect-ratio: 203 / 79;
+  background: url('/logos/ssb-logo-v4.svg') left center / contain no-repeat;
+}
+:root:root:root body .sb-page [data-slot='logo'][data-logo-brand='ssb'] > svg { visibility: hidden; }
+:root:root:root body .sb-page .dkft-brand > [data-slot='logo'][data-logo-brand='ssb'] { filter: none; }
+
+/* ── Proven placement success: the card keeps its own layout and type (the reviewed component's, as Storyblok);
+   only its colours (forest) and edge change. /v4's page-wide type layer is held off inside the card. ── */
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-card { font-size: 16px !important; line-height: 1.55 !important; }
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-card :is(.dko-ticker, .dko-bento, .dko-figs, .dko-fig, .dko-press) { font-size: 16px !important; line-height: 1.55 !important; }
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-fig dd {
+  font-family: var(--font-family-sans) !important;
+  font-size: 44.64px !important;
+  line-height: 1.1 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.04em !important;
+  font-variation-settings: normal !important;
+  color: var(--v4-mint) !important;
+}
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-fig small {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+}
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press :is([data-size='eyebrow'], .dko-press-kicker) {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.06em !important;
+}
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press h3 { letter-spacing: -0.01em !important; }
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press [data-slot='button'] { font-size: 15px !important; line-height: 1.15 !important; }
+@media (width < 672px) {
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-fig dd { font-size: 28px !important; }
+}
+:root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-fig small {
+  font-size: 14px !important; line-height: 1.35 !important; font-weight: 400 !important; letter-spacing: normal !important;
+}
+@media (width < 672px) {
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-fig small { line-height: 16.2px !important; font-size: 12px !important; margin-top: 0 !important; }
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press :is([data-size='eyebrow'], .dko-press-kicker) { font-size: 15px !important; line-height: 1.3 !important; letter-spacing: 0.06em !important; }
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press [data-slot='button'] { padding: 8px 16px !important; gap: 8px !important; font-size: 14px !important; line-height: 1.15 !important; height: auto !important; min-height: 0 !important; width: 100% !important; }
+}
+@media (width < 672px) {
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-fig small { font-size: 12px !important; line-height: 16.2px !important; letter-spacing: normal !important; font-weight: 400 !important; margin-top: 0 !important; }
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press :is([data-size='eyebrow'], .dko-press-kicker) { font-size: 15px !important; line-height: 19.5px !important; letter-spacing: 0.06em !important; }
+  :root:root:root:root body .sb-page.sb-page :is(#sb-page, main) .rv-careers.rv-careers .dko-press [data-slot='button'] { height: 40px !important; min-height: 40px !important; }
+}
+
+/* ── first fold, right column: "Built by 100+ industry leaders" and its logos sit right on top of the facts box
+   (4 years · Bangalore · Only 100) as one group, anchored to the foot of the column, no gap between ── */
+:root:root body .sb-page .hf-side { justify-content: flex-end !important; }
+:root:root body .sb-page .hf-side > .hf-facts { margin-top: 16px !important; }
+:root:root body .sb-page .hf-side > .hf-flip { margin-bottom: 0 !important; }
+
+/* ── footer: "For people who build." runs the container's full width, margin to margin, at every screen
+   size. Its box is a size container; the line's size is a share of that width (measured: the line is
+   8.18 × its font size wide), on one line. ── */
+:root:root body .sb-page :has(> .dkft-statement) { container-type: inline-size; }
+:root:root:root:root body .sb-page footer .dkft-statement {
+  font-size: calc(100cqi / 8.18) !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* ── mweb audit (390px), 6 Dec ──────────────────────────────────────────────────────────────────────── */
+/* "Types of products you'll build" follows the term carousel inside the same chapter: no second section gap */
+:root:root:root body .sb-page section[data-ai-part='products'] { padding-top: 0 !important; }
+/* the internship figures: the list's own fill showed as grey bars between the cards */
+:root:root:root body .sb-page #internship .in-boxes { background: none !important; box-shadow: none !important; overflow: visible !important; }
+@media (width < 672px) {
+  /* global immersion: three tiles in a two-column grid left an empty cell; the last odd tile spans the row */
+  :root:root:root body .sb-page .dkg-pillars > li:last-child:nth-child(odd) { grid-column: 1 / -1 !important; }
+  /* closing band: the two actions stacked full width, so "Download Placement Report" is not cut */
+  :root:root:root:root body .sb-page :is(#sb-page, main) .dkc-actions { grid-template-columns: minmax(0, 1fr) !important; }
+  :root:root:root:root body .sb-page :is(#sb-page, main) .dkc-actions > [data-slot='button'] { width: 100% !important; }
+  /* "Career Journey:" a sub-heading on phones too (17px, as the recruiters' heading) */
+  :root:root:root:root body .sb-page :is(#sb-page, main) .sb-journey h2 { font-size: 1.0625rem !important; line-height: 1.3 !important; }
+
+  /* footer: one compact rhythm. 40px in at the top; 24px between blocks; link rows 28px tall, 4px apart;
+     the statement 32px under the links; the legal block tight */
+  :root:root:root body .sb-page .dkft { padding: 40px 0 12px !important; }
+  :root:root:root body .sb-page .dkft-grid { row-gap: 28px !important; }
+  :root:root:root body .sb-page .dkft-brand { gap: 16px !important; }
+  :root:root:root body .sb-page .dkft-col { padding-top: 0 !important; }
+  :root:root:root body .sb-page .dkft-col-title { margin-bottom: 10px !important; }
+  :root:root:root body .sb-page .dkft-col ul { gap: 4px !important; }
+  :root:root:root body .sb-page .dkft-col li { min-height: 28px; height: auto !important; display: flex; align-items: center; }
+  :root:root:root body .sb-page .dkft-col li a { padding-block: 4px !important; min-height: 0 !important; }
+  :root:root:root body .sb-page .dkft-address { margin-top: 8px !important; }
+  :root:root:root:root body .sb-page footer .dkft-statement { margin-top: 32px !important; padding-bottom: 20px !important; }
+  :root:root:root body .sb-page .dkft-legal { padding: 16px 0 4px !important; gap: 8px !important; }
+}
+/* Career Journey: no empty eyebrow / sub-line taking room; the heading at sub-heading size (beats /v4's phone h2) */
+:root:root body .sb-page .sb-journey p:empty { display: none !important; }
+:root:root:root:root body .sb-page.sb-page.sb-page :is(#sb-page, main) .sb-journey.sb-journey.sb-journey h2.sb-x, 
+:root:root:root:root body .sb-page.sb-page.sb-page.sb-page :is(#sb-page, main) .sb-journey.sb-journey.sb-journey.sb-journey h2 {
+  font-family: var(--font-family-sans) !important;
+  font-size: 1.125rem !important;
+  line-height: 1.3 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+}
+@media (width < 672px) {
+  :root:root:root:root body .sb-page.sb-page.sb-page.sb-page :is(#sb-page, main) .sb-journey.sb-journey.sb-journey.sb-journey h2 { font-size: 1.0625rem !important; }
+}
