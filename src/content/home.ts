@@ -93,6 +93,8 @@ export type HeroFrameContent = {
   /** The bar over the navbar: a deadline counting down. */
   /** `shortMessage`: the phones' line, so it fits on one line with the countdown. */
   deadline?: { message: string; shortMessage: string; to: string; label: string };
+  /** an icon after the secondary action's label (the forest variant: download) */
+  secondaryIcon?: 'download';
   eyebrow: string;
   title: string;
   /** Phrases, set on one line with a dot between them (broken between phrases if it must wrap). */
