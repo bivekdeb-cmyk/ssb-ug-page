@@ -267,9 +267,14 @@ export type DeckFact = { title: string; text: string; image?: string; position?:
  */
 export function DeckBusinessFacts({
   content = deckBusinessFacts,
+  head,
+  id,
 }: {
   /** another page's copy (UG: the venture fund first, then what backs the businesses) */
   content?: { title: string; items: DeckFact[] };
+  /** Storyblok UG ("6 Pillars of the Program"): a full section header in place of the small title */
+  head?: { eyebrow?: string; title: string; sub?: string };
+  id?: string;
 } = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
@@ -277,11 +282,17 @@ export function DeckBusinessFacts({
   const c = content;
   const text = c.items.every((f) => !f.image);
   return (
-    <Section ref={ref} density="roomy" aria-labelledby="dk-backed-title" className="dk-tight-top">
+    <Section ref={ref} id={id} density="roomy" aria-labelledby={head ? `${id ?? 'dk-backed'}-title` : 'dk-backed-title'} className={head ? undefined : 'dk-tight-top'}>
       <Container>
+        {head ? (
+          <div className="mb-8">
+            <Header id={id ?? 'dk-backed'} eyebrow={head.eyebrow} title={head.title} sub={head.sub} />
+          </div>
+        ) : (
         <Heading as="h3" size="2" id="dk-backed-title" className="dk-facts-head" data-enter="headline">
           {c.title}
         </Heading>
+        )}
         {/* a row scrolled sideways (2026-10-28, the user's ask: four in the column read cramped), as the
             page's other rows: snapping card to card, the dots and arrows under it */}
         <ul ref={rowRef} className={text ? 'dk-facts dk-facts--text' : 'dk-facts'} aria-label={c.title}>

@@ -17,8 +17,8 @@ import './deck-footer.css';
  * largest size, its last word in the brand green, running the container's full width; and at the very
  * foot the legal line with "Back to top". Content is the site footer's own (site/data.ts).
  */
-export function DeckFooter() {
-  const c = SSB_FOOTER;
+export function DeckFooter({ content, line }: { content?: typeof SSB_FOOTER; line?: string } = {}) {
+  const c = content ?? SSB_FOOTER;
   // the tagline's last word in the brand green
   const words = c.tagline.replace(/\.$/, '').split(' ');
   const last = words.pop();
@@ -32,7 +32,7 @@ export function DeckFooter() {
             <div className="dkft-brand">
               <Logo brand="ssb" size="lg" />
               <p className="dkft-brand-line">
-                UG Programme. Only 100 seats. The early waitlist is open.
+                {line ?? 'UG Programme. Only 100 seats. The early waitlist is open.'}
               </p>
               {/* (2026-10-28, the user's ask) Apply now white, the brochure an outline with no fill */}
               <div className="dkft-actions">

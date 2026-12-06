@@ -179,7 +179,10 @@ export function DeckFounders({
   avatars,
   order,
   eagerPosters = false,
+  edits,
 }: {
+  /** a page's own copy and media per founder, by name (the forest variant: Storyblok's titles and stills) */
+  edits?: Readonly<Record<string, Partial<Omit<Founder, 'name'>>>>;
   head?: { eyebrow: string; title: string; sub?: string };
   /** /v4 (2026-11-30, the user's ask): one founder moved to the front, with this page's copy and media in
    *  place of the default card's (any field left out keeps the default's); left out, the list as it is. */
@@ -195,9 +198,10 @@ export function DeckFounders({
   eagerPosters?: boolean;
 } = {}) {
   const founders = React.useMemo(() => {
+    const base0 = edits ? FOUNDERS.map((f) => (edits[f.name] ? { ...f, ...edits[f.name] } : f)) : FOUNDERS;
     const list = avatars
-      ? FOUNDERS.map((f) => (avatars[f.name] ? { ...f, avatar: avatars[f.name] } : f))
-      : FOUNDERS;
+      ? base0.map((f) => (avatars[f.name] ? { ...f, avatar: avatars[f.name] } : f))
+      : base0;
     const base = feature ? list.find((f) => f.name === feature.name) : undefined;
     // the feature's media replaces the default's outright (a YouTube session, not the old still)
     const media =
@@ -208,7 +212,7 @@ export function DeckFounders({
     if (!order) return featured;
     const rank = (f: Founder) => (order.includes(f.name) ? order.indexOf(f.name) : order.length);
     return [...featured].sort((a, b) => rank(a) - rank(b));
-  }, [feature, avatars, order]);
+  }, [feature, avatars, order, edits]);
   const ref = React.useRef<HTMLElement>(null);
   const rowRef = React.useRef<HTMLUListElement>(null);
   useSectionEntrance(ref, { decks: ['.dkf-card'] });
