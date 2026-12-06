@@ -1,5 +1,5 @@
 import { Banner, Button, Heading, Text } from '@kishanscaler/ssx-ui';
-import { ArrowUpRight, CalendarBlank, PlayCircle } from '@phosphor-icons/react/ssr';
+import { ArrowUpRight, CalendarBlank, DownloadSimple, PlayCircle } from '@phosphor-icons/react/ssr';
 
 import type { HeroFrameContent } from '@/content/home';
 import { Title } from '@/sections/shared/Title';
@@ -76,7 +76,10 @@ export function HeroFrame({
                 </a>
               </Button>
               <Button asChild size="lg" variant="secondary" className="hf-secondary">
-                <a href={c.secondaryCta.href}>{c.secondaryCta.label}</a>
+                <a href={c.secondaryCta.href}>
+                  {c.secondaryCta.label}
+                  {c.secondaryIcon === 'download' ? <DownloadSimple weight="bold" aria-hidden="true" /> : null}
+                </a>
               </Button>
               {/* the intake's deadline under Apply Now (2026-11-11, the user's ask): its own line on
                   desktop, between the two buttons on a phone (hero-frame.css) */}
@@ -134,9 +137,17 @@ export function HeroFrame({
  * sweeping across it every few seconds) and the countdown ticking each second (HeroFrameCountdown); no
  * icon (the team's call, 2026-10-22). Still under reduced motion.
  */
-export function HeroFrameDeadline({ deadline: d }: { deadline: NonNullable<HeroFrameContent['deadline']> }) {
+export function HeroFrameDeadline({
+  deadline: d,
+  theme = 'light',
+}: {
+  deadline: NonNullable<HeroFrameContent['deadline']>;
+  /** the bar's theme: 'light' (SSB's green brand bar, the default) or 'page' (the page's own theme, e.g. SSB UG:
+   *  the Banner's brand-solid tokens, no island) */
+  theme?: 'light' | 'page';
+}) {
   return (
-    <div className="hf-deadline" data-brand="ssb" data-theme="light">
+    <div className="hf-deadline" data-brand={theme === 'page' ? undefined : 'ssb'} data-theme={theme === 'page' ? undefined : 'light'} data-bar-theme={theme}>
       <HeroFrameBarHeight />
       <Banner
         tone="brand"
