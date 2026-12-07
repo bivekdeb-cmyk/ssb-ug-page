@@ -45,6 +45,8 @@ export type AdmissionsContent = Omit<typeof defaultContent, 'steps' | 'fastTrack
   /** a section header over the scholarships panel (the admission page); its title as "Lead.|Tail."; beside
    *  the fee table (`withFees`), its notes and action sit at its foot, level with the table's */
   scholarshipsHead?: { eyebrow?: string; title: string; sub?: string; notes?: string[]; cta?: { label: string; href: string } };
+  /** the line under a scholarship's criteria in its dialog (the UG admission page's own); defaults to the home page's */
+  scholarshipNote?: string;
 };
 
 /** `backers={false}`: no Impact Foundation faces under the scholarships (the deck variant, /v7, gives the foundation its own section). */
@@ -251,7 +253,7 @@ export function AdmissionsV4({
         ) : null}
         {/* the scholarships: a tinted panel, four cards that each open their criteria, the backers */}
         {sch ? (
-        <div className="ad4-sch">
+        <div className="ad4-sch" data-count={c.scholarships.length}>
           <div className="ad4-sch-head">
             {top || c.scholarshipsHead ? (
               <h3 className="ad4-sch-title">{c.scholarshipsTitle}</h3>
@@ -310,7 +312,9 @@ export function AdmissionsV4({
                   <li key={x}>{x}</li>
                 ))}
               </ul>
-              <p className="ad4-dlg-note">Applying early significantly enhances the chances of receiving a scholarship.</p>
+              <p className="ad4-dlg-note">
+                {c.scholarshipNote ?? 'Applying early significantly enhances the chances of receiving a scholarship.'}
+              </p>
             </DialogBody>
             <DialogFooter>
               <Button variant="secondary" onClick={() => setOpen(null)}>

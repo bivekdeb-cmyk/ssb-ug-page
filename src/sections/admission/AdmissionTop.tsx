@@ -69,7 +69,7 @@ export function AdmissionTop({ content: c }: { content: typeof admissionTop }) {
             </div>
           </div>
 
-          <dl className="adm-facts" data-brand="ssb" data-theme="light">
+          <dl className="adm-facts" data-brand="ssb" data-theme="light" data-count={c.facts.length}>
             {c.facts.map((f) => {
               const Icon = ADMISSION_ICONS[f.icon];
               return (

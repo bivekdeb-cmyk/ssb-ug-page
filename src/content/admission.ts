@@ -79,8 +79,8 @@ export type AdmissionStepContent = {
   label: string;
   /** the timeline's title, "Lead|tail": the tail (the step's timing) in the brand green */
   title: string;
-  /** the step in one line, under its title */
-  lede: string;
+  /** the step in one line, under its title (optional: the UG page drops one that repeated the title) */
+  lede?: string;
   /** the card, the same order in every step (2026-11-11, the user's ask): title, points, then a box
    *  if needed, then the action */
   groups: AdmissionGroup[];
@@ -90,6 +90,8 @@ export type AdmissionStepContent = {
   /** the card's illustration, drawn in CSS on the home page's AI product panel (`dk-product-art`):
    *  the application, the interview invite, the SSB student ID */
   art?: 'application' | 'interview' | 'idcard';
+  /** a picture in the illustration's place (the UG admission page's step images, from Storyblok) */
+  image?: { src: string };
 };
 
 /** The four steps, one timeline (the layout after SST's admission page). */
@@ -207,7 +209,32 @@ export const admissionVideo = {
 /** "Important Dates and Fees" (2026-11-13, the user's ask: the live page's table was missing): the
  *  live page's one intake row, its notes and the detailed fee structure's brochure, as read on
  *  scaler.com/school-of-business/admission/ that day. */
-export const admissionFees = {
+/** What the dates-and-fees section shows. `intakes`, `fine` and `cardTitle` default to the home page's
+ *  table (admissionsV4); `brochure.placement: 'header'` puts the brochure under the header as a link. */
+export type AdmissionFeesContent = {
+  eyebrow?: string;
+  title: string;
+  sub?: string;
+  brochure: { lead?: string; cta: { label: string; href: string }; placement?: 'header' };
+  cardTitle?: string;
+  intakes?: typeof admissionsV4.intakes;
+  fine?: string;
+  /** 'stacked' (the UG page): the header above the tables, not beside them */
+  layout?: 'stacked';
+  /** false: no course fee column (the UG page) */
+  showFee?: boolean;
+  /** a line under the table, over the fine print (the UG page's "*Further intake rounds ...") */
+  footnote?: string;
+  /** a second card under the table, in its style: the fee year by year, then notes (the UG page) */
+  feeStructure?: {
+    title: string;
+    head: [string, string];
+    rows: { label: string; value: string; total?: boolean }[];
+    notes?: { label: string; text: string }[];
+  };
+};
+
+export const admissionFees: AdmissionFeesContent = {
   eyebrow: 'Dates & fees',
   title: 'Important dates and fees.|Every intake.',
   sub: 'Admissions run in weekly phases that close every Sunday. Apply early for a better chance of a seat and a scholarship.',

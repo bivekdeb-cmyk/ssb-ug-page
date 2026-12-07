@@ -1,0 +1,127 @@
+/* /ug-admission's dark palette (2026-12-07), after the Storyblok page: a green-black ground with green
+   cards, cream ink and a cream solid (buttons, the deadline strip), mint accents, in place of the
+   tone variant's neutral black (tone.css). Scoped to this page's wrapper, `[data-palette='forest']`;
+   the doubled attribute and !important beat tone.css's dark tokens. Values read from Storyblok's
+   computed tokens. */
+[data-palette='forest'] {
+  --pg-dark-1: #08130d;
+  --pg-dark-2: #0d1b13;
+  --pg-dark-3: #0c2116;
+  --pg-dark-4: #0a2416;
+  --pg-dark-5: #112c1e;
+  --pg-dark-6: #163626;
+}
+[data-palette='forest'][data-palette] [data-theme='dark'][data-theme],
+[data-palette='forest'] main[data-theme='dark'][data-theme] {
+  --surface-page: #08130d !important;
+  --surface-default: #0c2116 !important;
+  --surface-subtle: #0d1b13 !important;
+  --surface-sunken: #08130d !important;
+  --surface-tray: #0c2116 !important;
+  --surface-raised: #0c2116 !important;
+  --surface-raised-hover: #112c1e !important;
+  --surface-hover: #112c1e !important;
+  --surface-active: #163626 !important;
+  --surface-brand-subtle: #0a2416 !important;
+  --surface-brand-solid: #edeae0 !important;
+  --surface-inverse: #edeae0 !important;
+  --content-primary: #edeae0 !important;
+  --content-secondary: #b3b8ac !important;
+  --content-tertiary: #98a196 !important;
+  --content-brand: #76c496 !important;
+  --content-eyebrow: #76c496 !important;
+  --content-link: #76c496 !important;
+  --content-on-brand-solid: #08130d !important;
+  --content-inverse: #08130d !important;
+  --on-image-ink: #edeae0 !important;
+  --on-image-ink-secondary: #edeae0cc !important;
+  --border-subtle: #b4e4c621 !important;
+  --border-decorative: #b4e4c621 !important;
+  --border-brand: #76c496 !important;
+  --border-focus: #76c496 !important;
+  --border-control: #edeae066 !important;
+  --border-control-hover: #edeae0b3 !important;
+}
+/* the first fold's forest green, and its cards a step up */
+[data-palette='forest'][data-palette] .tn-green[data-theme='dark'][data-theme] {
+  --surface-page: #0a2416 !important;
+  --surface-default: #0e3320 !important;
+  --surface-subtle: #0a2416 !important;
+  --surface-sunken: #0a2416 !important;
+  --surface-raised: #0e3320 !important;
+  --surface-hover: #123b26 !important;
+  --border-subtle: #b4e4c62b !important;
+  --border-decorative: #b4e4c62b !important;
+}
+[data-palette='forest'] .tn-dark { background: var(--surface-page); }
+
+/* the pieces the tokens don't reach (literal colours in the section and standard sheets), set to
+   Storyblok's: cards on the green card fill, the scholarships' panel sunken, the primary buttons cream,
+   the facts box off-white, the callback's secondary button outlined, the footer's card dark green */
+html body [data-palette='forest'] :is(.ad4-card, .ad4-sc, .adm-card) { background: #0c2116 !important; }
+html body [data-palette='forest'] .ad4-sch { background: #0d1b13 !important; }
+html body [data-palette='forest'] .ad4-sc:hover { background: #112c1e !important; }
+html body [data-palette='forest'] [data-theme='dark'] [data-slot='button'][data-variant='primary'] {
+  border-color: transparent !important;
+  background: #edeae0 !important;
+  color: #08130d !important;
+}
+html body [data-palette='forest'] [data-theme='dark'] [data-slot='button'][data-variant='primary']:hover {
+  background: #edeae0e6 !important;
+}
+html body [data-palette='forest'] .adm-facts { background: #fbfaf6; color: #08130d; }
+/* the facts' icons in the logo green on their pale tint, and the labels in the ground's dark ink, as
+   Storyblok has them (the dark section's tokens turned the icons mint) */
+html body [data-palette='forest'] .adm-fact-icon { color: #1d925b; }
+html body [data-palette='forest'] .adm-fact :is(dt, .adm-fact-value) { color: #08130d; }
+html body [data-palette='forest'] #callback [data-slot='button'][data-variant='secondary'] {
+  border-color: #edeae066 !important;
+  background: transparent !important;
+  color: #edeae0 !important;
+}
+html body [data-palette='forest'] .dkft-wrap { background: #08130d !important; }
+html body [data-palette='forest'] .dkft { background: #0c2116 !important; }
+/* the open intake's row as Storyblok draws it: one "Open now" chip (tone.css's), on a cream bar */
+html body [data-palette='forest'] .adm-fees-card .adm-fees-pill { display: none; }
+html body [data-palette='forest'] .adm-fees-card .ad4-tr[data-now] { background: #edeae0; }
+/* (stakeholders, 6g, 2026-12-07) the open intake's text in the theme's dark ink, readable on the cream
+   bar; its chip in the same ink, on a faint wash of it */
+html body [data-palette='forest'] .adm-fees-card .ad4-tr[data-now],
+html body [data-palette='forest'] .adm-fees-card .ad4-tr[data-now] :is(time, .ad4-fee) { color: var(--content-inverse) !important; }
+html body [data-palette='forest'] .adm-fees-card .ad4-tr[data-now] > span:first-child::after {
+  background: color-mix(in srgb, var(--content-inverse) 8%, transparent) !important;
+  color: var(--content-inverse) !important;
+}
+
+/* section titles in Storyblok's serif (Source Serif 4): the page title at 500, the others at 370; each
+   title's tail in mint, and kept on phones, as Storyblok shows it */
+html body [data-palette='forest'] :is(h1[data-size='display'], h2[data-size='display']) {
+  font-family: var(--ug-font-serif), Georgia, 'Times New Roman', serif !important;
+  font-weight: 370 !important;
+  letter-spacing: -0.012em !important;
+}
+html body [data-palette='forest'] h1[data-size='display'] { font-weight: 500 !important; letter-spacing: -0.03em !important; }
+html body [data-palette='forest'] main .h-tail { color: var(--content-brand) !important; }
+@media (width < 672px) {
+  html body [data-palette='forest'] main h2 .h-tail { display: inline !important; }
+}
+
+/* the first fold's Apply Now: white with deep-green ink on the forest green, as Storyblok's tn-green */
+html body [data-palette='forest'] .tn-green [data-slot='button'][data-variant='primary'] {
+  background: #fff !important;
+  color: #004a1e !important;
+}
+/* phones: the sections strip and the apply bar on the green-black glass, the call button cream */
+@media (width < 672px) {
+  html body [data-palette='forest'] :is(.bn-strip, .bn-apply) {
+    --surface-page: #08130d !important;
+    --border-subtle: #b4e4c621 !important;
+    --content-primary: #edeae0 !important;
+    --content-secondary: #b3b8ac !important;
+    --content-brand: #76c496 !important;
+    --surface-brand-solid: #edeae0 !important;
+    --content-on-brand-solid: #08130d !important;
+    color: #edeae0;
+  }
+  html body [data-palette='forest'] .bn-call { background: #edeae0 !important; color: #08130d !important; }
+}

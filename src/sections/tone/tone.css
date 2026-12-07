@@ -203,8 +203,8 @@
 
 /* the green band (Tone green, UG, 2026-11-27): the brand's deep forest green as the ground, cards a
    step lighter in the same green, hairlines in white; mint accents kept */
-.tn-green[data-theme='dark'],
-.tn-green [data-theme='dark'] {
+.tn-green[data-theme='dark']:not([data-palette='forest'] *),
+.tn-green:not([data-palette='forest'] *) [data-theme='dark'] {
   --surface-page: var(--pg-green-14) !important;
   --surface-default: color-mix(in srgb, var(--pg-green-24) 88%, white) !important;
   --surface-subtle: var(--pg-green-23) !important;
@@ -218,4 +218,8 @@
   --border-subtle: rgb(255 255 255 / 0.16) !important;
   --border-decorative: rgb(255 255 255 / 0.16) !important;
 }
-.tn-green { background: var(--pg-green-14); }
+.tn-green:not([data-palette='forest'] *) { background: var(--pg-green-14); }
+
+/* the UG admission page's first fold (Tone green inside [data-palette='forest']), after Storyblok's
+   `tn-green` */
+[data-palette='forest'] .tn-dark.tn-green { background: var(--pg-green-10); }

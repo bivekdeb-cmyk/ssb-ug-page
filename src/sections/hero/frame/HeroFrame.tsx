@@ -137,17 +137,20 @@ export function HeroFrame({
  * sweeping across it every few seconds) and the countdown ticking each second (HeroFrameCountdown); no
  * icon (the team's call, 2026-10-22). Still under reduced motion.
  */
+/** `theme="dark"` (the UG admission page, all dark, as on Storyblok): the strip in the dark theme's
+ *  brand fill, cream with dark ink, instead of the light theme's green. */
 export function HeroFrameDeadline({
   deadline: d,
   theme = 'light',
 }: {
   deadline: NonNullable<HeroFrameContent['deadline']>;
-  /** the bar's theme: 'light' (SSB's green brand bar, the default) or 'page' (the page's own theme, e.g. SSB UG:
-   *  the Banner's brand-solid tokens, no island) */
-  theme?: 'light' | 'page';
+  /** the bar's theme: 'light' (SSB's green brand bar, the default), 'dark' (the UG admission page: the
+   *  dark theme's brand fill) or 'page' (the page's own theme, e.g. SSB UG: the Banner's brand-solid
+   *  tokens, no island) */
+  theme?: 'light' | 'dark' | 'page';
 }) {
   return (
-    <div className="hf-deadline" data-brand={theme === 'page' ? undefined : 'ssb'} data-theme={theme === 'page' ? undefined : 'light'} data-bar-theme={theme}>
+    <div className="hf-deadline" data-brand={theme === 'page' ? undefined : 'ssb'} data-theme={theme === 'page' ? undefined : theme} data-bar-theme={theme}>
       <HeroFrameBarHeight />
       <Banner
         tone="brand"

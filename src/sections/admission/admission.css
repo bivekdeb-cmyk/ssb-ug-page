@@ -116,6 +116,8 @@ main [data-slot='section'][data-density='roomy'].adm-top { padding: var(--space-
   box-shadow: 0 16px 32px -24px var(--pg-black-a60);
 }
 @media (width >= 1056px) { .adm-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* two facts (the UG admission page): two halves on every width, as Storyblok draws them */
+@media (width >= 1056px) { .adm-facts[data-count='2'] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .adm-fact { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); }
 /* rules: between the four in a row; on a 2 × 2, down the middle and across */
 @media (width >= 1056px) { .adm-fact + .adm-fact { border-left: 1px solid var(--border-decorative); } }
@@ -581,3 +583,37 @@ main[data-page='v7'] .ad4[data-parts='scholarships'] .ad4-sch-head p { max-width
 .adm-tl-body,
 .adm-tl-step .adm-tl-body { padding-top: 0; }
 .adm-tl-title { margin-top: calc((var(--adm-m) - 1.2em) / 2); }
+
+/* a step's picture in the illustration's place (the UG admission page, 2026-12-07): the image fills the
+   panel, cropped square on a phone's 4:3 panel */
+.dk-product-art.adm-art[data-kind='image'] { overflow: hidden; background: none; }
+.adm-art[data-kind='image'] img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+/* the brochure as a link under the dates' header (AdmissionFees brochure.placement 'header', the UG page) */
+.adm-fees-aside { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+.adm-fees-aside-link { display: inline-flex; align-items: center; gap: var(--space-1); font-size: var(--type-body-sm-size); font-weight: var(--font-weight-semibold); color: var(--content-primary); text-decoration: underline; text-underline-offset: 4px; }
+
+/* (the UG admission page, 2026-12-07) line breaks written into the copy ("\n") show: a step's points and
+   the dates' intro; nothing else on the admission pages has one */
+.adm-points li,
+.adm-fees-grid [data-enter='sub'] { white-space: pre-line; }
+/* a two-column table (AdmissionFees without the fee column, and the fee structure): the second column
+   at the right on every width, the phone layout's stacked date undone */
+.ad4-table[data-cols='2'] .ad4-tr { grid-template-columns: minmax(0, 1fr) auto; }
+.ad4-table[data-cols='2'] .ad4-tr > span:nth-child(2) { grid-area: auto; margin-top: 0; font-size: inherit; color: inherit; text-align: right; }
+.ad4-table[data-cols='2'] .ad4-th > span:nth-child(2) { display: block; font-size: inherit; color: inherit; }
+/* the fee structure: its total in the table's header weight, a rule above it; the notes under the table */
+.adm-fees-structure .ad4-tr[data-total] { font-weight: var(--font-weight-semibold); border-top-color: var(--border-strong, currentColor); }
+/* the notes: a small "Notes" chip (the intake card's "Early bird open" chip), then a bulleted list in the
+   intake card's small print */
+.adm-fees-notes { margin-top: var(--space-6); }
+.adm-fees-notes ul { margin: var(--space-3) 0 0; padding-left: 1.1em; list-style: disc; }
+.adm-fees-notes li { margin-top: var(--space-1); }
+.adm-fees-notes li::marker { color: var(--content-secondary); }
+
+/* (the UG admission page) the header above the tables, full width (AdmissionFees layout 'stacked') */
+@media (width >= 1056px) {
+  .adm-fees-grid[data-layout='stacked'] { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+}
+/* the fee structure: its table, then its notes under it as small print, like the intake card's footnote */
+.adm-fees-structure-body { display: grid; gap: 0; }

@@ -122,7 +122,7 @@ export function AdmissionTimeline({
                       <span className="sr-only">Step {s.num}: </span>
                       <StepTitle text={s.title} />
                     </h3>
-                    <p className="adm-tl-lede">{s.lede}</p>
+                    {s.lede ? <p className="adm-tl-lede">{s.lede}</p> : null}
                     <StepCard step={s} />
                   </div>
                 </li>
@@ -148,8 +148,16 @@ function StepTitle({ text }: { text: string }) {
 
 function StepCard({ step }: { step: AdmissionStepContent }) {
   return (
-    <article className="ad4-card adm-card" data-art={step.art ? '' : undefined}>
-      {step.art ? <StepArt art={step.art} /> : null}
+    <article className="ad4-card adm-card" data-art={step.art || step.image ? '' : undefined}>
+      {step.image ? (
+        // a picture in place of the CSS illustration (the UG admission page's, from Storyblok)
+        <div className="dk-product-art adm-art" data-kind="image" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- Storyblok's image service */}
+          <img src={step.image.src} alt="" width={1254} height={1254} loading="lazy" decoding="async" />
+        </div>
+      ) : step.art ? (
+        <StepArt art={step.art} />
+      ) : null}
       <div className="adm-card-body">
         <div className="adm-groups" data-count={step.groups.length}>
           {step.groups.map((g) => {
