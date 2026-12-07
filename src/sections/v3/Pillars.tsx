@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { v3Pillars as c } from '@/content/v3/pillars';
 import { V3Card, V3Carousel, V3CarouselControls, V3Section } from './system';
 import { PillarsDots } from './pillars/PillarsDots';
@@ -25,23 +25,53 @@ export type PillarDetail = {
   /** white marks, each at its own height (px) so they read as one size */
   logos?: readonly { src: string; alt: string; h: number }[];
   pills?: readonly string[];
+  /** The row's width at 13px, logos and chips sized in em (the forest page): the row then shrinks with its
+   *  card to stay on one line, never past its full size. Left out, the row keeps its px sizes. */
+  fit?: number;
+};
+
+/** Another page's pillars (the forest page, 2026-12-07: Storyblok's six cards in /v4's design). Their photos
+ *  are remote URLs, so they render as plain <img> in the card's media slot, not through next/image; a pillar
+ *  with no points shows no bullets. */
+export type PillarItem = {
+  title: string;
+  line: string;
+  image: { src: string; alt: string; position?: string };
+  points?: readonly string[];
 };
 
 function PillarRow({ d }: { d: PillarDetail }) {
+  const fit = d.fit ? ({ '--pil-fit': d.fit } as CSSProperties) : undefined;
   if (d.logos?.length) {
     return (
-      <span className="v3-pil-foot v3-pil-foot--logos" role="list">
+      <span
+        className="v3-pil-foot v3-pil-foot--logos"
+        role="list"
+        data-fit={d.fit ? '' : undefined}
+        style={fit}
+      >
         {d.logos.map((l) => (
           <span key={l.src} role="listitem" className="v3-pil-logo">
             {/* eslint-disable-next-line @next/next/no-img-element -- small static marks */}
-            <img src={l.src} alt={l.alt} style={{ height: l.h }} loading="lazy" decoding="async" />
+            <img
+              src={l.src}
+              alt={l.alt}
+              style={{ height: d.fit ? `${l.h / 13}em` : l.h }}
+              loading="lazy"
+              decoding="async"
+            />
           </span>
         ))}
       </span>
     );
   }
   return (
-    <span className="v3-pil-foot v3-pil-foot--pills" role="list">
+    <span
+      className="v3-pil-foot v3-pil-foot--pills"
+      role="list"
+      data-fit={d.fit ? '' : undefined}
+      style={fit}
+    >
       {d.pills?.map((p) => (
         <span key={p} role="listitem" className="v3-pil-pill">
           {p}
@@ -76,7 +106,16 @@ export function Pillars({
   lead,
   highlight,
   details,
+  items,
+  id,
+  numbers = true,
 }: {
+  /** The 01–06 over each card's title; false drops them (the forest page). */
+  numbers?: boolean;
+  /** Another page's cards, in place of /v3's six; left out, /v3's own. */
+  items?: readonly PillarItem[];
+  /** Another section id (default /v3's `pillars`). */
+  id?: string;
   /** Per pillar, in order (/v4, 2026-11-30): another subtext, and a row of logos or pills under the bullets
    *  that carries the pillar's names and figures (a `text` would replace the bullets with a paragraph). A
    *  pillar left out keeps its own. */
@@ -96,7 +135,7 @@ export function Pillars({
 } = {}) {
   return (
     <V3Section
-      id={c.id}
+      id={id ?? c.id}
       eyebrow={eyebrow}
       title={title ?? c.title}
       lead={lead ?? c.lead}
@@ -104,15 +143,35 @@ export function Pillars({
       className="v3-pil"
     >
       <V3Carousel id="pillars-row" label={c.rowLabel} variant="wide" perView={2.3} perViewPhone={1.1}>
-        {c.pillars.map((p, i) => (
+        {(items ?? c.pillars).map((p, i) => (
           <V3Card
             key={p.title}
             className="v3-pil-card"
             image={
-              art === 'cut' ? { ...p.image, src: p.image.src.replace('/pillars/', '/pillars/cut/') } : p.image
+              items
+                ? undefined
+                : art === 'cut'
+                  ? { ...p.image, src: p.image.src.replace('/pillars/', '/pillars/cut/') }
+                  : p.image
+            }
+            media={
+              items ? (
+                // eslint-disable-next-line @next/next/no-img-element -- remote CMS photo
+                <img
+                  src={p.image.src}
+                  alt={p.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                  style={
+                    'position' in p.image && p.image.position
+                      ? { objectPosition: p.image.position }
+                      : undefined
+                  }
+                />
+              ) : undefined
             }
             ratio="16/9"
-            eyebrow={String(i + 1).padStart(2, '0')}
+            eyebrow={numbers ? String(i + 1).padStart(2, '0') : undefined}
             title={p.title}
             body={details?.[i]?.line ?? p.line}
             sizes="(min-width: 1056px) 44vw, (min-width: 672px) 55vw, 90vw"
@@ -120,7 +179,7 @@ export function Pillars({
               <>
                 {details?.[i]?.text ? (
                   <span className="v3-pil-text">{details[i]!.text}</span>
-                ) : (
+                ) : p.points?.length ? (
                   <span role="list" className="v3-pil-points">
                     {p.points.map((pt, j) => (
                       <span key={pt} role="listitem" className="v3-pil-point">
@@ -133,7 +192,7 @@ export function Pillars({
                       </span>
                     ))}
                   </span>
-                )}
+                ) : null}
                 {/* /v4: a row of logos or pills under the bullets (inline elements: the meta row is a <p>) */}
                 {details?.[i]?.logos?.length || details?.[i]?.pills?.length ? (
                   <PillarRow d={details[i]!} />
@@ -144,7 +203,7 @@ export function Pillars({
         ))}
       </V3Carousel>
       {nav === 'dots' ? (
-        <PillarsDots rowId="pillars-row" count={c.pillars.length} itemName="pillars" />
+        <PillarsDots rowId="pillars-row" count={(items ?? c.pillars).length} itemName="pillars" />
       ) : null}
     </V3Section>
   );

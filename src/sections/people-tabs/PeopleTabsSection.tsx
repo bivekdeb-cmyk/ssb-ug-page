@@ -408,7 +408,10 @@ export function PeopleTabsSection({
   still = false,
   head,
   edits,
+  omit,
 }: {
+  /** people left out of every group, by name (the forest variant: faculty Storyblok doesn't show) */
+  omit?: readonly string[];
   /** a page's own card copy per person, by name (the forest variant: Storyblok's roles, one course) */
   edits?: Readonly<Record<string, Record<string, unknown>>>;
   groups?: PeopleGroupId[];
@@ -434,7 +437,8 @@ export function PeopleTabsSection({
   const GROUPS = React.useMemo(() => {
     // in the order asked for (UG: investors and founders before mentors), not the list's own
     const picked = ids.map((want) => ALL_GROUPS.find((g) => g.id === want)).filter((g): g is (typeof ALL_GROUPS)[number] => !!g);
-    const edited = edits ? picked.map((g) => ({ ...g, people: g.people.map((p) => (edits[p.name] ? ({ ...p, ...edits[p.name] } as typeof p) : p)) })) : picked;
+    const kept = omit ? picked.map((g) => ({ ...g, people: g.people.filter((p) => !omit.includes(p.name)) })) : picked;
+    const edited = edits ? kept.map((g) => ({ ...g, people: g.people.map((p) => (edits[p.name] ? ({ ...p, ...edits[p.name] } as typeof p) : p)) })) : kept;
     if (!borrow) return edited;
     const source = ALL_GROUPS.find((g) => g.id === borrow.from)?.people ?? [];
     return edited.map((g) => {

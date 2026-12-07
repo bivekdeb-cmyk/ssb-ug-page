@@ -31,6 +31,7 @@ export function DeckOutcomes({
   label = 'Placement highlights',
   id = 'placements-showcase',
   recruitersTitle,
+  recruiterLogos,
   sub,
 }: {
   /** UG /reviewed (2026-12-02, the user's reference): a line under the title */
@@ -46,6 +47,8 @@ export function DeckOutcomes({
   id?: string;
   /** UG /v2: the recruiter wall's title (default: the main page's, deckOutcomes.recruitersTitle) */
   recruitersTitle?: string;
+  /** a page's own logo files for the recruiter wall, by company name (the forest variant: Storyblok's) */
+  recruiterLogos?: Readonly<Record<string, string>>;
 } = {}) {
   const c = content;
   const press: OutcomesContent['press'] = c.press;
@@ -162,19 +165,19 @@ export function DeckOutcomes({
           </div>
         )}
 
-        {recruiters ? <Recruiters title={recruitersTitle} /> : null}
+        {recruiters ? <Recruiters title={recruitersTitle} logos={recruiterLogos} /> : null}
       </Container>
     </Section>
   );
 }
 
-function Recruiters({ title = deckOutcomes.recruitersTitle }: { title?: string } = {}) {
+function Recruiters({ title = deckOutcomes.recruitersTitle, logos }: { title?: string; logos?: Readonly<Record<string, string>> } = {}) {
   return (
     <div className="dko-recruiters">
       <PeersTicker
         companies={placements.logos.map(({ name, logoUrl, ink }) => ({
           name,
-          logoUrl,
+          logoUrl: logos?.[name] ?? logoUrl,
           ink,
           wordmark: name,
         }))}

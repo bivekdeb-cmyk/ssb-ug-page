@@ -58,6 +58,9 @@ export interface DeckTerm {
 /** The AI journey (SSB): one capability and one product per term. */
 export type AiIcon = 'wand' | 'wave' | 'cycle' | 'robot' | 'rocket';
 export interface AiJourney {
+  /** the title as a sub-heading (an h3 in the page's sub-heading size) under the chapter's own header: the
+   *  forest page, as Storyblok sets "Six terms, then Year 4" (2026-12-07) */
+  subhead?: boolean;
   eyebrow: string;
   title: string;
   /** The part of the title set in the brand colour. */

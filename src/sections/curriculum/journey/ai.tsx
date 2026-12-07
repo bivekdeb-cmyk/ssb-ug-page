@@ -99,9 +99,15 @@ export function AiJourneyBlock({ ai, cfg, width }: { ai: AiJourney; cfg: Journey
       <Heading as="p" size="eyebrow">
         {ai.eyebrow}
       </Heading>
-      <Heading as="h2" size="1" id={id}>
-        {ai.title} <span className="sj-ai-accent">{ai.titleAccent}</span>
-      </Heading>
+      {ai.subhead ? (
+        <Heading as="h3" size="2" id={id} className="dk-facts-head sj-ai-subhead">
+          {ai.title} <span className="sj-ai-accent">{ai.titleAccent}</span>
+        </Heading>
+      ) : (
+        <Heading as="h2" size="1" id={id}>
+          {ai.title} <span className="sj-ai-accent">{ai.titleAccent}</span>
+        </Heading>
+      )}
       <Text size="lg" className="sj-lede">
         {ai.lede}
       </Text>

@@ -1,0 +1,460 @@
+/* /v4's first fold and pillars on the forest page (v4-blocks.tsx). Copied from /v4's sheets, which also hold
+   rules for its other sections and so can't be loaded here whole: v4-a.css's pillars (its section 5, the
+   card rule's pillar lines and the pillars' foot), v4-fix-a.css's fold and v4-fix-b.css's pillars. v4.css and
+   v4-fold.css are loaded as they are. Keep in step with /v4. */
+
+/* the serif /v4's layout gives these blocks: the forest's (forest/layout.tsx) */
+.sb-page {
+  --v3-serif: var(--ug-serif);
+}
+
+/* ── v4-a.css: the pillars ── */
+/* ── 5. the pillars (/v3's Pillars, in .v4-pillars) ─────────────────────────────────────────────────────
+   Its cards as /v3 builds them; only its frame fitted to V1's: the same container (1232px, V1's gutter)
+   so its title and first card line up with every other section's left edge, and V1's section padding
+   (64px from the tablet up, 32 on phones) in place of /v3's 96, so the gap over it matches the page's. */
+html body .v4-root .v4-pillars {
+  --v3-max: 1232px;
+}
+html body .v4-root .v4-pillars .v3-pil {
+  padding-block: 64px;
+}
+/* its title on the page's title role (on phones /v3's ran 20px against every other title's 28) */
+html body .v4-root .v4-pillars .v3-pil .v3-title {
+  font-size: var(--v4-t-title) !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.012em !important;
+}
+/* its lead at the header rhythm's step under the title (16; 8 on phones), not /v3's 12px gap (which on phones
+   sat on top of the page's 8px margin: 20) */
+html body .v4-root .v4-pillars .v3-pil .v3-head-text {
+  gap: 0;
+}
+html body .v4-root .v4-pillars .v3-pil .v3-title + .v3-lead {
+  margin-top: var(--v4a-lead-gap) !important;
+}
+/* its cards on the page's roles (2026-11-29, one text system): the card title as every card title (1.3,
+   -0.005em; /v3 set 1.35 and no tracking), the points on the meta ink 2 as every other meta line (/v3's ink 3) */
+html body .v4-root .v4-pillars .v3-pil-card .v3-card-title {
+  line-height: 1.3 !important;
+  letter-spacing: -0.005em !important;
+}
+html body .v4-root .v4-pillars .v3-pil-point {
+  color: var(--v4-ink-2);
+}
+@media (width < 672px) {
+  html body .v4-root .v4-pillars .v3-pil {
+    padding-block: 32px;
+  }
+}
+
+/* the pillars in the page's colours (2026-11-29, the user's ask: "make this in the same colour theme" as the
+   business cards): the forest card in place of /v3's black, the art cut out of its black (Pillars art="cut")
+   on the business cards' flat deep brand green, a hairline under it */
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
+  background: var(--v4-card);
+  border-color: var(--v4-line);
+}
+/* the art on a plate inset in the card, as the business cards' (v4-b.css): 8px in from the card's edges
+   (the page's card rule: the image at the least padding, the words at more), --radius-inset corners, the
+   art shown whole inside it with a little room (2026-11-29, the user's asks) */
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+  width: calc(100% - 14px);
+  margin: 7px 7px var(--v3-s-6); /* + the card's hairline: 8 */
+  border-bottom: 0;
+  border-radius: var(--radius-inset, 4px);
+  background: #136640;
+}
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media img {
+  inset: 2% 3% !important;
+  width: 94% !important;
+  height: 96% !important;
+  object-fit: contain !important;
+}
+/* the plate shorter, so every card is (2026-12-02, the user's ask: "the whole image, even the bg height"):
+   wider than 16:9, the art held whole inside it by its height, with a little room above and below */
+:root:root:root body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+  --v3-card-ratio: 2.4 / 1;
+  aspect-ratio: 2.4 / 1 !important;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media img {
+  inset: 5% 4% !important;
+  width: 92% !important;
+  height: 90% !important;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+    --v3-card-ratio: 2.2 / 1;
+    aspect-ratio: 2.2 / 1 !important;
+  }
+}
+
+/* an icon before each pillar point (2026-11-29, the user's ask): mint Phosphor marks, 16px, 10px before the
+   words, held to the first line */
+html body .v4-root .v4-pillars .v3-pil-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+html body .v4-root .v4-pillars .v3-pil-point-icon {
+  flex: none;
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.15em;
+  color: var(--v4-mint);
+}
+html body .v4-root .v4-pillars .v3-pil-point-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the row runs window edge to window edge (2026-11-29, the user's ask: "when I scroll it shouldn't cut, it
+   should flow edge to edge"): /v3's track already bleeds off the right edge; here it reaches the left edge
+   too, its first card still on the title's line (the bleed as padding, and as the snap inset) */
+html body .v4-root .v4-pillars .v3-car-track {
+  margin-left: calc(-1 * var(--v3-bleed));
+  padding-left: var(--v3-bleed);
+  scroll-padding-left: var(--v3-bleed);
+}
+
+/* the card rule, the pillars' lines */
+html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
+  --v3-pil-pad: 19px; /* + the hairline: 20 */
+  padding-bottom: 11px; /* + the last point's 8px and the hairline: 20 under the words */
+}
+@media (width < 672px) {
+  html body .v4-root .v4-pillars .v3-pil-card.v3-pil-card {
+    --v3-pil-pad: 15px; /* + the hairline: 16 */
+    padding-bottom: 7px; /* + the last point's 8px and the hairline: 16 */
+  }
+  html body .v4-root .v4-pillars {
+    --v3-gutter: 20px;
+  }
+}
+
+/* ── the pillars' foot (2026-11-30, the user's idea): under each card's paragraph, on a hairline, a row of
+   white logos (each at its own height in the markup, so they read as one size) or of pills in the hero's
+   style (mint on deep-green glass, a mint edge, round). It sits at the card's foot; the paragraph's spare
+   room falls above it. ── */
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--v4-line);
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot--logos {
+  gap: 12px 28px;
+  min-height: 44px;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-logo {
+  display: inline-flex;
+  align-items: center;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-logo img {
+  display: block;
+  width: auto;
+  max-width: none;
+  opacity: 0.9;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot--pills {
+  gap: 8px;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid rgb(118 196 150 / 0.45);
+  border-radius: 999px;
+  background: rgb(10 36 22 / 0.72);
+  font-family: var(--v4-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--v4-mint);
+  white-space: nowrap;
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+    padding-top: 12px;
+  }
+  :root:root:root body .v4-root .v4-pillars .v3-pil-foot--logos {
+    gap: 10px 18px;
+    min-height: 36px;
+  }
+  /* phones: every mark at 80% of its height, in the layout (zoom, not a transform) so four fit on a row */
+  :root:root:root body .v4-root .v4-pillars .v3-pil-logo {
+    zoom: 0.8;
+  }
+  :root:root:root body .v4-root .v4-pillars .v3-pil-pill {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 0.6875rem;
+  }
+}
+
+/* (the user's follow-up) the pillar's line stays as its subtext; the paragraph sits under it as its own block,
+   then the row. The divider over the row runs edge to edge across the card: the row reaches out past the
+   card's text margin (20px, 16 on phones) and pads back in, so the logos and pills stay on the text's line. */
+:root:root:root body .v4-root .v4-pillars .v3-pil-text {
+  display: block;
+  margin-bottom: 16px;
+  font-family: var(--v4-sans);
+  font-size: var(--v4-t-body);
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--v4-ink-2);
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+  --pil-in: 20px;
+  width: calc(100% + 2 * var(--pil-in));
+  margin-inline: calc(-1 * var(--pil-in));
+  padding-inline: var(--pil-in);
+}
+@media (width < 672px) {
+  :root:root:root body .v4-root .v4-pillars .v3-pil-foot {
+    --pil-in: 16px;
+  }
+  :root:root:root body .v4-root .v4-pillars .v3-pil-text {
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+  }
+}
+
+/* the row's divider edge to edge at every window size (2026-11-30): the card's meta row stretched (it shrank to
+   its content in narrower windows); the bullets' own separators stay inside the text margin (the user's call) */
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-meta {
+  align-self: stretch !important;
+  width: auto !important;
+  max-width: none !important;
+}
+:root:root:root body .v4-root .v4-pillars .v3-pil-points {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* no line over the first bullet, and the bullets a little closer to the subtext (2026-12-02, the user's
+   ask, every card) */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-point:first-child {
+  border-top: 0 !important;
+  padding-top: 0 !important;
+}
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-card .v3-body {
+  margin-bottom: 16px !important;
+}
+
+
+/* ── v4-fix-a.css: the fold ── */
+
+/* /v3's root has `min-height: 100vh`: on a phone (or any window taller than the fold) the hero + glance block
+   is shorter than the window, so it grew an empty band under the facts (36px at 390 × 844, more on taller
+   phones) before the vision film */
+html body .v4-root .v4-hero {
+  min-height: 0;
+}
+
+/* tablet and desktop: the fold sat on /v3's 1320px container, every other section (and the navbar's logo)
+   on V1's 1232; at 1440 the headline, the band and the facts started 44px left of the logo and of every
+   section below. The same container as the pillars (v4-a.css), so the band's full-bleed ground (--v3-bleed)
+   follows it. */
+@media (width >= 672px) {
+  html body .v4-root .v4-hero {
+    --v3-max: 1232px;
+  }
+  /* the glance was the only section on 48px (the page's rhythm is 64 from a section's edge to its content):
+     64 under the hero's band and 64 over the vision band's own 64, the 128 every other pair of sections has */
+  :root:root body .v4-root .v4-hero .v3-gl {
+    padding-block: 64px;
+  }
+}
+
+
+/* ── v4-fix-b.css: the pillars ── */
+/* ── the pillars ─────────────────────────────────────────────────────────────────────────────────────── */
+/* the wrapper: /v3's reset gives every .v3-root a screen's height (min-height: 100vh), so wherever the
+   section ran shorter than the window the rest was an empty band over the faculty: 100px at 390 × 844, 105
+   at 768 × 1024, more on any taller window (the user's screenshot). The hero's root already drops it. */
+:root:root:root:root body .v4-root .v4-pillars {
+  min-height: 0;
+}
+/* the controls: the dots box (pillars.css) added its own 24px (32 on phones) over CarouselNav's own top
+   margin, so the arrows sat 56px under the cards where every other row's sit 32, an empty band over the
+   faculty below (the user's screenshot at ~780). One 32px step from the cards at every width, and the box
+   held at the mounted control's height (32 + the 36px arrows) while it mounts, so nothing shifts. */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-dots {
+  margin-top: 0;
+  min-height: 68px;
+}
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-dots .cn {
+  margin-top: 32px;
+}
+/* the header to the cards: /v3's 40px (32 on phones) against the page's 48 (the faculty's, the mentors', the
+   founders', the live projects') and mweb.css's 24 on phones */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil .v3-head {
+  margin-bottom: 48px;
+}
+@media (width < 672px) {
+  :root:root:root:root body .v4-root .v4-pillars .v3-pil .v3-head {
+    margin-bottom: 24px;
+  }
+}
+/* a card's title to its line: 4px, tighter than every other card's 8 (the founders', the lab startups') */
+:root:root:root:root body .v4-root .v4-pillars .v3-pil-card .v3-card-title + .v3-body {
+  margin-top: 8px;
+}
+
+
+/* copied from v4-a.css (the pillar cards stack their own parts, bullets at each card's foot) */
+:root:root:root body .v4-root .v4-pillars .v3-car-list > .v3-car-item {
+  display: block !important;
+  align-self: stretch !important;
+}
+:root:root:root body .v4-root .v4-pillars .v3-car-list > .v3-car-item > .v3-card {
+  display: flex !important;
+  flex-direction: column;
+  height: 100% !important;
+}
+/* then (the user's next call): every card one height, the tallest's; the bullets sit at each card's foot, so
+   a card's spare room falls between its line and its bullets (at least 20px), never under the bullets */
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-body {
+  margin-bottom: 20px;
+}
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-meta {
+  margin-top: auto !important;
+}
+/* the card's foot matches its sides: 16px under the last bullet on phones, 20 from 672px (the bullets' own
+   8 / 12 plus this) */
+:root:root:root body .v4-root .v4-pillars .v3-card > .v3-meta {
+  margin-bottom: 8px;
+}
+
+/* v4-a.css's header rhythm variable, which the pillars' lead reads (16px; 8 on phones) */
+.sb-page.v4-root {
+  --v4a-lead-gap: 16px;
+}
+@media (width < 672px) {
+  .sb-page.v4-root {
+    --v4a-lead-gap: 8px;
+  }
+}
+/* v4-a.css: the pillars' eyebrow 8px over the title at every width */
+:root:root:root:root body .v4-root .v4-pillars .v3-head-text > .v3-eyebrow + .v3-title {
+  margin-top: 8px !important;
+}
+
+/* phones: the film on top, the copy under it, as /v4 (v4-fold.css §0). Here v4.css loads after v4-fold.css,
+   so its all-widths min-height (100svh − nav) and the copy's 32px top padding won and left an empty band under the film; reset it again */
+@media (width < 672px) {
+  html body .sb-page.v4-root .v4-hero .v3-hero-stage {
+    min-height: 0;
+  }
+  html body .sb-page.v4-root .v4-hero .v3-hero-in {
+    padding-top: 0;
+  }
+}
+/* tablet and desktop: the first fold ends on the window's foot, the announcement bar taken out with the nav
+   (v4-fold.css; here v4.css's rule without the bar loaded later and won) */
+@media (width >= 672px) {
+  html body .sb-page.v4-root .v4-hero .v3-hero-stage {
+    min-height: max(480px, calc(100svh - var(--v4-nav-h) - var(--hf-bar, 0px)));
+  }
+}
+
+/* the pillars carry Storyblok's photos (2026-12-07), not /v4's cut-out art: the same inset frame, the photo
+   filling it at 16:9 (the art's 2.4:1 plate cropped the faces) */
+:root:root:root:root body .sb-page .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+  --v3-card-ratio: 16 / 9;
+  aspect-ratio: 16 / 9 !important;
+  background: var(--v3-ground, #0b1a12);
+  overflow: hidden;
+}
+:root:root:root:root body .sb-page .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media img {
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* the pillar cards slightly smaller on desktop (2026-12-07, the user's ask): 2.7 to the row, not /v4's 2.3
+   (about 440px each at 1440, from 522); tablet and phones keep theirs */
+@media (width >= 1056px) {
+  :root:root body .sb-page .v4-pillars .v3-car {
+    --v3-car-n: 2.7;
+  }
+}
+
+/* phones (2026-12-07, the user's asks): the pillar cards slightly smaller, 1.2 to the screen (from 1.1);
+   every card the tallest one's height (they ended where their content ended, so the row was ragged), the
+   logo or chip row at each card's foot; 16px under the photo, not 24 */
+@media (width < 672px) {
+  :root:root body .sb-page .v4-pillars .v3-car {
+    --v3-car-n: 1.2;
+  }
+  :root:root:root:root:root body .sb-page .v4-pillars .v3-pil-card.v3-pil-card > .v3-card-media {
+    margin-bottom: 16px !important;
+  }
+  /* the dots 16px under the cards (32 left a wide band; the user's ask) */
+  :root:root:root:root:root body .sb-page .v4-pillars .v3-pil-dots {
+    min-height: 52px;
+  }
+  :root:root:root:root:root body .sb-page .v4-pillars .v3-pil-dots .cn {
+    margin-top: 16px;
+  }
+}
+
+/* phones: the navbar's burger at the right edge, as /v4 (v4-fix-a.css): v4.css's CTA-pair grid also caught
+   .sn-actions, so the burger sat next to the logo */
+@media (width < 672px) {
+  :root:root:root:root:root body .sb-page .sn .sn-bar > .sn-actions {
+    display: flex !important;
+    width: auto !important;
+    margin-left: auto;
+  }
+}
+
+/* the pillar cards' logo and chip rows on one line at every width (2026-12-07, the user's ask: if they don't
+   fit, smaller marks and chips). The card is a size container; a row with a fit (its width at 13px, from
+   content/storyblok.ts) sizes everything in em off one font size, min(13px, the card's inner width × 13 / fit),
+   the widest row's at that (below), so every row is full size where the widest fits and all shrink together where it doesn't */
+:root:root:root:root body .sb-page .v4-pillars .v3-car-item > .v3-card {
+  container-type: inline-size;
+}
+:root:root:root:root:root body .sb-page .v4-pillars .v3-pil-foot[data-fit] {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  /* one size for every card's row (the user's ask: every logo and chip the same size, the smallest): the
+     widest row's fit (354, the live projects' four logos) sets the scale for all six */
+  font-size: min(13px, calc((100cqi - 2 * var(--pil-in)) * 13 / 354));
+}
+:root:root:root:root:root body .sb-page .v4-pillars .v3-pil-foot--logos[data-fit] {
+  gap: 2.154em; /* 28px at 13 */
+}
+:root:root:root:root:root body .sb-page .v4-pillars .v3-pil-foot--logos[data-fit] .v3-pil-logo {
+  zoom: 1;
+}
+:root:root:root:root:root body .sb-page .v4-pillars .v3-pil-foot--pills[data-fit] {
+  gap: 0.615em; /* 8px at 13 */
+}
+:root:root:root:root:root body .sb-page .v4-pillars .v3-pil-foot--pills[data-fit] .v3-pil-pill {
+  height: 2.308em; /* 30px at 13 */
+  padding: 0 0.923em; /* 12px at 13 */
+  font-size: 1em;
+  flex: none;
+}
+
+/* the pillars' text flows to the card's full width (2026-12-07, the user's ask: no unneeded breaks):
+   text-wrap: pretty evened the lines out and broke them early */
+:root:root:root:root:root body .sb-page .v4-pillars :is(.v3-body, .v3-lead, .v3-card-title) {
+  text-wrap: wrap !important;
+}
+
+/* phones: the hero's two buttons one over the other, full width (2026-12-07, the user's ask), not side by side */
+@media (width < 672px) {
+  :root:root:root:root:root body .sb-page .v4-hero .v3-hero-ctas {
+    grid-template-columns: 1fr !important;
+  }
+}

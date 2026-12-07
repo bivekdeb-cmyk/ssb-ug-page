@@ -122,8 +122,13 @@ export function FoundingTeamSection() {
 /** `head` (/v4, 2026-11-29): another page's eyebrow, title and sub over the same sessions. */
 export function SuperMentorsSection({
   head,
-}: { head?: { eyebrow: string; title: string; sub?: string } } = {}) {
-  const c = head ? { ...superMentors, ...head } : superMentors;
+  sessions,
+}: {
+  head?: { eyebrow: string; title: string; sub?: string };
+  /** a page's own session cards (the forest variant: Storyblok's logos) */
+  sessions?: typeof superMentors.sessions;
+} = {}) {
+  const c = { ...superMentors, ...head, ...(sessions ? { sessions } : {}) };
   return (
     <RowSection
       id="sessions"
@@ -302,14 +307,21 @@ function CampusTabs({
 export function CampusLifeSection({
   clubs = true,
   head,
-}: { clubs?: boolean; head?: { eyebrow: string; title: string; sub: string } } = {}) {
+  content,
+}: {
+  clubs?: boolean;
+  head?: { eyebrow: string; title: string; sub: string };
+  /** a page's own photos and tabs (the forest variant: Storyblok's), in campusLife's shape */
+  content?: typeof campusLife;
+} = {}) {
   const ref = React.useRef<HTMLElement>(null);
   const [tab, setTab] = React.useState(0);
   // The Innovation Lab's moment (the team's ask, 2026-10-07): on desktop the cohort arrives
   // full-bleed and pulls back into the middle of a mosaic of the campus; elsewhere the tiles wipe
   // open. The follow buttons float on the cohort in glass, coming up with the heading.
   useLabMotion(ref);
-  const c = head ? { ...campusLife, ...head } : campusLife;
+  const base = content ?? campusLife;
+  const c = head ? { ...base, ...head } : base;
   const labels = ['Campus', ...c.galleries.map((g) => g.label)];
   const gallery = tab === 0 ? null : c.galleries[tab - 1];
   return (
